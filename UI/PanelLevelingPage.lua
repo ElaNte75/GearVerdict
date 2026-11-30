@@ -77,7 +77,9 @@ function page:Create(parent)
     local placeLine, placeLabel = widgets:Section(frame, "Talent placement", timeLabel, widgets.GAP_SECTION)
     widgets:Help(frame, placeLabel, "Talent placement",
         "Puts your unspent talent points into the talent window in the order of the build chosen on the "
-        .. "Specialization page. It never presses Apply: you check the points and apply them yourself.")
+        .. "Specialization page. It never presses Apply: you check the points and apply them yourself. "
+        .. "It does not work for every build: a few guide builds give only their points per tree, not the order "
+        .. "(for example Balance Druid). For those nothing is placed or suggested; Auto only opens the talent window.")
     self.place = widgets:Button(frame, "Place talents", 110, function() self:Place() end)
     self.place:SetPoint("TOPLEFT", placeLine, "BOTTOMLEFT", 2, -(widgets.GAP_AFTER_LINE + 2))
     widgets:Tooltip(self.place, "Place talents", "Puts your unspent talent points into the talent window, in the "
@@ -122,11 +124,14 @@ function page:Update()
     self.seconds:Refresh()
     if self.place then
         self.auto:SetText("Auto: " .. (options().autoPlaceTalents and "on" or "off"))
-        self.place:SetEnabled(addon.Builds ~= nil and addon.Builds:Chosen() ~= nil)
+        local chosen = addon.Builds and addon.Builds:Chosen()
+        self.place:SetEnabled(chosen ~= nil and not addon.Builds:NoOrder(chosen))
     end
     local specID = addon.Presets and addon.Presets:SelectedSpecID()
     local build = addon.Builds and addon.Builds:Chosen()
-    if build and build.order and specID and addon.Presets:IsSupported(specID) then
+    if addon.Builds and addon.Builds:NoOrder(build) then
+        self.status:SetText("No point order in this build's guide: place talents yourself.")
+    elseif build and build.order and specID and addon.Presets:IsSupported(specID) then
         self.status:SetText("Following build: " .. build.name .. " (its own talent order)")
     elseif specID and addon.Presets:IsSupported(specID) then
         self.status:SetText("For: " .. widgets:SpecText(specID))

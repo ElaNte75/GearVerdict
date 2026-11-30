@@ -11,10 +11,13 @@ addon.BuildPicker = picker
 local ROW_HEIGHT = 22
 local LABEL_WIDTH = 78
 local BUTTON_GAP = 10
--- The two drop-downs share the page width equally (user request 2026-11-21).
-local function buttonWidth()
+-- The Specialization drop-down is narrow (spec names are short), the Variant one gets the rest (user request
+-- 2026-11-26: variant names are long and did not fit). The talent trees moved to their own Talents page
+-- (2026-11-30), so the old "Talents" button is gone and the two drop-downs fill the whole width.
+local SPEC_WIDTH = 170   -- wider since the window grew (user request 2026-11-30)
+local function variantWidth()
     local width = addon.ControlPanel and addon.ControlPanel.contentWidth or 452
-    return math.floor((width - 8 - BUTTON_GAP) / 2)
+    return width - 8 - BUTTON_GAP - SPEC_WIDTH
 end
 
 -- Defense <-> Offense meter (user request 2026-11-21) for every build except healers: the share of the build's talent
@@ -23,7 +26,7 @@ end
 function picker:BuildMeter(frame, anchor, gap)
     local widgets = addon.PanelWidgets
     -- Exactly as wide as the two drop-downs; the labels keep a fixed width, so "Offense 100%" stays inside.
-    local total = 2 * buttonWidth() + BUTTON_GAP
+    local total = SPEC_WIDTH + variantWidth() + BUTTON_GAP
     self.barWidth = total - 2 * (LABEL_WIDTH + 6)
     local row = CreateFrame("Frame", nil, frame)
     row:SetSize(total, 14)
@@ -114,10 +117,17 @@ function picker:ShowBuild(build)
     if detail then description = description .. " Weapon: " .. detail .. "." end
     local keys = addon.Builds:KeyNames(build, 5)
     if #keys > 0 then description = description .. " Key talents: " .. table.concat(keys, ", ") .. "." end
+    if addon.Builds:NoOrder(build) then
+        description = description .. (description ~= "" and " " or "") .. "The guide gives no point order: "
+            .. "talents are not suggested or placed for this variant."
+    end
     if build.classic then
         description = description .. (description ~= "" and " " or "") .. "Talents follow the "
             .. (addon.TalentAdvisor:GuideName() or "chosen") .. " leveling guide."
     end
+    -- Where the build comes from, at the end (user request 2026-11-26).
+    local source = addon.Builds:SourceText(build)
+    if source then description = description .. (description ~= "" and " " or "") .. source end
     self.description:SetText(description)
 end
 
@@ -159,10 +169,27 @@ function picker:Popup(frame, button, width)
                 row = widgets:Button(popup, "", width - 6, function(self) self.entry.onClick() end)
                 row:SetPoint("TOPLEFT", 3, -3 - (index - 1) * ROW_HEIGHT)
                 row:SetHeight(ROW_HEIGHT - 1)
+                -- Smaller letters inside the list so long variant names fit (user request 2026-11-26); the
+                -- buttons above keep the normal size.
+                row:GetFontString():SetFontObject(GameFontNormalSmall)
+                row:Repaint() -- the font object brings its own color; put the theme's back
                 row:HookScript("OnEnter", function(self)
                     if self.entry.build ~= nil then picker:ShowBuild(self.entry.build or nil) end
+                    -- The full variant name, for names longer than the row.
+                    if self.entry.build then
+                        GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+                        GameTooltip:SetText(self.entry.text, 1, 1, 1, 1, true)
+                        local names = addon.Builds:SourceNames(self.entry.build)
+                        if #names > 0 then
+                            GameTooltip:AddLine("Source: " .. table.concat(names, " and "), 0.7, 0.7, 0.7)
+                        end
+                        GameTooltip:Show()
+                    end
                 end)
-                row:HookScript("OnLeave", function() picker:ShowBuild(addon.Builds:Chosen()) end)
+                row:HookScript("OnLeave", function()
+                    picker:ShowBuild(addon.Builds:Chosen())
+                    GameTooltip:Hide()
+                end)
                 popup.rows[index] = row
             end
             row.entry = entry
@@ -206,23 +233,30 @@ function picker:Create(frame, anchor, gap)
     local widgets = addon.PanelWidgets
     self.frame = frame
     self.specLabel = widgets:Note(frame, "Specialization", anchor, gap)
-    local width = buttonWidth()
-    self.specButton = widgets:Button(frame, "", width, function() self:OpenSpecs() end)
+    self.specButton = widgets:Button(frame, "", SPEC_WIDTH, function() self:OpenSpecs() end)
     self.specButton:SetPoint("TOPLEFT", self.specLabel, "BOTTOMLEFT", 0, -4)
     self.specButton:SetHeight(28)
-    self.variantButton = widgets:Button(frame, "", width, function() self:OpenVariants() end)
+    self.variantButton = widgets:Button(frame, "", variantWidth(), function() self:OpenVariants() end)
     self.variantButton:SetPoint("LEFT", self.specButton, "RIGHT", BUTTON_GAP, 0)
     self.variantButton:SetHeight(28)
     self.variantLabel = frame:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
     self.variantLabel:SetPoint("BOTTOMLEFT", self.variantButton, "TOPLEFT", 0, 4)
     self.variantLabel:SetText("Variant")
     widgets:PaintText(self.variantLabel, "note")
-    self.specPopup = self:Popup(frame, self.specButton, width)
-    self.variantPopup = self:Popup(frame, self.variantButton, width)
+    self.specPopup = self:Popup(frame, self.specButton, SPEC_WIDTH + 60)
+    self.variantPopup = self:Popup(frame, self.variantButton, variantWidth())
     widgets:Tooltip(self.specButton, "Specialization", "The role you play. Gear is always compared with the stat "
         .. "weights of this specialization.")
-    widgets:Tooltip(self.variantButton, "Variant", "Which build of this specialization you follow: Classic (the "
-        .. "leveling guide's talent order) or one of the guide page's builds. The level-up hint follows its talents.")
+    -- The tooltip title is the variant's full name (user request 2026-11-26: long names did not fit anywhere).
+    self.variantButton:HookScript("OnEnter", function(button)
+        local build = addon.Builds:Chosen()
+        GameTooltip:SetOwner(button, "ANCHOR_RIGHT")
+        GameTooltip:SetText(build and addon.Builds:VariantName(build) or "Variant", 1, 1, 1, 1, true)
+        GameTooltip:AddLine("Which build of this specialization you follow: Classic (the leveling guide's talent "
+            .. "order) or one of the guide page's builds. The level-up hint follows its talents.", nil, nil, nil, true)
+        GameTooltip:Show()
+    end)
+    self.variantButton:HookScript("OnLeave", function() GameTooltip:Hide() end)
     local meter = self:BuildMeter(frame, self.specButton, 14)
     self.weapons = widgets:Note(frame, "", meter, 10)
     self.weapons:SetWordWrap(false)

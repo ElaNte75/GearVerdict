@@ -89,8 +89,10 @@ function page:Update()
     local preset, reason = addon.Presets:Get()
     if preset then
         local build = addon.BuildPicker and addon.BuildPicker.frame and addon.Builds:Chosen()
-        self.status:SetText("Active: " .. (build and (addon.Builds:DisplayName(build) .. " (gear as " .. widgets:SpecText(addon.Presets:SelectedSpecID()) .. ")")
-            or widgets:SpecText(addon.Presets:SelectedSpecID())))
+        -- Two lines (user request 2026-11-26): the long build name no longer pushes the gear spec onto a broken line.
+        local spec = widgets:SpecText(addon.Presets:SelectedSpecID())
+        self.status:SetText(build and ("Active: " .. addon.Builds:DisplayName(build) .. "\nGear: as " .. spec)
+            or ("Active: " .. spec))
         self.status:SetTextColor(widgets:Color("good"))
     else
         self.status:SetText(reason == "Choose your specialization in /gv" and (addon.BuildPicker and addon.BuildPicker.frame and "Choose a build above to get recommendations." or "Choose a specialization above to get recommendations.")

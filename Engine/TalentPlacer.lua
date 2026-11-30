@@ -40,6 +40,12 @@ end
 -- status: "ok", "nobuild", "unreadable", "unsupported", "nopoints", "done", "failed".
 function placer:Place()
     local result = { placed = 0 }
+    -- A guide build without a point order (Builds:NoOrder): nothing is placed (agreed with the user 2026-11-26).
+    if addon.Builds and addon.Builds:NoOrder(addon.Builds:Chosen()) then
+        result.status = "noorder"
+        result.text = "This build's guide gives no point order: place its talents yourself."
+        return result
+    end
     local steps = self:Steps()
     if not steps then
         result.status, result.text = "nobuild", "Choose a build first."
@@ -78,6 +84,20 @@ function placer:Place()
     result.text = ("Placed %d point%s. Check the talent window and press Apply."):format(result.placed,
         result.placed == 1 and "" or "s")
     return result
+end
+
+-- Undoes the points placed but not applied yet (C_Traits.RollbackConfig, the talent window's Undo). Applied points
+-- are never touched. Returns true when something was undone.
+function placer:Rollback()
+    if not C_Traits or not C_Traits.RollbackConfig or not C_ClassTalents then return false end
+    local ok, configID = pcall(C_ClassTalents.GetActiveConfigID)
+    if not ok or not configID then return false end
+    if C_Traits.ConfigHasStagedChanges then
+        local okStaged, staged = pcall(C_Traits.ConfigHasStagedChanges, configID)
+        if okStaged and not staged then return false end
+    end
+    local okBack, done = pcall(C_Traits.RollbackConfig, configID)
+    return okBack and done ~= false
 end
 
 local windows = { "PlayerSpellsFrame", "ClassTalentFrame", "TalentFrame" }
@@ -132,6 +152,12 @@ function placer:OnPointsChanged()
         self.busy, self.last = false, GetTime()
         if not self:AutoEnabled() then return end
         local result = self:Run()
+        -- No point order: open the talent window for the player instead, when a point is waiting.
+        if result.status == "noorder" then
+            local read = addon.TalentAdvisor:Read()
+            if read and (read.unspent or 0) > 0 then self:OpenWindow() end
+            return
+        end
         if result.placed > 0 and addon.PanelLevelingPage and addon.PanelLevelingPage.placeNote then
             addon.PanelLevelingPage:ShowPlaceResult(result)
         end

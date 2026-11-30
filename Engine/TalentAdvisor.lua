@@ -174,6 +174,12 @@ function advisor:Suggest(level, opts)
     local steps
     -- A hybrid build brings its own talent order and replaces the guide choice.
     local build = addon.Builds and addon.Builds:Chosen()
+    -- A guide build without a point order: no suggestion (agreed with the user 2026-11-26).
+    if addon.Builds and addon.Builds:NoOrder(build) then
+        result.status = "noorder"
+        result.why = "This build's guide gives no point order, so there is no talent suggestion."
+        return result
+    end
     if build and build.order then
         steps = addon.Builds:Steps(build)
         result.guide, result.build = build.name, build

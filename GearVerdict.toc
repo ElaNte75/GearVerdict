@@ -2,7 +2,7 @@
 ## Title: GearVerdict
 ## Notes: Experimental base-stat gear comparisons for Forever.
 ## Author: GearVerdict
-## Version: 0.1.1
+## Version: 0.1.3
 ## IconTexture: Interface\AddOns\GearVerdict\Media\icon.tga
 ## AddonCompartmentFunc: GearVerdict_OnAddonCompartmentClick
 ## AddonCompartmentFuncOnEnter: GearVerdict_OnAddonCompartmentEnter
@@ -32,14 +32,23 @@ Data\TalentOrders.lua
 Data\TalentOrdersWowhead.lua
 Data\TalentBuilds.lua
 Data\TalentBuilds\WarriorBuilds.lua
+Data\TalentBuilds\IcyVeinsWarrior.lua
 Data\TalentBuilds\PaladinBuilds.lua
+Data\TalentBuilds\IcyVeinsPaladin.lua
 Data\TalentBuilds\HunterBuilds.lua
+Data\TalentBuilds\IcyVeinsHunter.lua
 Data\TalentBuilds\RogueBuilds.lua
+Data\TalentBuilds\IcyVeinsRogue.lua
 Data\TalentBuilds\PriestBuilds.lua
+Data\TalentBuilds\IcyVeinsPriest.lua
 Data\TalentBuilds\ShamanBuilds.lua
+Data\TalentBuilds\IcyVeinsShaman.lua
 Data\TalentBuilds\MageBuilds.lua
+Data\TalentBuilds\IcyVeinsMage.lua
 Data\TalentBuilds\WarlockBuilds.lua
+Data\TalentBuilds\IcyVeinsWarlock.lua
 Data\TalentBuilds\DruidBuilds.lua
+Data\TalentBuilds\IcyVeinsDruid.lua
 Engine\StatNormalization.lua
 Engine\ItemData.lua
 Engine\Scoring.lua
@@ -51,6 +60,7 @@ Engine\WeaponComparison.lua
 Engine\Builds.lua
 Engine\TalentAdvisor.lua
 Engine\TalentPlacer.lua
+Engine\TalentLayout.lua
 Display\RingPlacement.lua
 Display\Tooltips.lua
 Display\UpgradeIndicators.lua
@@ -63,9 +73,12 @@ Display\MerchantArrows.lua
 Display\UpgradeToast.lua
 Display\TalentHint.lua
 UI\PanelWidgets.lua
+UI\WindowLayers.lua
 UI\ControlPanel.lua
 UI\PanelStatPriority.lua
 UI\BuildPicker.lua
+UI\TalentView.lua
+UI\TalentOrderView.lua
 UI\PanelSpecPage.lua
 UI\PanelOptionsPage.lua
 UI\PanelWeightsPage.lua

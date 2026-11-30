@@ -201,6 +201,47 @@ function engine:Steps(build)
     return steps
 end
 
+-- True for a guide build that gives only its points per tree, not where each point goes (2026-11-26: the two
+-- Balance builds and one Priest build). GearVerdict neither suggests nor places talents for those.
+function engine:NoOrder(build)
+    return build ~= nil and not build.classic and not build.order
+end
+
+-- Where the build's points go, one step per level: its own order, or the chosen leveling guide for a classic
+-- build; nil when the guide gives no order.
+function engine:PointSteps(build)
+    if not build or self:NoOrder(build) then return nil end
+    if build.order then return self:Steps(build) end
+    return addon.TalentAdvisor and addon.TalentAdvisor:Steps(build.spec) or nil
+end
+
+-- Where a build comes from (2026-11-26, Icy Veins builds next to Wowhead's).
+-- SourceNames: the guides a build comes from, for the variant list's tooltip (classic builds: the leveling guide
+-- chosen on the Leveling page). The list rows show no source mark: it cut the names (user, 2026-11-26).
+function engine:SourceNames(build)
+    if not build then return {} end
+    if build.classic then
+        local guide = addon.TalentAdvisor and addon.TalentAdvisor:GuideName()
+        return guide and { guide } or {}
+    end
+    if build.sources then return build.sources end
+    local first = build.source and build.source:match("^([^,]+)")
+    return first and { first } or {}
+end
+
+-- "Source: Wowhead (updated 2026/11/04), Icy Veins (updated 2026/11/04)." for the end of the description.
+function engine:SourceText(build)
+    if not build or build.classic then return nil end
+    local parts = {}
+    for _, text in ipairs({ build.source, build.alsoSource }) do
+        local name = text:match("^([^,]+)")
+        local date = text:match("updated ([%d/]+)")
+        if name then parts[#parts + 1] = date and (name .. " (updated " .. date .. ")") or name end
+    end
+    if #parts == 0 then return nil end
+    return "Source: " .. table.concat(parts, ", ") .. "."
+end
+
 -- The names of a build's key talents (data field key), at most `limit` (default 4), for the description line.
 function engine:KeyNames(build, limit)
     local names = {}

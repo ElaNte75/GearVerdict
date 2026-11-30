@@ -78,6 +78,7 @@ function page:Create(parent, panel)
     local reset = widgets:Button(frame, "Reset position", 110, function() panel:ResetPosition() end)
     reset:SetPoint("TOPLEFT", self.minimap, "BOTTOMLEFT", 4, -6)
     widgets:Tooltip(reset, "Reset position", "Move the window back to the middle of the screen.")
+
     return frame
 end
 
