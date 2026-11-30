@@ -12,12 +12,14 @@ local ROW_HEIGHT = 22
 local LABEL_WIDTH = 78
 local BUTTON_GAP = 10
 -- The Specialization drop-down is narrow (spec names are short), the Variant one gets the rest (user request
--- 2026-11-26: variant names are long and did not fit). The talent trees moved to their own Talents page
--- (2026-11-30), so the old "Talents" button is gone and the two drop-downs fill the whole width.
+-- 2026-11-26: variant names are long and did not fit). The talent trees live on their own Talents page
+-- (2026-11-30); the "Talent Setup" button at the right of the Variant goes there, so nobody stays here not knowing
+-- what to do next (user request 2026-11-30).
 local SPEC_WIDTH = 170   -- wider since the window grew (user request 2026-11-30)
+local SETUP_WIDTH = 110
 local function variantWidth()
     local width = addon.ControlPanel and addon.ControlPanel.contentWidth or 452
-    return width - 8 - BUTTON_GAP - SPEC_WIDTH
+    return width - 8 - 2 * BUTTON_GAP - SPEC_WIDTH - SETUP_WIDTH
 end
 
 -- Defense <-> Offense meter (user request 2026-11-21) for every build except healers: the share of the build's talent
@@ -239,6 +241,15 @@ function picker:Create(frame, anchor, gap)
     self.variantButton = widgets:Button(frame, "", variantWidth(), function() self:OpenVariants() end)
     self.variantButton:SetPoint("LEFT", self.specButton, "RIGHT", BUTTON_GAP, 0)
     self.variantButton:SetHeight(28)
+    self.setupButton = widgets:Button(frame, "Talent Setup", SETUP_WIDTH, function()
+        self.specPopup:Hide()
+        self.variantPopup:Hide()
+        if addon.ControlPanel then addon.ControlPanel:Select("talents") end
+    end)
+    self.setupButton:SetPoint("LEFT", self.variantButton, "RIGHT", BUTTON_GAP, 0)
+    self.setupButton:SetHeight(28)
+    widgets:Tooltip(self.setupButton, "Talent Setup", "Opens the Talents page: the talent trees of this variant at "
+        .. "level 60, Auto Talents to place your points, and the Talent Order list.")
     self.variantLabel = frame:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
     self.variantLabel:SetPoint("BOTTOMLEFT", self.variantButton, "TOPLEFT", 0, 4)
     self.variantLabel:SetText("Variant")
@@ -276,6 +287,7 @@ function picker:Update()
     self.specButton:SetText(spec and (addon.SpecDetection:SpecName(spec) or "?") or "Choose")
     self.variantButton:SetText(build and addon.Builds:VariantName(build) or "-")
     self.variantButton:SetEnabled(build ~= nil)
+    self.setupButton:SetEnabled(build ~= nil)
     self.specPopup:Hide()
     self.variantPopup:Hide()
     self:ShowBuild(build)

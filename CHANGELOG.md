@@ -9,6 +9,7 @@
 - Control Panel: one fixed size for every page, the old 90% is the new 100%, and a wider Specialization button
 - The Control Panel stays open when the game's talent window opens, and the window you click comes to the front
 - Facts page rewritten in plain words
+- New: "Talent Setup" button next to the Variant opens the Talents page, and a "Specialization" button there goes back
 
 ## 0.1.2 (2026-11-23)
 

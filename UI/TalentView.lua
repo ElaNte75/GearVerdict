@@ -47,6 +47,12 @@ function view:Create(parent, panel)
     widgets:Tooltip(self.auto, "Auto Talents", "Puts ALL your unspent talent points into the game's talent window, "
         .. "in the order of this build, and opens it. Points placed earlier but not applied are undone first. It "
         .. "never presses Apply: check the points and press Apply yourself (Reset there undoes them).")
+    -- Back to the Specialization page (user request 2026-11-30), the pair of its "Talent Setup" button.
+    self.back = widgets:Button(frame, "Specialization", 120, function() panel:Select("spec") end)
+    -- In the same row as the other two, at their left: Specialization, Auto Talents, Talent Order.
+    self.back:SetPoint("RIGHT", self.auto, "LEFT", -8, 0)
+    widgets:Tooltip(self.back, "Specialization", "Back to the Specialization page, to choose another specialization "
+        .. "or variant.")
     self.headers, self.icons = {}, {}
     -- Going to another page closes the Talent Order list and forgets the last result. When the whole panel hides
     -- (closed, combat, or closed by the game for a moment, see UI/WindowLayers.lua) the list stays part of it and
