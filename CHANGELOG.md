@@ -6,6 +6,7 @@
 - New: Loot History page: every weapon or armor piece you loot, what GearVerdict said then, and whether you equipped it (disagreements are colored)
 - Items the game has not loaded yet (fresh dungeon drops) now get their verdict in the open tooltip and their upgrade notice once their data arrives
 - When the item you wear is worth nothing for your role, a better item is shown like one for an empty slot ("Upgrade", no percent), naming what it replaces
+- Control Panel menu in a clearer order, in three groups: your game (Specialization, Talents, Leveling, Loot History), settings (Custom Weights, Options, Interface), and Facts
 
 ## 0.1.3 (2026-11-30)
 

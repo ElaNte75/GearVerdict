@@ -12,25 +12,28 @@ local LOGO = "Interface\\AddOns\\GearVerdict\\Media\\icon.tga"
 local ICONS = "Interface\\Icons\\"
 panel.contentWidth = WIDTH - SIDEBAR - 2 * PADDING
 
+-- Menu order (2026-12-04, user request): three groups, from what is used most to what is set once.
+-- Your game (spec, talents, leveling, loot) / how GearVerdict judges and looks / information.
+-- groupStart = a thin line and a little space above this entry.
 panel.pages = {
     { key = "spec", icon = "class", label = "Specialization", module = "PanelSpecPage",
       note = "Choose the specialization GearVerdict compares gear for." },
     -- The talent trees of the chosen variant (2026-11-30, before that a window of its own).
     { key = "talents", icon = "Ability_Marksmanship", label = "Talents", module = "TalentView",
       note = "The talent trees of your variant at level 60, and placing its points." },
-    { key = "options", icon = "INV_Misc_Spyglass_02", label = "Options", module = "PanelOptionsPage",
-      note = "How upgrades look in your bags and in tooltips." },
-    { key = "weights", icon = "INV_Misc_Note_01", label = "Custom Weights", module = "PanelWeightsPage",
-      note = "How much each stat is worth for your specialization." },
     { key = "leveling", icon = "INV_Misc_Book_09", label = "Leveling", module = "PanelLevelingPage",
       note = "Help while leveling: which talent to take next." },
-    { key = "interface", icon = "INV_Misc_Gear_01", label = "Interface", module = "PanelInterfacePage",
-      note = "Colors of this window and how it behaves." },
     -- Every equippable item looted, with what GearVerdict said then (2026-12-04).
     { key = "lootHistory", icon = "INV_Box_01", label = "Loot History", module = "PanelLootHistoryPage",
       note = "What you looted, what GearVerdict said, and what you equipped." },
+    { key = "weights", icon = "INV_Misc_Note_01", label = "Custom Weights", module = "PanelWeightsPage",
+      note = "How much each stat is worth for your specialization.", groupStart = true },
+    { key = "options", icon = "INV_Misc_Spyglass_02", label = "Options", module = "PanelOptionsPage",
+      note = "How upgrades look in your bags and in tooltips." },
+    { key = "interface", icon = "INV_Misc_Gear_01", label = "Interface", module = "PanelInterfacePage",
+      note = "Colors of this window and how it behaves." },
     { key = "facts", icon = "INV_Misc_QuestionMark", label = "Facts", module = "PanelFactsPage",
-      note = "What GearVerdict does, what it does not do, and what is planned." },
+      note = "What GearVerdict does, what it does not do, and what is planned.", groupStart = true },
 }
 
 local function options() return GearVerdictDB.options end
@@ -327,7 +330,19 @@ function panel:Build()
     local previous
     for index, page in ipairs(self.pages) do
         local button = navButton(sidebar, page.label, page.icon)
-        if index == 1 then button:SetPoint("TOPLEFT", 0, -14) else button:SetPoint("TOPLEFT", previous, "BOTTOMLEFT", 0, -2) end
+        if index == 1 then
+            button:SetPoint("TOPLEFT", 0, -14)
+        elseif page.groupStart then
+            -- A thin line between the menu groups.
+            local divider = sidebar:CreateTexture(nil, "ARTWORK")
+            divider:SetHeight(1)
+            divider:SetPoint("TOPLEFT", previous, "BOTTOMLEFT", 12, -7)
+            divider:SetPoint("RIGHT", sidebar, "RIGHT", -12, 0)
+            widgets:Fill(divider, "divider")
+            button:SetPoint("TOPLEFT", previous, "BOTTOMLEFT", 0, -15)
+        else
+            button:SetPoint("TOPLEFT", previous, "BOTTOMLEFT", 0, -2)
+        end
         button:SetPoint("RIGHT", sidebar, "RIGHT", -1, 0)
         button:SetScript("OnClick", function() self:Select(page.key) end)
         self.buttons[page.key], previous = button, button
