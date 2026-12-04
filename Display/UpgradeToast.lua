@@ -87,13 +87,44 @@ function toast:Scan(all)
     for key, count in pairs(counts) do
         if (all or count > (before[key] or 0)) and not self.told[key] then
             local link = current[key]
-            local result = addon.Comparison:Evaluate(link)
+            local result, reason = addon.Comparison:Evaluate(link)
             if addon.Comparison:IsUpgrade(result) then
                 self.told[key] = true
                 self:Push(link, result)
+            elseif not result and reason == "Item data unavailable" then
+                self:Later(key, link)
             end
         end
     end
+end
+
+-- A new item whose data the game has not loaded yet (fresh dungeon drops): before 2026-12-04 it was skipped for
+-- good, because the next scan no longer sees it as new. Now it is judged again once its data has arrived
+-- (and a few more times, a second apart, if a worn item is still loading), as long as it is still in the bags.
+function toast:Later(key, link)
+    self.later = self.later or {}
+    if self.later[key] then return end
+    self.later[key] = 0
+    local function retry()
+        local tries = self.later[key]
+        if not tries then return end
+        if self.told[key] or not (self.known and self.known[key]) or not self:Enabled() then
+            self.later[key] = nil
+            return
+        end
+        local result, reason = addon.Comparison:Evaluate(link)
+        if addon.Comparison:IsUpgrade(result) then
+            self.later[key] = nil
+            self.told[key] = true
+            self:Push(link, result)
+        elseif not result and reason == "Item data unavailable" and tries < 10 then
+            self.later[key] = tries + 1
+            C_Timer.After(1, retry)
+        else
+            self.later[key] = nil
+        end
+    end
+    addon.ItemData:WhenLoaded(link, function() C_Timer.After(0.2, retry) end)
 end
 
 -- Safety catch: once the item has left the bags (equipped, sold, destroyed) its notice closes at once,
@@ -164,10 +195,14 @@ function toast:Show(frame, item)
     local changes, entry = self:Changes(item.result)
     local versus = entry and entry.previousName and ("Upgrade for you  |cffffd100vs|r " .. entry.previousName)
         or "Upgrade for you  (empty slot)"
+    if entry and entry.fromNothing and entry.previousName then
+        versus = "Upgrade for you  |cffffd100instead of|r " .. entry.previousName .. " (worth nothing for you)"
+    end
     if item.sample then versus = "Example notice (an item you wear)" end
     frame.versus:SetText(versus)
     frame.stats:SetText(changes)
     local percentMode = GearVerdictDB.options and GearVerdictDB.options.valueMode == "percent"
+    -- Same as an empty slot: points (no % can be worked out from nothing).
     local value = entry and (percentMode and entry.percent and string.format("%+.1f%%", entry.percent)
         or string.format("%+.2f pts", entry.delta)) or ""
     frame.value:SetText(value)

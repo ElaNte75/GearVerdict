@@ -49,3 +49,39 @@ end
 function data:Loaded(id, success)
     if success then self.pending[id] = nil end
 end
+
+-- Calls callback() once the game has the item's data (name, slot, stats), right away if it already has it.
+-- New drops (dungeon loot, rolls) are often not known to the client yet; instead of giving up, the caller
+-- waits here and tries again (2026-12-04). One wait per item at a time; every callback is kept.
+data.waiting = {}
+function data:WhenLoaded(link, callback)
+    if type(link) ~= "string" or not addon:IsPublic(link) or type(callback) ~= "function" then return end
+    if C_Item.GetItemInfo(link) then callback(); return end
+    local id = tonumber(link:match("item:(%d+)"))
+    if not id then return end
+    local list = self.waiting[id]
+    if list then list[#list + 1] = callback; return end
+    list = { callback }
+    self.waiting[id] = list
+    local function finish()
+        if self.waiting[id] ~= list then return end
+        self.waiting[id] = nil
+        for _, call in ipairs(list) do pcall(call) end
+    end
+    local item = Item and Item.CreateFromItemID and Item:CreateFromItemID(id)
+    if item and item.ContinueOnItemLoad and not (item.IsItemEmpty and item:IsItemEmpty()) then
+        item:ContinueOnItemLoad(finish)
+    else
+        if C_Item.RequestLoadItemDataByID then C_Item.RequestLoadItemDataByID(id) end
+    end
+    -- Safety net (no item mixin, or its answer never comes): look again a few times, then stop.
+    local tries = 0
+    local function poll()
+        if self.waiting[id] ~= list then return end
+        tries = tries + 1
+        if C_Item.GetItemInfo(link) then finish()
+        elseif tries < 20 then C_Timer.After(0.5, poll)
+        else self.waiting[id] = nil end
+    end
+    C_Timer.After(0.5, poll)
+end

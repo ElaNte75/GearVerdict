@@ -71,6 +71,7 @@ Display\QuestArrows.lua
 Display\DungeonJournalArrows.lua
 Display\MerchantArrows.lua
 Display\UpgradeToast.lua
+Display\LootArrows.lua
 Display\TalentHint.lua
 UI\PanelWidgets.lua
 UI\WindowLayers.lua
@@ -85,6 +86,8 @@ UI\PanelWeightsPage.lua
 UI\PanelLevelingPage.lua
 UI\PanelInterfacePage.lua
 UI\PanelFactsPage.lua
+UI\PanelLootHistoryPage.lua
 UI\WeightTransferDialog.lua
 UI\MinimapIcon.lua
+Core\LootHistory.lua
 Core\Core.lua

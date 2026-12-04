@@ -87,6 +87,8 @@ function compare:Option(context, slot, new, old, partner)
     return { slot = slot, delta = delta, empty = empty, upgrade = upgrade == true, weaponReason = reason,
         previousName = previousName, previousLink = context.links[slot] or context.links[MAIN],
         partner = partner and partner.item.name,
+        -- Worn weapons worth nothing for this role: shown like an empty slot (see Comparison.lua).
+        fromNothing = not empty and oldScore <= 0 and delta > 0.01 or nil,
         percent = not GearVerdictDB.capsEnabled and oldScore > 0 and delta / oldScore * 100 or nil }
 end
 

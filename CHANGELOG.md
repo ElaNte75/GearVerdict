@@ -1,5 +1,12 @@
 # GearVerdict changelog
 
+## Unreleased (2026-12-04)
+
+- New: upgrade arrows on the loot window and on the Need / Greed / Pass roll frames
+- New: Loot History page: every weapon or armor piece you loot, what GearVerdict said then, and whether you equipped it (disagreements are colored)
+- Items the game has not loaded yet (fresh dungeon drops) now get their verdict in the open tooltip and their upgrade notice once their data arrives
+- When the item you wear is worth nothing for your role, a better item is shown like one for an empty slot ("Upgrade", no percent), naming what it replaces
+
 ## 0.1.3 (2026-11-30)
 
 - New: Talents page in the Control Panel, showing the three talent trees of your variant as they look at level 60

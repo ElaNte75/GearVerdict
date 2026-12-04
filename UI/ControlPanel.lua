@@ -26,6 +26,9 @@ panel.pages = {
       note = "Help while leveling: which talent to take next." },
     { key = "interface", icon = "INV_Misc_Gear_01", label = "Interface", module = "PanelInterfacePage",
       note = "Colors of this window and how it behaves." },
+    -- Every equippable item looted, with what GearVerdict said then (2026-12-04).
+    { key = "lootHistory", icon = "INV_Box_01", label = "Loot History", module = "PanelLootHistoryPage",
+      note = "What you looted, what GearVerdict said, and what you equipped." },
     { key = "facts", icon = "INV_Misc_QuestionMark", label = "Facts", module = "PanelFactsPage",
       note = "What GearVerdict does, what it does not do, and what is planned." },
 }

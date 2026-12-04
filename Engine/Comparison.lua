@@ -57,6 +57,9 @@ function comparison:Evaluate(link, levelsAhead)
             local entry = { slot = slot, delta = delta, empty = items[slot] == nil,
                 previousName = previous.name, previousLink = GetInventoryItemLink("player", slot),
                 percent = not GearVerdictDB.capsEnabled and oldScore > 0 and delta / oldScore * 100 or nil }
+            -- What is worn here is worth nothing for this role and the new item is worth something: shown like an
+            -- empty slot (no %, 2026-12-04 user request). Only the display changes, not the judgement.
+            entry.fromNothing = not entry.empty and oldScore <= 0 and delta > 0.01 or nil
             local upgrade, armorReason = addon.ArmorPreference:Judge(candidate, items[slot], delta)
             entry.upgrade, entry.armorReason = entry.empty or upgrade == true, armorReason
             comparisons[#comparisons + 1] = entry
