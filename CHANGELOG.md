@@ -1,6 +1,6 @@
 # GearVerdict changelog
 
-## Unreleased (2026-12-04)
+## 0.1.4 (2026-12-06)
 
 - New: upgrade arrows on the loot window and on the Need / Greed / Pass roll frames
 - New: Loot History page: every weapon or armor piece you loot, what GearVerdict said then, and whether you equipped it (disagreements are colored)
