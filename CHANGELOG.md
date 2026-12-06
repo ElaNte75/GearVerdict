@@ -7,6 +7,7 @@
 - Items the game has not loaded yet (fresh dungeon drops) now get their verdict in the open tooltip and their upgrade notice once their data arrives
 - When the item you wear is worth nothing for your role, a better item is shown like one for an empty slot ("Upgrade", no percent), naming what it replaces
 - Control Panel menu in a clearer order, in three groups: your game (Specialization, Talents, Leveling, Loot History), settings (Custom Weights, Options, Interface), and Facts
+- New level-up talent card: the talent's icon, its tree, its name, which point of the build it is, rank and countdown, one per line on a dark card with a gold frame that reads well over the talent window. Close it sooner with the X; unlock the padlock to drag it anywhere, and it remembers where you left it
 
 ## 0.1.3 (2026-11-30)
 
