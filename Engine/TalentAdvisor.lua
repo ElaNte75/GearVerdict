@@ -24,9 +24,84 @@ end
 
 function advisor:GuideName(key) return self.GUIDES[key or self:GuideKey()] end
 
+-- Wowhead's leveling order is offered only to players who had picked it before (user, 2026-12-08): they can switch
+-- between it and Icy Veins; everyone else follows Icy Veins and never sees it. Remembered in wowheadGuideKept.
+advisor.GUIDE_ORDER = { "icyveins", "wowhead" }
+-- Names in the Variant list below 60 (user, 2026-12-08); the description's source line says which site.
+advisor.GUIDE_LABELS = { icyveins = "Leveling guide", wowhead = "Previous choice" }
+function advisor:GuideLabel(key) return self.GUIDE_LABELS[key or self:GuideKey()] end
+function advisor:GuideAvailable(key)
+    if not self.GUIDES[key] then return false end
+    if key ~= "wowhead" then return true end
+    local db = options()
+    return db.levelingGuide == "wowhead" or db.wowheadGuideKept == true
+end
+
+function advisor:Guides()
+    local list = {}
+    for _, key in ipairs(self.GUIDE_ORDER) do
+        if self:GuideAvailable(key) then list[#list + 1] = key end
+    end
+    return list
+end
+
+function advisor:SetGuide(key)
+    local db = GearVerdictDB and GearVerdictDB.options
+    if not db or not self:GuideAvailable(key) then return end
+    if self:GuideKey() == "wowhead" then db.wowheadGuideKept = true end
+    db.levelingGuide = key
+end
+
+-- Where the talents (and, below 60, the stats) of a classic build come from, for the end of its description
+-- (user request 2026-12-08). Data: Data/TalentOrders.lua (Icy Veins leveling guides) and TalentOrdersWowhead.lua
+-- (the first build's talent order of the Wowhead talent page; Rogue, Warlock, Balance and Restoration Druid:
+-- Wowhead's leveling guide). Stats below 60: the spec's leveling table (Data/PresetsLeveling.lua).
+advisor.READ_DATE = "2026-11-17"
+advisor.REREAD = { [102] = "2026-12-08", [72] = "2026-12-08", [258] = "2026-12-08", [261] = "2026-12-08", [255] = "2026-12-08" }
+local WOWHEAD_LEVELING = { [102] = true, [105] = true }
+
+local function specLabel(specID)
+    local preset = addon.Presets and addon.Presets.bySpec[specID]
+    return preset and preset.label or "?"
+end
+
+function advisor:SourceText(specID, key)
+    key = key or self:GuideKey()
+    local preset = addon.Presets and addon.Presets.bySpec[specID]
+    if not preset then return nil end
+    local label, talents = specLabel(specID)
+    if key == "wowhead" then
+        if WOWHEAD_LEVELING[specID] or preset.class == "ROGUE" or preset.class == "WARLOCK" then
+            talents = "Wowhead's " .. label .. " leveling guide"
+        else
+            talents = "Wowhead's " .. label .. " talent page, first build's talent order"
+        end
+        talents = talents .. " (read " .. self.READ_DATE .. ")"
+    else
+        -- Feral Cat and Bear share one Icy Veins guide.
+        talents = "the Icy Veins " .. label:gsub("^Feral %a+", "Feral") .. " leveling guide (read "
+            .. (self.REREAD[specID] or self.READ_DATE) .. ")"
+    end
+    local text = "Source: talents from " .. talents
+    if addon.Presets:IsLeveling() then
+        local leveling = preset.levelingTable
+        if not leveling then
+            text = text .. "; stats below 60: its level 60 weights (no leveling guide lists stats for it)"
+        elseif leveling.source:find("^Wowhead") then
+            text = text .. "; stats below 60 from Wowhead's " .. label .. " leveling guide"
+        elseif key == "icyveins" then
+            text = text .. "; stats below 60 from the same guide"
+        else
+            text = text .. "; stats below 60 from the Icy Veins leveling guide"
+        end
+    end
+    return text .. "."
+end
+
 -- The old "Suggest next talent" option of the Options page becomes the master switch.
 function advisor:Migrate()
     local db = GearVerdictDB and GearVerdictDB.options
+    if db and db.levelingGuide == "wowhead" then db.wowheadGuideKept = true end
     if not db or db.talentHint == nil then return end
     if db.levelingEnabled == nil then db.levelingEnabled = db.talentHint and true or nil end
     db.talentHint = nil

@@ -1,9 +1,9 @@
 local addon = {}
-local where = { MinimapIcon = "UI", Builds = "Engine", TalentPlacer = "Engine", TalentBuilds = "Data", WarriorBuilds = "Data/TalentBuilds", PaladinBuilds = "Data/TalentBuilds", HunterBuilds = "Data/TalentBuilds", RogueBuilds = "Data/TalentBuilds", PriestBuilds = "Data/TalentBuilds", ShamanBuilds = "Data/TalentBuilds", MageBuilds = "Data/TalentBuilds", WarlockBuilds = "Data/TalentBuilds", DruidBuilds = "Data/TalentBuilds", BuildPicker = "UI", BagArrows = "Display", BagnonAdapter = "Display", Bootstrap = "Core", Comparison = "Engine", ControlPanel = "UI", Core = "Core", Eligibility = "Engine", ArmorPreference = "Engine", WeaponData = "Engine", WeaponComparison = "Engine", WeaponGuide = "Data", ItemData = "Engine", PanelInterfacePage = "UI", PanelFactsPage = "UI", PanelOptionsPage = "UI", PanelSpecPage = "UI", PanelStatPriority = "UI", PanelWeightsPage = "UI", PanelWidgets = "UI", Presets = "Data", QuestArrows = "Display", QuestSellCoin = "Display", DungeonJournalArrows = "Display", MerchantArrows = "Display", UpgradeToast = "Display", RingPlacement = "Display", Scoring = "Engine", SpecDetection = "Data", StatNormalization = "Engine", Tooltips = "Display", UpgradeIndicators = "Display", WeightString = "Data", WeightTransferDialog = "UI", Weights = "Data", TalentOrders = "Data", TalentOrdersWowhead = "Data", PanelLevelingPage = "UI", TalentAdvisor = "Engine", TalentHint = "Display", Warrior = "Data/Presets", Paladin = "Data/Presets", Hunter = "Data/Presets", Rogue = "Data/Presets", Priest = "Data/Presets", Shaman = "Data/Presets", Mage = "Data/Presets", Warlock = "Data/Presets", Druid = "Data/Presets" }
+local where = { MinimapIcon = "UI", Builds = "Engine", FormTracker = "Engine", TalentPlacer = "Engine", TalentBuilds = "Data", WarriorBuilds = "Data/TalentBuilds", PaladinBuilds = "Data/TalentBuilds", HunterBuilds = "Data/TalentBuilds", RogueBuilds = "Data/TalentBuilds", PriestBuilds = "Data/TalentBuilds", ShamanBuilds = "Data/TalentBuilds", MageBuilds = "Data/TalentBuilds", WarlockBuilds = "Data/TalentBuilds", DruidBuilds = "Data/TalentBuilds", BuildPicker = "UI", BagArrows = "Display", BagnonAdapter = "Display", Bootstrap = "Core", Comparison = "Engine", ControlPanel = "UI", Core = "Core", Eligibility = "Engine", ArmorPreference = "Engine", WeaponData = "Engine", WeaponComparison = "Engine", WeaponGuide = "Data", ItemData = "Engine", PanelInterfacePage = "UI", PanelFactsPage = "UI", PanelOptionsPage = "UI", PanelSpecPage = "UI", PanelStatPriority = "UI", PanelWeightsPage = "UI", PanelWidgets = "UI", Presets = "Data", QuestArrows = "Display", QuestSellCoin = "Display", DungeonJournalArrows = "Display", MerchantArrows = "Display", UpgradeToast = "Display", RingPlacement = "Display", Scoring = "Engine", SpecDetection = "Data", StatNormalization = "Engine", Tooltips = "Display", UpgradeIndicators = "Display", WeightString = "Data", WeightTransferDialog = "UI", Weights = "Data", TalentOrders = "Data", TalentOrdersWowhead = "Data", PanelLevelingPage = "UI", TalentAdvisor = "Engine", TalentHint = "Display", Warrior = "Data/Presets", Paladin = "Data/Presets", Hunter = "Data/Presets", Rogue = "Data/Presets", Priest = "Data/Presets", Shaman = "Data/Presets", Mage = "Data/Presets", Warlock = "Data/Presets", Druid = "Data/Presets", PresetsLeveling = "Data" }
 local function path(name) return where[name] .. "/" .. name .. ".lua" end
-local files = { "Bootstrap", "SpecDetection", "Presets", "Warrior", "Paladin", "Hunter", "Rogue", "Priest", "Shaman", "Mage", "Warlock", "Druid", "WeaponGuide", "Weights", "WeightString", "TalentOrders", "TalentOrdersWowhead", "TalentBuilds", "WarriorBuilds", "PaladinBuilds", "HunterBuilds", "RogueBuilds", "PriestBuilds", "ShamanBuilds", "MageBuilds", "WarlockBuilds", "DruidBuilds", "Builds", "TalentAdvisor", "TalentPlacer", "TalentHint", "StatNormalization", "ItemData", "Scoring", "Eligibility", "ArmorPreference", "WeaponData", "Comparison", "WeaponComparison", "RingPlacement", "Tooltips", "UpgradeIndicators", "BagArrows", "BagnonAdapter", "QuestSellCoin", "QuestArrows", "DungeonJournalArrows", "MerchantArrows", "UpgradeToast", "PanelWidgets", "ControlPanel", "PanelStatPriority", "BuildPicker", "PanelSpecPage", "PanelOptionsPage", "PanelLevelingPage", "PanelWeightsPage", "PanelInterfacePage", "PanelFactsPage", "WeightTransferDialog", "MinimapIcon", "Core" }
+local files = { "Bootstrap", "SpecDetection", "Presets", "Warrior", "Paladin", "Hunter", "Rogue", "Priest", "Shaman", "Mage", "Warlock", "Druid", "PresetsLeveling", "WeaponGuide", "Weights", "WeightString", "TalentOrders", "TalentOrdersWowhead", "TalentBuilds", "WarriorBuilds", "PaladinBuilds", "HunterBuilds", "RogueBuilds", "PriestBuilds", "ShamanBuilds", "MageBuilds", "WarlockBuilds", "DruidBuilds", "Builds", "FormTracker", "TalentAdvisor", "TalentPlacer", "TalentHint", "StatNormalization", "ItemData", "Scoring", "Eligibility", "ArmorPreference", "WeaponData", "Comparison", "WeaponComparison", "RingPlacement", "Tooltips", "UpgradeIndicators", "BagArrows", "BagnonAdapter", "QuestSellCoin", "QuestArrows", "DungeonJournalArrows", "MerchantArrows", "UpgradeToast", "PanelWidgets", "ControlPanel", "PanelStatPriority", "BuildPicker", "PanelSpecPage", "PanelOptionsPage", "PanelLevelingPage", "PanelWeightsPage", "PanelInterfacePage", "PanelFactsPage", "WeightTransferDialog", "MinimapIcon", "Core" }
 for _, name in ipairs(files) do assert(loadfile(path(name))) end
-for _, name in ipairs({ "Bootstrap", "SpecDetection", "Presets", "Warrior", "Paladin", "Hunter", "Rogue", "Priest", "Shaman", "Mage", "Warlock", "Druid", "WeaponGuide", "Weights", "WeightString", "TalentOrders", "TalentOrdersWowhead", "TalentBuilds", "WarriorBuilds", "PaladinBuilds", "HunterBuilds", "RogueBuilds", "PriestBuilds", "ShamanBuilds", "MageBuilds", "WarlockBuilds", "DruidBuilds", "Builds", "TalentAdvisor", "TalentPlacer", "TalentHint", "StatNormalization", "ItemData", "Scoring", "Eligibility", "ArmorPreference", "WeaponData", "Comparison", "WeaponComparison", "RingPlacement", "Tooltips", "UpgradeIndicators", "BagArrows", "BagnonAdapter", "QuestSellCoin", "QuestArrows", "DungeonJournalArrows", "MerchantArrows", "UpgradeToast", "PanelStatPriority" }) do
+for _, name in ipairs({ "Bootstrap", "SpecDetection", "Presets", "Warrior", "Paladin", "Hunter", "Rogue", "Priest", "Shaman", "Mage", "Warlock", "Druid", "PresetsLeveling", "WeaponGuide", "Weights", "WeightString", "TalentOrders", "TalentOrdersWowhead", "TalentBuilds", "WarriorBuilds", "PaladinBuilds", "HunterBuilds", "RogueBuilds", "PriestBuilds", "ShamanBuilds", "MageBuilds", "WarlockBuilds", "DruidBuilds", "Builds", "FormTracker", "TalentAdvisor", "TalentPlacer", "TalentHint", "StatNormalization", "ItemData", "Scoring", "Eligibility", "ArmorPreference", "WeaponData", "Comparison", "WeaponComparison", "RingPlacement", "Tooltips", "UpgradeIndicators", "BagArrows", "BagnonAdapter", "QuestSellCoin", "QuestArrows", "DungeonJournalArrows", "MerchantArrows", "UpgradeToast", "PanelStatPriority" }) do
     assert(loadfile(path(name)))("GearVerdict", addon)
 end
 local tests = 0
@@ -731,12 +731,12 @@ end
 check(specCount == 28 and allValid, "All 28 specs of the nine classes have a complete, labeled preset")
 check(P.bySpec[103].label == "Feral Cat Druid" and P.bySpec[253].label == "Beast Mastery Hunter"
     and D:SpecName(104, "DRUID") == "Feral Bear", "Preset labels use spec and class names")
-check(P.bySpec[263].basis == "simulated" and P.bySpec[263].weights.ITEM_MOD_EXPERTISE_RATING_SHORT == 4.06
+check(P.bySpec[263].basis == "simulated" and P.bySpec[263].weights.ITEM_MOD_EXPERTISE_RATING_SHORT == 4.31
     and W:Keys(263)[1] == "ITEM_MOD_EXPERTISE_RATING_SHORT", "Enhancement uses the MythicSim numbers")
 check(P.bySpec[257].basis == "guide" and P:BasisText(P.bySpec[257]) ~= P:BasisText(P.bySpec[263]),
     "Guide-only presets are labeled differently from simulated ones")
-check(P.bySpec[64].caps.ITEM_MOD_HIT_RATING_SHORT.threshold == 160 and P.bySpec[71].caps.ITEM_MOD_HIT_RATING_SHORT.threshold == 80,
-    "Spell hit cap 160 for casters, melee hit cap 80 for melee")
+check(P.bySpec[64].caps.ITEM_MOD_HIT_RATING_SHORT.threshold == 170 and P.bySpec[71].caps.ITEM_MOD_HIT_RATING_SHORT.threshold == 80,
+    "Spell hit cap 170 for casters, melee hit cap 80 for melee")
 function UnitClass() return "Priest", "PRIEST" end
 check(not P:IsSupported(263) and P:IsSupported(257) and #D:ClassSpecs() == 3, "Spec list and support follow the player class")
 P:SetManualSpecID(257)
@@ -772,14 +772,171 @@ P:SetManualSpecID(263)
 local SP = addon.PanelStatPriority
 local bars = SP:Entries(263)
 check(#bars == 11 and bars[1].name == "Expertise" and bars[1].share == 1 and bars[#bars].name == "Armor Pen."
-    and math.abs(bars[2].share - 2.2 / 4.06) < 0.0001, "Priority bars: strongest first, length relative to the first")
+    and math.abs(bars[2].share - 2.2 / 4.31) < 0.0001, "Priority bars: strongest first, length relative to the first")
 W:Set(263, "ITEM_MOD_AGILITY_SHORT", 5)
 W:Set(263, "ITEM_MOD_ARMOR_PENETRATION_RATING_SHORT", 0)
 bars = SP:Entries(263)
 check(bars[1].name == "Agility" and bars[1].custom and #bars == 10, "Priority bars follow custom weights and hide zero stats")
 W:ResetAll(263)
-check(SP:CapsText(P.bySpec[263]):find("16%% %(160%) for spells") and SP:CapsText(P.bySpec[71]) == "Caps (counted only at level 60 with caps turned on): Hit 8% (80 rating), Expertise 6.5% (65 rating)."
-    and SP:CapsText(P.bySpec[257]) == nil, "Caps line fits the spec")
+check(SP:CapsText(P.bySpec[263]):find("17%% %(170 rating, the spell cap") and SP:CapsText(P.bySpec[71]) == "At level 60: Hit counts until 8% (80 rating) and is worth as much as your best stat until then; at the cap it counts 0 and its share goes to your other stats; Expertise cap 6.5% (65 rating) only with caps turned on."
+    and SP:CapsText(P.bySpec[257]) == nil and SP:CapsText(P.bySpec[71].levelingTable) == nil, "Caps line fits the spec")
+-- Two tables: leveling guide order below 60, level 60 table at 60 (agreed 2026-12-08)
+do
+    local savedLevel, savedClass, savedRating = UnitLevel, UnitClass, GetCombatRating
+    local levelingCount = 0
+    for _, preset in pairs(P.bySpec) do
+        local leveling = preset.levelingTable
+        if leveling then
+            levelingCount = levelingCount + 1
+            local ok = leveling.leveling and leveling.basis == "leveling" and P.basisText.leveling
+                and leveling.caps == P.caps.none and leveling.class == preset.class and leveling.label == preset.label
+                and type(leveling.source) == "string" and type(leveling.order) == "string"
+                and rawget(leveling, "weights") ~= preset.weights
+            local top = 0
+            for key, value in pairs(leveling.weights) do
+                if not W.names[key] or not WS.exportNames[key] or type(value) ~= "number" or value < 0.1 or value > 1 then ok = false end
+                top = math.max(top, value)
+            end
+            if not ok or top ~= 1 or not leveling.weights.ITEM_MOD_STAMINA_SHORT then
+                print("Bad leveling table: " .. preset.label); levelingCount = -100
+            end
+        end
+    end
+    check(levelingCount == 26 and P.bySpec[263].levelingTable == nil and P.bySpec[264].levelingTable == nil,
+        "26 specs have a leveling table; Enhancement and Restoration Shaman keep their level 60 table")
+    check(P.bySpec[103].levelingTable.order == P.bySpec[104].levelingTable.order, "Feral Cat and Bear share the Feral leveling guide")
+    local fury = P.bySpec[72].levelingTable.weights
+    check(fury.ITEM_MOD_HIT_RATING_SHORT == 1 and fury.ITEM_MOD_EXPERTISE_RATING_SHORT == 1 and fury.ITEM_MOD_STRENGTH_SHORT == 0.9
+        and fury.ITEM_MOD_CRIT_RATING_SHORT == 0.8 and fury.ITEM_MOD_STAMINA_SHORT == 0.27 and fury.ITEM_MOD_HASTE_RATING_SHORT == nil,
+        "Fury leveling: guide order made into numbers, equal stats share, Stamina from the main stat")
+    UnitClass = function() return "Warrior", "WARRIOR" end
+    P:SetManualSpecID(72)
+    UnitLevel = function() return 59 end
+    check(P:IsLeveling() and P:Get() == P.bySpec[72].levelingTable and W:Effective(72, "ITEM_MOD_HIT_RATING_SHORT") == 1
+        and W:Keys(72)[1] == "ITEM_MOD_EXPERTISE_RATING_SHORT" and #W:Keys(72) == 7, "Below 60 the leveling table judges gear")
+    check(P:BasisText(P:Get()) == P.basisText.leveling and SP:Entries(72)[1].name == "Expertise",
+        "Leveling table is labeled and shown on the Specialization page")
+    UnitLevel = function() return 60 end
+    check(not P:IsLeveling() and P:Get() == P.bySpec[72] and W:Effective(72, "ITEM_MOD_HIT_RATING_SHORT") == 0.76,
+        "At 60 the level 60 table takes over by itself")
+    -- Custom weights belong to the table that is active when they are set
+    W:Set(72, "ITEM_MOD_AGILITY_SHORT", 2)
+    UnitLevel = function() return 30 end
+    check(W:Effective(72, "ITEM_MOD_AGILITY_SHORT") == 0.8 and not W:HasCustom(72), "A level 60 custom weight does not change the leveling table")
+    W:Set(72, "ITEM_MOD_CRIT_RATING_SHORT", 3)
+    check(W:Effective(72, "ITEM_MOD_CRIT_RATING_SHORT") == 3 and GearVerdictDB.levelingWeightsBySpec[72].ITEM_MOD_CRIT_RATING_SHORT == 3,
+        "Leveling custom weights are kept apart")
+    W:ResetAll(72)
+    check(not W:HasCustom(72), "Reset all clears only the leveling table")
+    UnitLevel = function() return 60 end
+    check(W:Effective(72, "ITEM_MOD_AGILITY_SHORT") == 2 and W:Effective(72, "ITEM_MOD_CRIT_RATING_SHORT") == 1.05,
+        "The level 60 custom weight is still there at 60")
+    W:ResetAll(72)
+    -- Old custom weights (set before the leveling tables) are copied once so they keep working while leveling
+    local savedStore, savedLevelingStore, savedFlag = GearVerdictDB.weightsBySpec, GearVerdictDB.levelingWeightsBySpec, GearVerdictDB.levelingWeightsCopied
+    GearVerdictDB.weightsBySpec = { [72] = { ITEM_MOD_STRENGTH_SHORT = 1.5, ITEM_MOD_HASTE_RATING_SHORT = 2 } }
+    GearVerdictDB.levelingWeightsBySpec, GearVerdictDB.levelingWeightsCopied = nil, nil
+    W:CopyToLeveling()
+    UnitLevel = function() return 20 end
+    check(W:Effective(72, "ITEM_MOD_STRENGTH_SHORT") == 1.5 and W:Custom(72, "ITEM_MOD_HASTE_RATING_SHORT") == nil,
+        "Old custom weights copy to the leveling table (only stats it uses)")
+    GearVerdictDB.levelingWeightsBySpec[72] = nil
+    W:CopyToLeveling()
+    check(W:Custom(72, "ITEM_MOD_STRENGTH_SHORT") == nil, "The copy happens only once")
+    GearVerdictDB.weightsBySpec, GearVerdictDB.levelingWeightsBySpec, GearVerdictDB.levelingWeightsCopied = savedStore, savedLevelingStore, savedFlag
+    -- Enhancement keeps its level 60 table while leveling, and says so
+    UnitClass = function() return "Shaman", "SHAMAN" end
+    P:SetManualSpecID(263)
+    check(P:Get() == P.bySpec[263] and P:BasisText(P:Get()):find("No leveling guide lists stats"),
+        "Enhancement uses its level 60 table while leveling")
+    -- Live Hit at 60: counts until the character's hit rating reaches the cap, then 0
+    UnitClass = function() return "Warrior", "WARRIOR" end
+    P:SetManualSpecID(72)
+    local S, fury60, ring = addon.Scoring, P.bySpec[72], { stats = { ITEM_MOD_HIT_RATING_SHORT = 10 } }
+    local empty = { stats = {} }
+    UnitLevel = function() return 60 end
+    local asked
+    GetCombatRating = function(id) asked = id; return 50 end
+    CR_HIT_MELEE, CR_HIT_RANGED, CR_HIT_SPELL = 6, 7, 8
+    check(math.abs(S:Delta({}, empty, ring, fury60) - 12.1) < 0.0001 and asked == 6, "Below the cap Hit is worth as much as the best stat (Expertise 1.21; melee hit rating read)")
+    GetCombatRating = function() return 75 end
+    check(math.abs(S:Delta({}, empty, ring, fury60) - 6.05) < 0.0001, "Hit counts only up to the cap")
+    GetCombatRating = function() return 80 end
+    check(S:Delta({}, empty, ring, fury60) == 0, "At the cap more Hit counts 0")
+    GetCombatRating = function() return 85 end
+    check(math.abs(S:Delta({}, ring, empty, fury60) + 6.05) < 0.0001, "Taking Hit off near the cap loses only what drops below it")
+    check(SP:Entries(72)[1].name ~= "Hit" and not (function() for _, e in ipairs(SP:Entries(72)) do if e.name == "Hit" then return true end end end)(),
+        "At the cap Hit leaves the stat bars")
+    GetCombatRating = function() return 40 end
+    local hitBar
+    for _, e in ipairs(SP:Entries(72)) do if e.name == "Hit" then hitBar = e end end
+    check(hitBar and hitBar.share == 1, "Below the cap Hit shows as strong as the best stat")
+    P:SetManualSpecID(71)
+    check(math.abs(S:Delta({}, empty, ring, P.bySpec[71]) - 11.5) < 0.0001,
+        "Every damage spec: Arms Hit (simulated 0) is worth its best stat (Crit 1.15) below the cap")
+    P:SetManualSpecID(72)
+    -- The pouch (agreed 2026-12-08): a fixed total; at the hit cap Hit's share goes to the other stats
+    local STR, EXP = "ITEM_MOD_STRENGTH_SHORT", "ITEM_MOD_EXPERTISE_RATING_SHORT"
+    local function pouchTotal(preset)
+        local sum = 0
+        for key in pairs(preset.weights) do sum = sum + S:WeightNow(preset, key) end
+        return sum
+    end
+    local below = pouchTotal(fury60)
+    check(math.abs(S:WeightNow(fury60, hit) - 1.21) < 0.0001 and S:WeightNow(fury60, STR) == P:Weight(STR)
+        and select(1, S:Pouch(fury60)) == 1, "Pouch below the cap: Hit = best stat, the others unchanged")
+    local strong = { stats = { [STR] = 10, [EXP] = 5 } }
+    local strongBelow = S:Delta({}, empty, strong, fury60)
+    GetCombatRating = function() return 85 end
+    local scale, atCap = S:Pouch(fury60)
+    check(atCap and scale > 1 and S:WeightNow(fury60, hit) == 0
+        and math.abs(S:WeightNow(fury60, STR) - P:Weight(STR) * scale) < 0.0001, "Pouch at the cap: Hit 0, the others scaled up")
+    check(math.abs(pouchTotal(fury60) - below) < 0.0001, "The pouch total stays the same below and at the cap")
+    check(math.abs(scale - below / (below - 1.21)) < 0.0001, "Hit's share is spread in proportion to the other weights")
+    check(math.abs(S:Delta({}, empty, strong, fury60) - strongBelow * scale) < 0.0001
+        and math.abs(S:Value(strong.stats, fury60) - strongBelow * scale) < 0.0001, "At the cap items count the scaled weights")
+    check(S:Value({ [hit] = 10 }, fury60) == 0, "At the cap an item's own Hit counts 0")
+    local barsAtCap = SP:Entries(72)
+    check(barsAtCap[1].value > P:Weight(barsAtCap[1].key) and math.abs(barsAtCap[1].value - P:Weight(barsAtCap[1].key) * scale) < 0.0001,
+        "Stat bars at the cap show the scaled-up weights")
+    W:Set(72, hit, 0.5)
+    check(S:Pouch(fury60) == 1 and S:WeightNow(fury60, STR) == P:Weight(STR), "A Hit weight set by hand: no pouch")
+    W:ResetAll(72)
+    UnitClass = function() return "Warrior", "WARRIOR" end
+    P:SetManualSpecID(73)
+    check(S:Pouch(P.bySpec[73]) == 1 and S:WeightNow(P.bySpec[73], "ITEM_MOD_STAMINA_SHORT") == P:Weight("ITEM_MOD_STAMINA_SHORT"),
+        "Tanks keep their weights at the cap")
+    P:SetManualSpecID(72)
+    check(S:Pouch(P.bySpec[257]) == 1 and S:Pouch(P.bySpec[65]) == 1, "Healers have no pouch")
+    UnitLevel = function() return 59 end
+    check(S:Pouch(P:Get()) == 1 and S:WeightNow(P:Get(), STR) == W:Effective(72, STR), "Leveling tables have no pouch")
+    UnitLevel = function() return 60 end
+    GetCombatRating = function() return 40 end
+    local junk, good = { stats = { ITEM_MOD_HIT_RATING_SHORT = 10 } }, { stats = { ITEM_MOD_EXPERTISE_RATING_SHORT = 8, ITEM_MOD_STRENGTH_SHORT = 8 } }
+    check(S:Delta({}, empty, good, fury60) > S:Delta({}, empty, junk, fury60), "An item with only Hit does not beat a clearly better item")
+    W:Set(72, "ITEM_MOD_HIT_RATING_SHORT", 0.5)
+    check(math.abs(S:Delta({}, empty, ring, fury60) - 5) < 0.0001, "A Hit weight set by hand is kept")
+    W:ResetAll(72)
+    check(not P.bySpec[73].hitUntilCap and not P.bySpec[257].hitUntilCap and P.bySpec[64].hitUntilCap,
+        "Tanks and healers keep their own Hit; damage specs get Hit until the cap")
+    GetCombatRating = function() return 85 end
+    check(SP:CapsText(fury60):find("you have 85", 1, true), "Caps line shows the character's hit rating")
+    GetCombatRating = function() return 40 end
+    UnitLevel = function() return 59 end
+    check(math.abs(S:Delta({}, empty, ring, P:Get()) - 10) < 0.0001, "No cap while leveling: the leveling table counts every point")
+    UnitLevel = function() return 60 end
+    GetCombatRating = function(id) asked = id; return 0 end
+    S:Delta({}, empty, ring, P.bySpec[64])
+    check(asked == 8, "Casters are measured on spell hit")
+    S:Delta({}, empty, ring, P.bySpec[254])
+    check(asked == 7, "Hunters are measured on ranged hit")
+    GetCombatRating = nil
+    UnitLevel, UnitClass, GetCombatRating = savedLevel, savedClass, savedRating
+    CR_HIT_MELEE, CR_HIT_RANGED, CR_HIT_SPELL = nil, nil, nil
+    UnitClass = function() return "Shaman", "SHAMAN" end
+    P:SetManualSpecID(263)
+    UnitClass = savedClass
+end
 -- Talent hint on level-up (data, steering, display)
 local TA, TH = addon.TalentAdvisor, addon.TalentHint
 local guides = addon.TalentGuides
@@ -1007,6 +1164,8 @@ function UnitClass() return "Shaman", "SHAMAN" end
 -- Two-step choice: specialization, then variant (Engine/Builds.lua)
 do
     local B = addon.Builds
+    local savedLevel = UnitLevel
+    UnitLevel = function() return 60 end
     function UnitClass() return "Warrior", "WARRIOR" end
     local specs = B:Specs()
     check(#specs == 3 and specs[1].id == 71 and specs[3].id == 73, "Warrior: three specializations to choose from")
@@ -1059,6 +1218,137 @@ do
     function UnitClass() return "Druid", "DRUID" end
     check(math.abs(B:DefenseShare(B:Find("classic-104")) - 32 / 51) < 1e-9 and B:DefenseShare(B:Find("classic-103")) == 0,
         "Druid: bear counts Feral Combat as defense, cat is pure damage")
+    -- Below 60 only the leveling guide; the variants open at 60 (agreed 2026-12-08, every class)
+    function UnitClass() return "Warrior", "WARRIOR" end
+    UnitLevel = function() return 40 end
+    local protLeveling = B:ForSpec(73)
+    check(#protLeveling == 1 and protLeveling[1].classic and not B:VariantsOpen(), "Below 60 a spec lists only its leveling guide")
+    check(B:VariantName(protLeveling[1]) == "Leveling guide", "Below 60 the variant reads as the leveling guide")
+    B:Choose("fury-prot")
+    check(B:Chosen().id == "classic-73" and addon.Presets:BuildChoice() == "fury-prot" and addon.Presets:SelectedSpecID() == 73,
+        "A variant chosen before is kept but the leveling guide is followed below 60")
+    B:Choose("dual-wield")
+    check(B:Chosen().id == "classic-72", "A moved variant falls back to its own spec's leveling guide")
+    -- Leveling guides below 60: Wowhead only for players who had picked it before (user, 2026-12-08)
+    local TA = addon.TalentAdvisor
+    local savedGuide, savedKept = GearVerdictDB.options.levelingGuide, GearVerdictDB.options.wowheadGuideKept
+    GearVerdictDB.options.levelingGuide, GearVerdictDB.options.wowheadGuideKept = nil, nil
+    check(#TA:Guides() == 1 and TA:Guides()[1] == "icyveins" and not TA:GuideAvailable("wowhead"),
+        "Never picked Wowhead: only the Icy Veins guide is offered")
+    TA:SetGuide("wowhead")
+    check(TA:GuideKey() == "icyveins", "Wowhead cannot be picked by someone who never had it")
+    GearVerdictDB.options.levelingGuide = "wowhead"
+    check(#TA:Guides() == 2 and TA:Guides()[1] == "icyveins" and TA:Guides()[2] == "wowhead", "Had Wowhead: both guides offered")
+    TA:SetGuide("icyveins")
+    check(TA:GuideKey() == "icyveins" and #TA:Guides() == 2, "Switching to Icy Veins keeps Wowhead in the list")
+    TA:SetGuide("wowhead")
+    check(TA:GuideKey() == "wowhead" and B:VariantName(B:Chosen()) == "Previous choice", "And back to Wowhead (Previous choice)")
+    -- Source line of the classic build (user request 2026-12-08)
+    check(TA:SourceText(103) == "Source: talents from Wowhead's Feral Cat Druid talent page, first build's talent order (read 2026-11-17); stats below 60 from the Icy Veins leveling guide.",
+        "Source line: Wowhead talents, Icy Veins stats")
+    check(TA:SourceText(102):find("Wowhead's Balance Druid leveling guide", 1, true), "Source line: Balance talents from Wowhead's leveling guide")
+    TA:SetGuide("icyveins")
+    check(TA:SourceText(103) == "Source: talents from the Icy Veins Feral Druid leveling guide (read 2026-11-17); stats below 60 from the same guide.",
+        "Source line: Icy Veins talents and stats")
+    check(TA:SourceText(72):find("read 2026-12-08", 1, true) and TA:SourceText(262):find("stats below 60 from Wowhead's Elemental Shaman leveling guide", 1, true)
+        and TA:SourceText(263):find("its level 60 weights", 1, true), "Source line: re-read dates, Elemental stats, no leveling stats")
+    UnitLevel = function() return 60 end
+    check(not TA:SourceText(103):find("stats", 1, true), "At 60 the source line names the talents only")
+    UnitLevel = function() return 40 end
+    GearVerdictDB.options.levelingGuide, GearVerdictDB.options.wowheadGuideKept = "wowhead", nil
+    GearVerdictDB.options.talentHint = nil
+    TA:Migrate()
+    check(GearVerdictDB.options.wowheadGuideKept == true, "A saved Wowhead choice is remembered on load")
+    GearVerdictDB.options.levelingGuide, GearVerdictDB.options.wowheadGuideKept = savedGuide, savedKept
+    UnitLevel = function() return 60 end
+    B:Choose("dual-wield")
+    check(B:Chosen().id == "dual-wield" and #B:ForSpec(73) > 1 and B:VariantName(B:ForSpec(73)[1]) == "Classic (leveling guide)",
+        "At 60 the saved variant is back and the variants are listed")
+    B:ChooseSpec(72)
+    check(B:Chosen().id == "classic-72", "At 60 with no variant chosen the leveling guide's build stays")
+    for _, class in ipairs({ "WARRIOR", "PALADIN", "HUNTER", "ROGUE", "PRIEST", "SHAMAN", "MAGE", "WARLOCK", "DRUID" }) do
+        local classicEverywhere = true
+        UnitLevel = function() return 30 end
+        for _, spec in ipairs(B:Specs(class)) do
+            local list = B:ForSpec(spec.id, class)
+            if #list ~= 1 or not list[1].classic then classicEverywhere = false end
+        end
+        check(classicEverywhere, class .. ": below 60 every spec offers only its leveling guide")
+    end
+    -- Feral below 60: one choice; Cat or Bear by the forms the player fights in (agreed 2026-12-08)
+    local FT = addon.FormTracker
+    function UnitClass() return "Druid", "DRUID" end
+    UnitLevel = function() return 40 end
+    addon.Presets:SetCharacterValue("formTime", nil)
+    addon.Presets:SetCharacterValue("levelingRole", nil)
+    local druidSpecs = B:Specs()
+    check(#druidSpecs == 3 and druidSpecs[2].name == "Feral" and druidSpecs[2].id == 103 and B:SpecName(104) == "Feral",
+        "Below 60 Feral Cat and Bear are one choice: Feral")
+    check(B:DefenseShare(B:Find("classic-104")) == nil, "Feral below 60 has no Defense/Offense meter")
+    B:ChooseSpec(103)
+    FT:Add("tank", 500)
+    check(FT:LevelingRole() == "dps" and B:Chosen().id == "classic-103", "Too little counted: Feral follows Cat")
+    FT:Add("tank", 300)
+    check(FT:LevelingRole() == "tank" and B:Chosen().id == "classic-104" and addon.Presets:SelectedSpecID() == 104,
+        "Mostly Bear Form: Feral follows Bear")
+    FT:Add("dps", 300)
+    check(FT:LevelingRole() == "tank", "No flipping without a clear lead")
+    FT:Add("dps", 1000)
+    check(FT:LevelingRole() == "dps" and B:Chosen().id == "classic-103", "A clear lead in Cat Form: back to Cat")
+    local savedForm, savedInfo, savedFormID = GetShapeshiftForm, GetShapeshiftFormInfo, GetShapeshiftFormID
+    local formSpell = 768
+    GetShapeshiftForm = function() return 2 end
+    GetShapeshiftFormInfo = function() return nil, true, true, formSpell end
+    local catRole = FT:CurrentRole()
+    formSpell = 9634
+    local direRole = FT:CurrentRole()
+    GetShapeshiftForm, GetShapeshiftFormInfo = function() return 0 end, nil
+    GetShapeshiftFormID = function() return 5 end
+    check(catRole == "dps" and direRole == "tank" and FT:CurrentRole() == "tank", "Forms are read (Cat, Dire Bear, form id)")
+    GetShapeshiftForm, GetShapeshiftFormInfo, GetShapeshiftFormID = savedForm, savedInfo, savedFormID
+    UnitLevel = function() return 15 end
+    local before20 = FT:Counting()
+    UnitLevel = function() return 25 end
+    check(not before20 and FT:Counting(), "Form time counts from level 20 (Cat Form)")
+    -- At 60: Cat or Bear is picked by the forms fought in
+    addon.Presets:SetCharacterValue("variantsNoticeShown", nil)
+    addon.Presets:SetCharacterValue("formTime", { dps = 100, tank = 900 })
+    B:ChooseSpec(103)
+    local picked = B:LevelNotice(60)
+    check(addon.Presets:BuildChoice() == "classic-104" and picked:find("Feral Bear", 1, true) and picked:find("90%", 1, true),
+        "At 60 the player who fought in Bear Form gets Feral Bear")
+    addon.Presets:SetCharacterValue("variantsNoticeShown", nil)
+    addon.Presets:SetCharacterValue("formTime", nil)
+    picked = B:LevelNotice(60)
+    check(addon.Presets:BuildChoice() == "classic-103" and picked:find("too few fights", 1, true), "Without data: Feral Cat")
+    addon.Presets:SetCharacterValue("variantsNoticeShown", nil)
+    UnitLevel = function() return 60 end
+    local druidVariant
+    for _, build in ipairs(B:List()) do if not build.classic and B:SpecOf(build) == 104 then druidVariant = druidVariant or build end end
+    B:Choose(druidVariant.id)
+    UnitLevel = function() return 40 end
+    picked = B:LevelNotice(60)
+    check(addon.Presets:BuildChoice() == druidVariant.id and not picked:find("GearVerdict chose", 1, true), "A variant chosen before is not replaced at 60")
+    UnitLevel = function() return 60 end
+    check(#B:Specs() == 4 and B:SpecName(104) ~= "Feral", "At 60 Cat and Bear are separate again")
+    addon.Presets:SetCharacterValue("variantsNoticeShown", nil)
+    addon.Presets:SetCharacterValue("formTime", nil)
+    addon.Presets:SetCharacterValue("levelingRole", nil)
+    B:ChooseSpec(nil)
+    function UnitClass() return "Warrior", "WARRIOR" end
+    check(not FT:Counting(), "Form time is not counted for classes without a shared guide")
+    -- Level 60 notice, once per character
+    addon.Presets:SetCharacterValue("variantsNoticeShown", nil)
+    B:Choose("fury-prot")
+    check(B:LevelNotice(59) == nil, "No level 60 notice before 60")
+    local notice = B:LevelNotice(60)
+    check(notice and notice:find("Fury-Prot", 1, true), "At 60 a notice says the variants are open (and names the variant chosen before)")
+    check(B:LevelNotice(60) == nil, "The level 60 notice shows only once")
+    B:ChooseSpec(72)
+    check(B:LevelNoticeText():find("keep the leveling guide's build", 1, true), "Notice without a variant: the guide's build stays")
+    addon.Presets:SetCharacterValue("variantsNoticeShown", nil)
+    B:ChooseSpec(nil)
+    UnitLevel = savedLevel
     function UnitClass() return "Shaman", "SHAMAN" end
     addon.Presets:SetManualSpecID(263)
 end
@@ -1116,17 +1406,20 @@ do
     function GetInventoryItemLink(_, slot) if slot == 8 then return worn end end
 
     addon.Presets:SetManualSpecID(73)
+    -- Level 15: the leveling tables judge (Data/PresetsLeveling.lua); Protection leveling Stamina 0.7, Strength 0.9
     local expected = 400 / (10 * (350 + 400 + 85 * 15))
-    check(math.abs(addon.Scoring:ArmorWeight() - expected) < 1e-9, "Protection: Armor weight follows the armor formula")
+    check(math.abs(addon.Scoring:ArmorWeight() - 0.7 * expected) < 1e-9, "Protection: Armor weight follows the armor formula")
     local verdict = addon.Comparison:Evaluate("stable")
     check(addon.Comparison:IsUpgrade(verdict) and verdict.comparisons[1].armorReason == nil,
         "Protection lvl 15: Stable Boots (+4 Stamina) still beat Finscale Soles (+1 Strength, +28 Armor)")
-    check(math.abs(verdict.delta - (4 - 0.1 - 28 * expected)) < 1e-6, "Protection: the lost Armor is taken off the score")
+    check(math.abs(verdict.delta - (4 * 0.7 - 0.9 - 28 * 0.7 * expected)) < 1e-6, "Protection: the lost Armor is taken off the score")
     items.nomad = boots("nomad", "Nomad Tunic", 2, 70, { ITEM_MOD_STRENGTH_SHORT = 3, ITEM_MOD_AGILITY_SHORT = 3 })
     items.copper = boots("copper", "Rough Copper Vest", 3, 108, { ITEM_MOD_STAMINA_SHORT = 1 })
     worn = "nomad"
-    check(addon.Comparison:IsUpgrade(addon.Comparison:Evaluate("copper")),
-        "Protection: Rough Copper Vest (+1 Sta, 108 armor) beats Nomad Tunic (+3 Str +3 Agi, 70 armor)")
+    -- Changed 2026-12-08: while leveling Protection follows the Icy Veins leveling order (Strength & Attack Power,
+    -- Agility & Crit before Armor & Stamina), so the Strength/Agility tunic stays.
+    check(not addon.Comparison:IsUpgrade(addon.Comparison:Evaluate("copper")),
+        "Protection leveling: Nomad Tunic (+3 Str +3 Agi, 70 armor) stays over Rough Copper Vest (+1 Sta, 108 armor)")
     worn = "plate"
     check(not addon.Comparison:IsUpgrade(addon.Comparison:Evaluate("light")),
         "Protection: +1 Stamina does not beat 149 more Armor")
@@ -1142,10 +1435,10 @@ do
     function UnitArmor() return 350, 350 end
 
     addon.Presets:SetManualSpecID(72)
-    check(math.abs(addon.Scoring:ArmorWeight() - 0.3 * expected) < 1e-9, "Fury: Armor weight = 0.3 x the formula")
+    check(math.abs(addon.Scoring:ArmorWeight() - 0.27 * expected) < 1e-9, "Fury: Armor weight = 0.3 x 0.9 (leveling Strength) x the formula")
     worn = "stable"
     verdict = addon.Comparison:Evaluate("finscale")
-    check(math.abs(verdict.delta - (1 - 1.2 + 28 * 0.3 * expected)) < 1e-6, "Fury: +1 Str and +28 Armor vs +4 Stamina")
+    check(math.abs(verdict.delta - (0.9 - 4 * 0.27 + 28 * 0.27 * expected)) < 1e-6, "Fury: +1 Str and +28 Armor vs +4 Stamina")
     check(not addon.Comparison:IsUpgrade(verdict), "Fury lvl 15: Stable Boots (+4 Sta) beat Finscale Soles (+1 Str)")
     worn = "finscale"
     check(addon.Comparison:IsUpgrade(addon.Comparison:Evaluate("stable")), "Fury: Stable Boots shown over Finscale Soles (Pawn +4%)")
@@ -1278,7 +1571,7 @@ do
     items.hsword.item.stats.ITEM_MOD_STAMINA_SHORT, items.hdagger.item.stats.ITEM_MOD_STAMINA_SHORT = 1, 1
     equippedLinks = { [16] = "copper", [17] = "woodshield" }; fresh()
     local swordPoints, daggerPoints = addon.Comparison:Evaluate("hsword").delta, addon.Comparison:Evaluate("hdagger").delta
-    check(near(swordPoints, 32 / 2 / 2.1 * 6.3 * 0.95 - 5.4 * 6.3 * 0.99 - 1 + 0.3) and swordPoints > daggerPoints,
+    check(near(swordPoints, 32 / 2 / 2.1 * 6.3 * 0.95 - 5.4 * 6.3 * 0.99 - 0.9 + 0.27) and swordPoints > daggerPoints,
         "Screenshot case: against Copper Shortsword the sword shows more points than the dagger")
     equippedLinks = { [16] = "hsword", [17] = "woodshield" }; fresh()
     check(not addon.Comparison:IsUpgrade(addon.Comparison:Evaluate("hdagger")),
@@ -1445,14 +1738,14 @@ do
     GearVerdictDB.options.levelingEnabled = true
     UnitLevel = function() return 15 end
     local r = addon.TalentAdvisor:Suggest(15)
-    check(r.status == "ok" and r.build and r.build.id == "fury-prot" and r.step.talent == "Cruelty", "Hint follows the chosen hybrid build")
-    check(r.guide == "Protection: Fury-Prot", "Hint names the build, not the guide")
+    check(r.build == nil, "Below 60 the hint follows the leveling guide even with a variant saved")
     B:Choose("classic-71")
     r = addon.TalentAdvisor:Suggest(15)
     check(r.build == nil, "Classic build keeps following the guide")
     GearVerdictDB.options.levelingEnabled = nil
     -- Character key also finds the build choice when the realm name is empty
     B:Choose("impale")
+    UnitLevel = function() return 60 end
     GetRealmName = function() return "" end
     check(B:Chosen() and B:Chosen().id == "impale", "Empty realm: build choice found by character name")
     GetRealmName = function() return "Realm" end
@@ -1467,7 +1760,7 @@ do
     local saved = { class = UnitClass, level = UnitLevel, traits = C_Traits, talents = C_ClassTalents, spell = C_Spell,
         toggle = ToggleTalentFrame, shown = PlayerSpellsFrame }
     function UnitClass() return "Warrior", "WARRIOR" end
-    UnitLevel = function() return 15 end
+    UnitLevel = function() return 60 end -- a variant's own order is placed from 60 (below it the leveling guide)
     local names = { [12282] = "Improved Heroic Strike", [12320] = "Cruelty", [12322] = "Unbridled Wrath" }
     local tree, unspent, bought, committed = { { 12282, 0 }, { 12320, 0 }, { 12322, 0 } }, 6, {}, false
     C_ClassTalents = { GetActiveConfigID = function() return 77 end, HasUnspentTalentPoints = function() return unspent > 0 end,

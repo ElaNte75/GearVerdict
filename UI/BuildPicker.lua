@@ -124,14 +124,39 @@ function picker:ShowBuild(build)
             .. "talents are not suggested or placed for this variant."
     end
     if build.classic then
-        description = description .. (description ~= "" and " " or "") .. "Talents follow the "
-            .. (addon.TalentAdvisor:GuideName() or "chosen") .. " leveling guide."
+        local source = addon.TalentAdvisor:SourceText(build.spec)
+        if source then description = description .. (description ~= "" and " " or "") .. source end
     end
     -- Where the build comes from, at the end (user request 2026-11-26).
     local source = addon.Builds:SourceText(build)
     if source then description = description .. (description ~= "" and " " or "") .. source end
     self.description:SetText(description)
 end
+
+-- Level 60 notice (agreed with the user 2026-12-08): the variants open at 60 (Builds:VariantsOpen); once per
+-- character a message says so and offers to open the Specialization page.
+StaticPopupDialogs.GEARVERDICT_VARIANTS_OPEN = {
+    text = "%s",
+    button1 = "Choose now",
+    button2 = "Later",
+    OnAccept = function()
+        if addon.ControlPanel then addon.ControlPanel:Toggle("spec") end
+    end,
+    timeout = 0,
+    whileDead = true,
+    hideOnEscape = true,
+    preferredIndex = 3,
+}
+
+local levelEvents = CreateFrame("Frame")
+levelEvents:RegisterEvent("PLAYER_LEVEL_UP")
+levelEvents:SetScript("OnEvent", function(_, _, level)
+    local text = GearVerdictDB and addon.Builds and addon.Builds:LevelNotice(level)
+    if not text then return end
+    StaticPopup_Show("GEARVERDICT_VARIANTS_OPEN", text)
+    -- The choice may have changed (Cat or Bear picked); show it once the game reports the new level.
+    if C_Timer and addon.ControlPanel then C_Timer.After(2, function() addon.ControlPanel:Update() end) end
+end)
 
 function picker:Select(id)
     addon.Builds:Choose(id)
@@ -217,9 +242,28 @@ function picker:OpenSpecs()
     self.specPopup:SetShown(not self.specPopup:IsShown())
 end
 
+-- Below level 60 the list holds the leveling guides the player can follow (TalentAdvisor:Guides: Icy Veins, and
+-- Wowhead only for players who had picked it before).
+function picker:LevelingGuideEntries(build)
+    local entries, advisor = {}, addon.TalentAdvisor
+    for _, key in ipairs(advisor and advisor:Guides() or {}) do
+        entries[#entries + 1] = { text = advisor:GuideLabel(key), build = build, onClick = function()
+            advisor:SetGuide(key)
+            self:Changed()
+        end }
+    end
+    return entries
+end
+
 function picker:OpenVariants()
     local spec = addon.Builds:SpecOf(addon.Builds:Chosen())
     if not spec then return end
+    if not addon.Builds:VariantsOpen() then
+        self.specPopup:Hide()
+        self.variantPopup:Fill(self:LevelingGuideEntries(addon.Builds:Chosen()))
+        self.variantPopup:SetShown(not self.variantPopup:IsShown())
+        return
+    end
     local entries = {}
     for _, build in ipairs(addon.Builds:ForSpec(spec)) do
         local id = build.id
@@ -263,8 +307,13 @@ function picker:Create(frame, anchor, gap)
         local build = addon.Builds:Chosen()
         GameTooltip:SetOwner(button, "ANCHOR_RIGHT")
         GameTooltip:SetText(build and addon.Builds:VariantName(build) or "Variant", 1, 1, 1, 1, true)
-        GameTooltip:AddLine("Which build of this specialization you follow: Classic (the leveling guide's talent "
-            .. "order) or one of the guide page's builds. The level-up hint follows its talents.", nil, nil, nil, true)
+        if addon.Builds:VariantsOpen() then
+            GameTooltip:AddLine("Which build of this specialization you follow: Classic (the leveling guide's talent "
+                .. "order) or one of the guide page's builds. The level-up hint follows its talents.", nil, nil, nil, true)
+        else
+            GameTooltip:AddLine("Below level 60 you follow the leveling guide. At 60 you can choose the style you "
+                .. "want to play here: raid, dungeon, open world, hybrid or PvP.", nil, nil, nil, true)
+        end
         GameTooltip:Show()
     end)
     self.variantButton:HookScript("OnLeave", function() GameTooltip:Hide() end)
@@ -284,9 +333,11 @@ function picker:Update()
     if not self.frame then return end
     local build = addon.Builds:Chosen()
     local spec = addon.Builds:SpecOf(build)
-    self.specButton:SetText(spec and (addon.SpecDetection:SpecName(spec) or "?") or "Choose")
+    self.specButton:SetText(spec and (addon.Builds:SpecName(spec) or "?") or "Choose")
     self.variantButton:SetText(build and addon.Builds:VariantName(build) or "-")
-    self.variantButton:SetEnabled(build ~= nil)
+    -- Below level 60 only the leveling guides can be picked (LevelingGuideEntries).
+    local choices = addon.Builds:VariantsOpen() and #addon.Builds:ForSpec(spec) or #self:LevelingGuideEntries(build)
+    self.variantButton:SetEnabled(build ~= nil and choices > 1)
     self.setupButton:SetEnabled(build ~= nil)
     self.specPopup:Hide()
     self.variantPopup:Hide()

@@ -212,7 +212,8 @@ end
 -- "Enhancement Shaman" in the class color.
 function widgets:SpecText(specID)
     local className = UnitClass("player")
-    return self:ClassText((addon.SpecDetection:SpecName(specID) or "?") .. (className and (" " .. className) or ""))
+    local name = addon.Builds and addon.Builds:SpecName(specID) or addon.SpecDetection:SpecName(specID)
+    return self:ClassText((name or "?") .. (className and (" " .. className) or ""))
 end
 
 function widgets:UpdateCheck(check)

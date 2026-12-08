@@ -20,17 +20,122 @@ function engine:Find(id, class)
     end
 end
 
--- The build the player picked, or the classic build matching an older specialization choice.
-function engine:Chosen()
-    local list = self:List()
-    if not list or not addon.Presets then return nil end
+-- Below level 60 only the leveling guide (agreed with the user 2026-12-08): the guide pages' variants (raid,
+-- dungeon, open world, hybrid, PvP) are end-game builds, so they are offered from level 60.
+-- A variant picked before stays saved and comes back by itself at 60; until then its specialization's classic build
+-- (the leveling guide) is followed. Below 60 the Variant list offers the leveling guides instead
+-- (TalentAdvisor:Guides, UI/BuildPicker.lua).
+function engine:VariantsOpen()
+    return not (addon.Presets and addon.Presets:IsLeveling())
+end
+
+-- Spec pairs that share one leveling guide (same Icy Veins page, talents and stats; agreed with the user 2026-12-08):
+-- below 60 they are one choice ("Feral"). Which of the two is used is estimated from the forms the player fights in
+-- (Engine/FormTracker.lua); at 60 the player gets the one they played most (LevelNotice).
+engine.SHARED_LEVELING = {
+    DRUID = { name = "Feral", dps = 103, tank = 104, dpsForm = "Cat Form", tankForm = "Bear Form" },
+}
+
+function engine:SharedPair(class) return self.SHARED_LEVELING[class or classFile()] end
+
+local function inPair(pair, specID) return pair ~= nil and (specID == pair.dps or specID == pair.tank) end
+
+-- True below 60 for a spec of a shared pair (shown and chosen as one).
+function engine:Merged(specID, class)
+    return not self:VariantsOpen() and inPair(self:SharedPair(class), specID)
+end
+
+-- The spec of the pair used while leveling: the role the player fights in (dps until it is clear).
+function engine:LevelingSpec(pair)
+    local role = addon.FormTracker and addon.FormTracker:LevelingRole() or "dps"
+    return pair[role] or pair.dps
+end
+
+-- A spec's name as the player sees it now ("Feral" for the shared pair below 60).
+function engine:SpecName(specID, class)
+    if self:Merged(specID, class) then return self:SharedPair(class).name end
+    return addon.SpecDetection:SpecName(specID, class)
+end
+
+local function classicOf(list, specID)
+    for _, entry in ipairs(list) do
+        if entry.classic and entry.spec == specID then return entry end
+    end
+end
+
+-- Level 60 notice (shown by UI/BuildPicker.lua): the text once per character when the new level is 60 and the class
+-- has variants; nil otherwise. `picked` = { spec, role, share } when Cat or Bear was just chosen for the player.
+function engine:LevelNoticeText(picked)
+    local text = "GearVerdict: you reached level 60! You can now choose the style you want to play (raid, dungeon, "
+        .. "open world, hybrid or PvP) under Variant on the Specialization page."
+    if picked then
+        local pair = self:SharedPair()
+        local name = addon.SpecDetection:SpecName(picked.spec) or "?"
+        local form = picked.role == "tank" and pair.tankForm or pair.dpsForm
+        if picked.share then
+            local percent = math.floor((picked.role == "tank" and picked.share or 1 - picked.share) * 100 + 0.5)
+            text = text .. " GearVerdict chose " .. name .. " for you: you spent " .. percent
+                .. "% of your fights in " .. form .. "."
+        else
+            text = text .. " GearVerdict chose " .. name .. " for you (too few fights in " .. pair.dpsForm .. " or "
+                .. pair.tankForm .. " were counted to tell)."
+        end
+        return text .. " You can change it there."
+    end
     local saved = addon.Presets:BuildChoice()
     local build = saved and self:Find(saved)
+    if build and not build.classic then
+        return text .. " The variant you chose before is now active: " .. self:VariantName(build) .. "."
+    end
+    return text .. " Until you choose, you keep the leveling guide's build."
+end
+
+function engine:LevelNotice(level)
+    if level ~= addon.Presets.MAX_LEVEL or addon.Presets:CharacterValue("variantsNoticeShown") then return nil end
+    local hasVariants = false
+    for _, build in ipairs(self:List() or {}) do
+        if not build.classic then hasVariants = true end
+    end
+    if not hasVariants then return nil end
+    addon.Presets:SetCharacterValue("variantsNoticeShown", true)
+    -- A player on the shared leveling guide gets Cat or Bear by the forms they fought in.
+    local picked
+    local pair, saved = self:SharedPair(), addon.Presets:BuildChoice()
+    local build = saved and self:Find(saved) or classicOf(self:List(), addon.Presets:ManualSpecID())
+    if build and build.classic and inPair(pair, build.spec) and addon.FormTracker then
+        local role, share = addon.FormTracker:FinalRole()
+        local classic = classicOf(self:List(), pair[role])
+        if classic then
+            self:Choose(classic.id)
+            picked = { spec = classic.spec, role = role, share = share }
+        end
+    end
+    return self:LevelNoticeText(picked)
+end
+
+-- The build the player picked, or the classic build matching an older specialization choice.
+local function saved(self, list)
+    local id = addon.Presets:BuildChoice()
+    local build = id and self:Find(id)
+    if build and not build.classic and not self:VariantsOpen() then
+        return classicOf(list, self:SpecOf(build)) or build
+    end
     if build then return build end
     local spec = addon.Presets:ManualSpecID()
     for _, entry in ipairs(list) do
         if entry.classic and entry.spec == spec then return entry end
     end
+end
+
+function engine:Chosen()
+    local list = self:List()
+    if not list or not addon.Presets then return nil end
+    local build = saved(self, list)
+    -- Below 60 the shared pair follows the role the player fights in.
+    if build and build.classic and self:Merged(build.spec) then
+        return classicOf(list, self:LevelingSpec(self:SharedPair())) or build
+    end
+    return build
 end
 
 -- id = nil: no build, no recommendations.
@@ -131,6 +236,8 @@ function engine:DefenseShare(build, class)
     class = class or select(2, UnitClass("player"))
     local spec = self:SpecOf(build, class)
     if not spec or self.HEALER_SPECS[spec] or not build.trees then return nil end
+    -- The shared leveling guide (Feral below 60) is for both roles: no meter.
+    if self:Merged(spec, class) then return nil end
     local total = build.trees[1] + build.trees[2] + build.trees[3]
     if total <= 0 then return nil end
     local tree = self.DEFENSE_TREE[class]
@@ -140,22 +247,33 @@ function engine:DefenseShare(build, class)
     return build.trees[tree] / total, build.trees[tree], total, names and names[tree]
 end
 
--- The specializations that have builds, in the class's own order: { id, name }.
+-- The specializations that have builds, in the class's own order: { id, name }. Below 60 a shared pair is one
+-- entry ("Feral", id = the spec of the role the player fights in).
 function engine:Specs(class)
-    local specs, seen = {}, {}
+    local specs, seen, merged = {}, {}, false
     for _, build in ipairs(self:List(class) or {}) do seen[self:SpecOf(build, class) or 0] = true end
     for _, spec in ipairs(addon.SpecDetection:ClassSpecs(class) or {}) do
-        if seen[spec.id] then specs[#specs + 1] = spec end
+        if seen[spec.id] and self:Merged(spec.id, class) then
+            if not merged then
+                local pair = self:SharedPair(class)
+                specs[#specs + 1] = { id = class and pair.dps or self:LevelingSpec(pair), name = pair.name }
+                merged = true
+            end
+        elseif seen[spec.id] then
+            specs[#specs + 1] = spec
+        end
     end
     return specs
 end
 
--- The builds of one specialization (classic first, then the guide's order).
+-- The builds of one specialization (classic first, then the guide's order). Below level 60 only the classic one
+-- (see VariantsOpen); a spec without a classic build keeps its list.
 function engine:ForSpec(specID, class)
     local builds = {}
     for _, build in ipairs(self:List(class) or {}) do
         if self:SpecOf(build, class) == specID then builds[#builds + 1] = build end
     end
+    if not self:VariantsOpen() and builds[1] and builds[1].classic then return { builds[1] } end
     return builds
 end
 
@@ -168,7 +286,10 @@ end
 -- The variant's name without the spec in front: "Protection: Fury-Prot" -> "Fury-Prot"; classic -> "Classic".
 function engine:VariantName(build)
     if not build then return "" end
-    if build.classic then return "Classic (leveling guide)" end
+    if build.classic then
+        if not self:VariantsOpen() and addon.TalentAdvisor then return addon.TalentAdvisor:GuideLabel() end
+        return "Classic (leveling guide)"
+    end
     return (build.name:gsub("^[^:]+:%s*", ""))
 end
 

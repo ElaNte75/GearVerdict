@@ -2,7 +2,7 @@
 ## Title: GearVerdict
 ## Notes: Experimental base-stat gear comparisons for Forever.
 ## Author: GearVerdict
-## Version: 0.1.3
+## Version: 0.1.5
 ## IconTexture: Interface\AddOns\GearVerdict\Media\icon.tga
 ## AddonCompartmentFunc: GearVerdict_OnAddonCompartmentClick
 ## AddonCompartmentFuncOnEnter: GearVerdict_OnAddonCompartmentEnter
@@ -25,6 +25,7 @@ Data\Presets\Shaman.lua
 Data\Presets\Mage.lua
 Data\Presets\Warlock.lua
 Data\Presets\Druid.lua
+Data\PresetsLeveling.lua
 Data\WeaponGuide.lua
 Data\Weights.lua
 Data\WeightString.lua
@@ -58,6 +59,7 @@ Engine\WeaponData.lua
 Engine\Comparison.lua
 Engine\WeaponComparison.lua
 Engine\Builds.lua
+Engine\FormTracker.lua
 Engine\TalentAdvisor.lua
 Engine\TalentPlacer.lua
 Engine\TalentLayout.lua

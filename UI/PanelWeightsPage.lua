@@ -211,7 +211,11 @@ function page:Update()
     self.empty:SetShown(not spec)
     self.scroll:SetShown(spec ~= nil)
     if not spec then return end
-    self.title:SetText("Weights for " .. widgets:SpecText(spec))
+    -- Which of the two tables is shown (Data/Presets.lua); custom values belong to that table only.
+    local which = ""
+    if addon.Presets:UsesLevelingTable(spec) then which = " (leveling, below 60)"
+    elseif addon.Presets.bySpec[spec] and addon.Presets.bySpec[spec].levelingTable then which = " (level 60)" end
+    self.title:SetText("Weights for " .. widgets:SpecText(spec) .. which)
     local keys = addon.Weights:Keys(spec)
     for index, key in ipairs(keys) do
         local row = self:Row(index)

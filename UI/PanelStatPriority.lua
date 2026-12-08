@@ -24,8 +24,12 @@ priority.shortNames = {
 function priority:Entries(specID)
     local weights = addon.Weights
     local entries, top = {}, 0
+    -- Weights as they count right now (Engine/Scoring.lua WeightNow, the "pouch"): Hit first below the hit cap;
+    -- at the cap Hit is gone and the other stats are scaled up by its share.
+    local preset = specID == addon.Presets:SelectedSpecID() and addon.Presets:Get()
+    local scoring = preset and addon.Scoring
     for _, key in ipairs(weights:Keys(specID)) do
-        local value = weights:Effective(specID, key) or 0
+        local value = (scoring and scoring:WeightNow(preset, key)) or weights:Effective(specID, key) or 0
         if value > 0 then
             entries[#entries + 1] = { key = key, name = priority.shortNames[key] or weights:Name(key), value = value, custom = weights:IsCustom(specID, key) }
             if value > top then top = value end
@@ -46,25 +50,36 @@ function priority:Entries(specID)
     return entries
 end
 
+-- Caps line (level 60 tables only; the leveling tables have no caps). Hit counts until the character's own hit
+-- rating reaches the cap (Engine/Scoring.lua); Expertise only with the experimental caps switch.
 function priority:CapsText(preset)
-    local caps = preset and preset.caps or {}
+    if not preset or preset.leveling then return nil end
+    local caps = preset.caps or {}
     local hit, expertise = caps.ITEM_MOD_HIT_RATING_SHORT, caps.ITEM_MOD_EXPERTISE_RATING_SHORT
     local parts = {}
-    if hit and preset.caps == addon.Presets.caps.hybrid then
-        parts[#parts + 1] = "Hit 8% (80 rating) for weapons, 16% (160) for spells"
-    elseif hit then
-        parts[#parts + 1] = string.format("Hit %g%% (%d rating)", hit.threshold / 10, hit.threshold)
+    if hit then
+        local text = preset.caps == addon.Presets.caps.hybrid
+            and "Hit counts until 17% (170 rating, the spell cap; weapons need 8%, 80)"
+            or string.format("Hit counts until %g%% (%d rating)", hit.threshold / 10, hit.threshold)
+        if preset.hitUntilCap then
+            text = text .. " and is worth as much as your best stat until then; at the cap it counts 0 and its share"
+                .. " goes to your other stats"
+        end
+        local current = addon.Scoring and addon.Scoring:CurrentHit(preset)
+        parts[#parts + 1] = text .. (current and string.format(", you have %d", current) or "")
     end
     if expertise then
-        parts[#parts + 1] = string.format("Expertise %g%% (%d rating)", expertise.threshold / 10, expertise.threshold)
+        parts[#parts + 1] = string.format("Expertise cap %g%% (%d rating) only with caps turned on",
+            expertise.threshold / 10, expertise.threshold)
     end
     if #parts == 0 then return nil end
-    return "Caps (counted only at level 60 with caps turned on): " .. table.concat(parts, ", ") .. "."
+    return "At level 60: " .. table.concat(parts, "; ") .. "."
 end
 
 priority.basisShort = {
     simulated = "Provisional, from a simulation (MythicSim).",
     guide = "Provisional, from guide orders only.",
+    leveling = "Leveling weights, from the leveling guide's stat order; the level 60 weights take over at 60.",
 }
 
 local function setFill(track)

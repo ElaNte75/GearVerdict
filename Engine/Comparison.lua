@@ -25,6 +25,18 @@ function comparison:Equipment(targets)
     return total, items
 end
 
+-- One stat summed over everything worn (items whose data is not loaded yet are skipped). Used for the hit cap
+-- when the game does not report the character's hit rating (Scoring:CapBase).
+function comparison:EquippedAmount(key)
+    local amount = 0
+    for _, slot in ipairs(equippedSlots) do
+        local link = GetInventoryItemLink("player", slot)
+        local item = link and addon.ItemData:Get(link)
+        if item and item.stats then amount = amount + (item.stats[key] or 0) end
+    end
+    return amount
+end
+
 -- levelsAhead (optional): see Eligibility:Check; the result then carries goal = the required level.
 function comparison:Evaluate(link, levelsAhead)
     local preset, reason = addon.Presets:Get()

@@ -21,6 +21,23 @@ Where the guide says nothing (for example the weapons of most builds), the page 
   wording of what the guide writes about that build), `weapons` (ONLY when the guide names them), `key` (up to five
   talents the guide's text names for that build and the build takes) and `order` = 51 spell ids, one per level 10-60.
   A build without a complete order on the page (Balance Druid, Discipline PvP at the time of writing) has no `order`.
+- **Below level 60 only the classic build** (agreed with the user 2026-12-08, every class): the Wowhead builds are
+  end-game builds, so the Variant list offers them from level 60 (`Builds:VariantsOpen`, `Builds:ForSpec`). Below 60
+  the Variant reads "<guide> leveling guide" and its list holds the leveling guides: Icy Veins always, Wowhead only
+  for players who had picked Wowhead's order before (`TalentAdvisor:Guides`, remembered as `wowheadGuideKept`); they
+  can switch between the two there (the Leveling page's own guide choice was removed 2026-12-08).
+  A Wowhead build picked before stays saved and is followed again at 60; until then its specialization's classic
+  build is followed (`Builds:Chosen`). At 60, with no variant picked, the classic build stays. The classic build's
+  description ends with a source line (`TalentAdvisor:SourceText`): where its talents come from (Icy Veins leveling
+  guide, or Wowhead's talent page / leveling guide, with the read date) and, below 60, where the stats come from.
+  Below 60 the Variant list names them "Leveling guide" (Icy Veins) and "Previous choice" (Wowhead).
+- **Shared leveling guide** (`Builds.SHARED_LEVELING`, agreed with the user 2026-12-08): Feral Cat and Feral Bear use
+  one Icy Veins leveling guide (same talents, same stats), so below 60 they are one choice, "Feral". Which of the two
+  is used (it matters for Wowhead's separate Cat and Bear orders) comes from `Engine/FormTracker.lua`: combat time in
+  Cat Form against Bear/Dire Bear Form, per character, from level 20 to 59. Cat until 10 minutes are counted, then it
+  changes only on a 60% lead. At 60 a player still on the guide gets the form fought in most (Cat without data), and
+  the level 60 message says which and why; a variant chosen before is kept. No Defense/Offense meter for "Feral". On reaching 60 a one-time message per character says the variants are
+  open (`Builds:LevelNotice`, shown by `UI/BuildPicker.lua`).
 
 ## Where the data comes from
 
@@ -115,7 +132,25 @@ each one is taken by the build, one classic build per specialization. Tests run 
 - Weapons are shown only for the few builds whose text names them. The other Wowhead guide pages for each
   specialization (overview, BiS gear) may say more; reading them would be a separate step.
 
+## Icy Veins leveling orders (`Data/TalentOrders.lua`)
+
+The level-up hint of the classic builds follows the leveling guide chosen on the Leveling page. The Icy Veins orders
+come from each `https://www.icy-veins.com/wow-forever/<spec>-<class>-leveling` page and are generated from the text
+files in `Desktop/Projects/Talent Priorities/icy-veins/` by `generate_lua.py` there (do not edit the Lua by hand).
+Checking them:
+1. Each leveling page carries its build as `data-talentcalculator-pointsurl="#tc-<letters>~<version>"` (a plain
+   `fetch` of the page is enough). Each letter is one point, in the order the guide places them (level 10, 11, ...).
+   Shadow Priest has three such builds (three routes); the first one is used.
+2. Which talent a letter is: open `https://www.icy-veins.com/wow-forever/<class>-talent-calculator` in the browser
+   (it is drawn by script) and read every `input[data-talenturlid]` (the letter) with the `[data-spell]` inside its
+   label (the spell id), its `max` and its tree (`[data-talentgroup] h2`).
+3. Decode the 51 letters into spell ids and compare with the steps in `Data/TalentOrders.lua`. For a changed spec
+   rewrite its text file (talent names as the other files already spell them), then run `generate_lua.py`.
+
 ## Refresh log
+
+- 2026-12-08: Icy Veins leveling orders checked against the live guides: 22 unchanged; Balance Druid, Fury Warrior,
+  Shadow Priest (now three routes, first used), Subtlety Rogue and Survival Hunter re-read and regenerated.
 
 - 2026-11-21 (second pass): everything rebuilt to follow the guides only (no meter, guide text for descriptions, keys
   and weapons). Data checked against the live pages: 74 builds, 0 differences.

@@ -1,5 +1,22 @@
 # GearVerdict changelog
 
+## 0.1.5 (2026-12-08)
+
+- Updated the stat weights of all 28 specializations from the latest data (MythicSim, measured 2026-12-08, and the current Wowhead Forever stat guides)
+- Biggest changes: Haste is now the top stat for Retribution Paladin; Hit is worth less for Fury Warrior and Combat Rogue; Haste is worth less for Enhancement Shaman
+- Healers and tanks now follow the Wowhead Forever stat priority pages; tanks (Protection Warrior, Protection Paladin, Feral Bear) use the guide's survival (Defensive) order
+- Spell hit cap is now 17% (was 16%)
+- New: below level 60 gear is judged with your spec's leveling guide (Icy Veins, Wowhead for Elemental Shaman); at level 60 the level 60 weights take over by themselves. Enhancement and Restoration Shaman have no leveling list and keep their level 60 weights
+- At level 60 Hit counts until your own hit rating reaches the cap, then it counts 0 (no switch needed)
+- Damage specs at level 60: until the hit cap Hit is worth as much as your best stat; once you reach the cap Hit counts 0 and its worth is shared out over your other stats in their order of importance (the stat bars show this too)
+- Below level 60 you follow your spec's leveling guide; the other talent variants (raid, dungeon, open world, hybrid, PvP) open at level 60, with a one-time message when you get there. A variant you picked before is kept and comes back at 60
+- Leveling talents follow the Icy Veins leveling guide ("Leveling guide" under Variant). If you had chosen Wowhead's order before, it stays available as "Previous choice" and you can switch between the two
+- The Variant description now says where the talents (and, below 60, the stats) come from
+- Leveling page: the talent guide choice moved to Variant on the Specialization page, and Place talents was removed (Auto Talents on the Talents page does the same)
+- Feral Druid: below level 60 Cat and Bear are one choice (Feral), since they share one leveling guide. GearVerdict counts the time you fight in Cat and Bear Form and at level 60 picks Feral Cat or Feral Bear for you (you can change it)
+- Custom weights are kept separately for leveling and for level 60; values you set before are kept for both
+- Leveling talent suggestions (Icy Veins) updated for Balance Druid, Fury Warrior, Shadow Priest, Subtlety Rogue and Survival Hunter, whose guides changed; the other 22 were checked and are unchanged
+
 ## 0.1.4 (2026-12-06)
 
 - New: upgrade arrows on the loot window and on the Need / Greed / Pass roll frames

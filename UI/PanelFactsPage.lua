@@ -12,6 +12,8 @@ local sections = {
         .. "the talent window, take a look yourself." },
     { title = "What it does today", bullets = {
         "Compares armor, rings, necks, cloaks, weapons and shields by the stats that matter for your role.",
+        "Below level 60 it follows your spec's leveling guide; at level 60 it switches by itself to the level 60 "
+            .. "weights, where Hit counts until you reach the hit cap.",
         "Shows an upgrade arrow in your bags (Bagnon), on quest rewards, at vendors and in the Dungeon Journal.",
         "Pops up a notice when an upgrade goes into your bags.",
         "When no quest reward is an upgrade, marks the one that sells for the most with a gold coin.",
