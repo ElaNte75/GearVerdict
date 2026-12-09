@@ -86,7 +86,7 @@ function advisor:SourceText(specID, key)
     if addon.Presets:IsLeveling() then
         local leveling = preset.levelingTable
         if not leveling then
-            text = text .. "; stats below 60: its level 60 weights (no leveling guide lists stats for it)"
+            text = text .. "; gear is judged with the level 60 stat priorities"
         elseif leveling.source:find("^Wowhead") then
             text = text .. "; stats below 60 from Wowhead's " .. label .. " leveling guide"
         elseif key == "icyveins" then

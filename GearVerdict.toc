@@ -25,7 +25,6 @@ Data\Presets\Shaman.lua
 Data\Presets\Mage.lua
 Data\Presets\Warlock.lua
 Data\Presets\Druid.lua
-Data\PresetsLeveling.lua
 Data\WeaponGuide.lua
 Data\Weights.lua
 Data\WeightString.lua

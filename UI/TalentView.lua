@@ -178,7 +178,11 @@ local function showTooltip(icon)
     local state = icon.state
     local color = STATE_COLORS[state] or { 0.6, 0.6, 0.6 }
     GameTooltip:AddLine(("You: %d/%d"):format(node.have or 0, node.max), color[1], color[2], color[3])
-    if not icon.ordered then
+    if icon.finals then
+        GameTooltip:AddLine(node.rank > 0 and ("Build: %d/%d at level 60 (the guide gives no order)."):format(node.rank,
+            node.max) or "Build: not taken.", node.rank > 0 and 1 or 0.6, node.rank > 0 and 1 or 0.6,
+            node.rank > 0 and 1 or 0.6, true)
+    elseif not icon.ordered then
         GameTooltip:AddLine("This build's guide does not say where its points go.", 0.6, 0.6, 0.6, true)
     elseif node.rank > 0 then
         GameTooltip:AddLine(("Build: %d/%d, points at level %s"):format(node.rank, node.max, node.levelsText),
@@ -238,7 +242,9 @@ function view:Update()
         return
     end
     local steps = builds:PointSteps(build)
-    addon.TalentLayout:Plan(read, steps)
+    -- A build without an order but with its points at 60 (Class Codex, 2026-12-09) still draws its finished tree.
+    local finals = not steps and builds:FinalSteps(build) or nil
+    addon.TalentLayout:Plan(read, steps or finals)
     local trees = build.trees
     -- Summary: the player's points against the build's, and how many talents differ.
     local have, want, off = 0, 0, 0
@@ -246,10 +252,18 @@ function view:Update()
         have = have + tree.have
         want = want + tree.points
         for _, node in ipairs(tree.nodes) do
-            if steps and stateOf(node, true) == "off" then off = off + 1 end
+            if (steps or finals) and stateOf(node, true) == "off" then off = off + 1 end
         end
     end
-    if not steps then
+    if finals then
+        local text = ("This guide gives only where the points end up at level 60, not their order: Talent Order and "
+            .. "suggestions are off. You have %d of the build's %d points."):format(have, want)
+        if off > 0 then
+            text = text .. (" |cffff3838%d talent%s differ%s from the build (red).|r"):format(off,
+                off == 1 and "" or "s", off == 1 and "s" or "")
+        end
+        self.note:SetText(text)
+    elseif not steps then
         local total = trees and (trees[1] + trees[2] + trees[3]) or 0
         self.note:SetText(("This guide gives only the points per tree (%s), not where each point goes. "
             .. "Place them yourself. You have %d of its %d points."):format(
@@ -288,7 +302,7 @@ function view:Update()
         box:SetSize(treeWidth, boxHeight)
         -- "yours / build". Builds without an order: the guide's totals; otherwise the points counted on the tree.
         -- The build's points at level 60 first (user request 2026-11-30), the player's own in brackets.
-        local points = steps and tree.points or (count == 3 and trees and trees[index]) or 0
+        local points = (steps or finals) and tree.points or (count == 3 and trees and trees[index]) or 0
         local name = count == 3 and names and names[index] or ("Tree " .. index)
         box.label:SetText(("%s  %d  |cffa0a0a0(you %d)|r"):format(name, points, tree.have))
         box:Show()
@@ -301,8 +315,8 @@ function view:Update()
             button:SetPoint("TOPLEFT", self.frame, "TOPLEFT", gridLeft + (node.column - 1) * cell + 3,
                 -(HEADER + TITLE + PAD + (node.row - 1) * cell + 3))
             button.texture:SetTexture(addon.TalentLayout:SpellIcon(node.spellID))
-            local state = stateOf(node, steps ~= nil)
-            button.state, button.ordered = state, steps ~= nil
+            local state = stateOf(node, (steps or finals) ~= nil)
+            button.state, button.ordered, button.finals = state, steps ~= nil, finals ~= nil
             local lit = state ~= "none"
             button.texture:SetDesaturated(not lit)
             button.texture:SetAlpha(lit and 1 or 0.45)

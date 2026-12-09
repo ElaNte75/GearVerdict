@@ -120,8 +120,8 @@ function picker:ShowBuild(build)
     local keys = addon.Builds:KeyNames(build, 5)
     if #keys > 0 then description = description .. " Key talents: " .. table.concat(keys, ", ") .. "." end
     if addon.Builds:NoOrder(build) then
-        description = description .. (description ~= "" and " " or "") .. "The guide gives no point order: "
-            .. "talents are not suggested or placed for this variant."
+        description = description .. (description ~= "" and " " or "") .. "The guide gives only where the points "
+            .. "end up at level 60, not their order: Talent Order and talent suggestions are off for this variant."
     end
     if build.classic then
         local source = addon.TalentAdvisor:SourceText(build.spec)
@@ -308,8 +308,9 @@ function picker:Create(frame, anchor, gap)
         GameTooltip:SetOwner(button, "ANCHOR_RIGHT")
         GameTooltip:SetText(build and addon.Builds:VariantName(build) or "Variant", 1, 1, 1, 1, true)
         if addon.Builds:VariantsOpen() then
-            GameTooltip:AddLine("Which build of this specialization you follow: Classic (the leveling guide's talent "
-                .. "order) or one of the guide page's builds. The level-up hint follows its talents.", nil, nil, nil, true)
+            GameTooltip:AddLine("Which build of this specialization you follow: Leveling (the leveling guide's talent "
+                .. "order) or, at any level, one of the guide page's level 60 builds. The level-up hint follows its "
+                .. "talents.", nil, nil, nil, true)
         else
             GameTooltip:AddLine("Below level 60 you follow the leveling guide. At 60 you can choose the style you "
                 .. "want to play here: raid, dungeon, open world, hybrid or PvP.", nil, nil, nil, true)

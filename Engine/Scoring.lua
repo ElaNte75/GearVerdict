@@ -27,8 +27,30 @@ end
 --   Other caps (Expertise): only with the experimental "/gv caps" switch, from the worn gear as before.
 -- The leveling tables have no caps (Data/PresetsLeveling.lua).
 local HIT = "ITEM_MOD_HIT_RATING_SHORT"
+local DEFENSE = "ITEM_MOD_DEFENSE_SKILL_RATING_SHORT"
+local DODGE = "ITEM_MOD_DODGE_RATING_SHORT"
+
+-- Defense cap for tanks (Class Codex / Icy Veins "Defense to 440", 2026-12-09): a level 63 boss cannot crit a
+-- tank with 440 Defense. Defense rating counts its full weight until the character's own Defense skill (read live)
+-- reaches the cap; above it Defense only adds avoidance, so it counts as much as Dodge (0.1 when the table has no
+-- Dodge). Rating per Defense point is read from the character; 1.5 at level 60 when no Defense rating is worn yet.
+function scoring:DefenseCap(preset)
+    if not preset.defenseCap or preset.leveling or UnitLevel("player") ~= addon.Presets.MAX_LEVEL then return nil end
+    if not UnitDefense or not GetCombatRating or not _G.CR_DEFENSE_SKILL then return nil end
+    local base, modifier = UnitDefense("player")
+    if type(base) ~= "number" or not addon:IsPublic(base) then return nil end
+    modifier = (type(modifier) == "number" and addon:IsPublic(modifier)) and modifier or 0
+    local rating = GetCombatRating(_G.CR_DEFENSE_SKILL)
+    if type(rating) ~= "number" or not addon:IsPublic(rating) then return nil end
+    local perPoint = 1.5
+    local bonus = GetCombatRatingBonus and GetCombatRatingBonus(_G.CR_DEFENSE_SKILL)
+    if type(bonus) == "number" and addon:IsPublic(bonus) and bonus > 0 and rating > 0 then perPoint = rating / bonus end
+    local after = addon.Presets:Weight(DODGE) or 0.1
+    return { threshold = rating + (preset.defenseCap - (base + modifier)) * perPoint, after = after, live = rating }
+end
 
 function scoring:Cap(preset, key)
+    if key == DEFENSE then return self:DefenseCap(preset) end
     local cap = preset.caps and preset.caps[key]
     if not cap or preset.leveling or UnitLevel("player") ~= addon.Presets.MAX_LEVEL then return nil end
     if key == HIT or GearVerdictDB.capsEnabled then return cap end
@@ -55,6 +77,10 @@ end
 -- How much of a capped stat already counts toward its cap. total = the stats the comparison read from the
 -- worn gear (every slot when "/gv caps" is on).
 function scoring:CapBase(preset, key, total)
+    if key == DEFENSE then
+        local cap = self:DefenseCap(preset)
+        if cap then return cap.live end
+    end
     if key == HIT then
         local live = self:CurrentHit(preset)
         if live then return live end
@@ -74,6 +100,13 @@ function scoring:HitWeight(preset, weight)
         if key ~= HIT then top = math.max(top, addon.Presets:Weight(key) or 0) end
     end
     return math.max(weight, top)
+end
+
+-- Below level 60 (level 60 table at every level, decided 2026-12-09) the hit cap is not checked: a leveling
+-- character is below the level 60 cap, so Hit counts as it does below the cap (the spec's best stat).
+function scoring:HitWeightBelow60(preset, weight)
+    if not addon.Presets:IsLeveling() then return weight end
+    return self:HitWeight(preset, weight)
 end
 
 -- The "pouch" (agreed with the user 2026-12-08): the spec's level 60 weights, with Hit counted at its share above,
@@ -100,6 +133,11 @@ function scoring:WeightNow(preset, key)
     local weight = addon.Presets:Weight(key)
     if weight == nil then return nil end
     if key == HIT then return self:HitWeightNow(preset) or weight end
+    if key == DEFENSE then
+        local cap = self:DefenseCap(preset)
+        if cap and cap.live >= cap.threshold then return cap.after end
+        return weight
+    end
     return weight * (self:Pouch(preset))
 end
 
@@ -129,6 +167,7 @@ function scoring:Value(stats, preset)
             if key == HIT then weight = atCap and cap.after or self:HitWeight(preset, weight) end
             score = score + capped(amount, cap, weight)
         else
+            if key == HIT then weight = self:HitWeightBelow60(preset, weight) end
             score = score + amount * weight
         end
     end
@@ -152,6 +191,7 @@ function scoring:Delta(total, previous, candidate, preset)
             local base = self:CapBase(preset, key, total)
             score = score + capped(base - old + new, cap, weight) - capped(base, cap, weight)
         else
+            if key == HIT then weight = self:HitWeightBelow60(preset, weight) end
             score = score + (new - old) * weight
         end
     end

@@ -1,15 +1,14 @@
 local _, addon = ...
--- Leveling talent orders (levels 10-60) from the Icy Veins WoW Forever leveling guides, collected 2026-11-17;
--- Balance Druid, Fury Warrior, Shadow Priest, Subtlety Rogue and Survival Hunter re-read 2026-12-08 (guides changed).
--- DATA ONLY; the steering logic is in Engine/TalentAdvisor.lua. Feral Cat (103) and Bear (104) share one guide.
+-- Leveling talent orders (levels 10-60) from the Icy Veins WoW Forever leveling guides, read from the Class Codex
+-- add-on (Forever version, Icy Veins data of 2026-12-09) on 2026-12-09. Feral Cat (103) and Bear (104) share one guide.
+-- DATA ONLY; the steering logic is in Engine/TalentAdvisor.lua.
 -- Each step: { firstLevel, lastLevel, tree, talent, rankBefore, rankAfter, maxRank, spellID }
 -- (one point per level; the point at firstLevel takes the talent to rankBefore + 1).
 -- spellID = the talent's spell in the game's talent tree (matched first; the name is the backup).
--- Keyed by the spec ids of Data/SpecDetection.lua. GENERATED from the text files in
--- Desktop/Projects/Talent Priorities/ (do not edit by hand; regenerate instead).
+-- Keyed by the spec ids of Data/SpecDetection.lua. GENERATED (docs/REFRESHING-STAT-WEIGHTS.md, "Class Codex method").
 local orders = {}
 
--- Warrior Arms (https://www.icy-veins.com/wow-forever/arms-warrior-leveling)
+-- Warrior Arms (Icy Veins leveling guide, arms)
 orders[71] = {
     { 10, 12, "arms", "Improved Rend", 0, 3, 3, 12286 },
     { 13, 14, "arms", "Deflection", 0, 2, 5, 16462 },
@@ -35,7 +34,7 @@ orders[71] = {
     { 59, 60, "arms", "Impale", 0, 2, 2, 16493 },
 }
 
--- Warrior Fury (https://www.icy-veins.com/wow-forever/fury-warrior-leveling)
+-- Warrior Fury (Icy Veins leveling guide, fury)
 orders[72] = {
     { 10, 14, "fury", "Cruelty", 0, 5, 5, 12320 },
     { 15, 19, "fury", "Unbridled Wrath", 0, 5, 5, 12322 },
@@ -58,7 +57,7 @@ orders[72] = {
     { 56, 60, "fury", "Enrage", 0, 5, 5, 12317 },
 }
 
--- Warrior Protection (https://www.icy-veins.com/wow-forever/protection-warrior-leveling)
+-- Warrior Protection (Icy Veins leveling guide, protection)
 orders[73] = {
     { 10, 14, "protection", "Shield Specialization", 0, 5, 5, 12298 },
     { 15, 17, "protection", "Improved Revenge", 0, 3, 3, 12797 },
@@ -83,7 +82,7 @@ orders[73] = {
     { 60, 60, "arms", "Deflection", 0, 1, 5, 16462 },
 }
 
--- Paladin Holy (https://www.icy-veins.com/wow-forever/holy-paladin-leveling)
+-- Paladin Holy (Icy Veins leveling guide, holy)
 orders[65] = {
     { 10, 14, "retribution", "Benediction", 0, 5, 5, 20101 },
     { 15, 17, "retribution", "Conviction", 0, 3, 3, 20117 },
@@ -107,7 +106,7 @@ orders[65] = {
     { 59, 60, "holy", "Improved Seals", 0, 2, 5, 20224 },
 }
 
--- Paladin Protection (https://www.icy-veins.com/wow-forever/protection-paladin-leveling)
+-- Paladin Protection (Icy Veins leveling guide, protection)
 orders[66] = {
     { 10, 14, "retribution", "Benediction", 0, 5, 5, 20101 },
     { 15, 17, "retribution", "Conviction", 0, 3, 3, 20117 },
@@ -133,7 +132,7 @@ orders[66] = {
     { 60, 60, "protection", "Toughness", 2, 3, 5, 20143 },
 }
 
--- Paladin Retribution (https://www.icy-veins.com/wow-forever/retribution-paladin-leveling)
+-- Paladin Retribution (Icy Veins leveling guide, retribution)
 orders[70] = {
     { 10, 14, "retribution", "Deflection", 0, 5, 5, 20060 },
     { 15, 16, "retribution", "Improved Judgement", 0, 2, 2, 25956 },
@@ -159,7 +158,7 @@ orders[70] = {
     { 59, 60, "retribution", "Vindication", 1, 3, 3, 9452 },
 }
 
--- Hunter Beast Mastery (https://www.icy-veins.com/wow-forever/beast-mastery-hunter-leveling)
+-- Hunter Beast Mastery (Icy Veins leveling guide, beast-mastery)
 orders[253] = {
     { 10, 14, "beast-mastery", "Deadly Aspects", 0, 5, 5, 19552 },
     { 15, 16, "beast-mastery", "Focused Fire", 0, 2, 2, 1223755 },
@@ -184,7 +183,7 @@ orders[253] = {
     { 59, 60, "marksmanship", "Improved Stings", 0, 2, 3, 1310661 },
 }
 
--- Hunter Marksmanship (https://www.icy-veins.com/wow-forever/marksmanship-hunter-leveling)
+-- Hunter Marksmanship (Icy Veins leveling guide, marksmanship)
 orders[254] = {
     { 10, 14, "marksmanship", "Lethal Attacks", 0, 5, 5, 19426 },
     { 15, 19, "marksmanship", "Careful Aim", 0, 5, 5, 1223984 },
@@ -209,7 +208,7 @@ orders[254] = {
     { 58, 60, "beast-mastery", "Unleashed Fury", 2, 5, 5, 19616 },
 }
 
--- Hunter Survival (https://www.icy-veins.com/wow-forever/survival-hunter-leveling)
+-- Hunter Survival (Icy Veins leveling guide, survival)
 orders[255] = {
     { 10, 14, "survival", "Improved Tracking", 0, 5, 5, 24293 },
     { 15, 16, "survival", "Savage Strikes", 0, 2, 2, 19159 },
@@ -230,7 +229,7 @@ orders[255] = {
     { 60, 60, "survival", "Survivalist's Discipline", 0, 1, 2, 1310496 },
 }
 
--- Rogue Assassination (https://www.icy-veins.com/wow-forever/assassination-rogue-leveling)
+-- Rogue Assassination (Icy Veins leveling guide, assassination)
 orders[259] = {
     { 10, 11, "assassination", "Remorseless Attacks", 0, 2, 2, 14144 },
     { 12, 14, "assassination", "Malice", 0, 3, 5, 14138 },
@@ -256,7 +255,7 @@ orders[259] = {
     { 59, 60, "combat", "Endurance", 0, 2, 2, 13742 },
 }
 
--- Rogue Combat (https://www.icy-veins.com/wow-forever/combat-rogue-leveling)
+-- Rogue Combat (Icy Veins leveling guide, combat)
 orders[260] = {
     { 10, 11, "combat", "Efficient Strikes", 0, 2, 2, 13732 },
     { 12, 14, "combat", "Coup de Grace", 0, 3, 3, 14162 },
@@ -286,7 +285,7 @@ orders[260] = {
     { 60, 60, "assassination", "Cold Blood", 0, 1, 1, 14177 },
 }
 
--- Rogue Subtlety (https://www.icy-veins.com/wow-forever/subtlety-rogue-leveling)
+-- Rogue Subtlety (Icy Veins leveling guide, subtlety)
 orders[261] = {
     { 10, 14, "subtlety", "Opportunity", 0, 5, 5, 14057 },
     { 15, 17, "subtlety", "Camouflage", 0, 3, 3, 13975 },
@@ -312,7 +311,7 @@ orders[261] = {
     { 60, 60, "assassination", "Improved Slice and Dice", 2, 3, 3, 14165 },
 }
 
--- Priest Discipline (https://www.icy-veins.com/wow-forever/discipline-priest-leveling)
+-- Priest Discipline (Icy Veins leveling guide, discipline)
 orders[256] = {
     { 10, 11, "discipline", "Wand Specialization", 0, 2, 2, 14524 },
     { 12, 16, "shadow-magic", "Spirit Tap", 0, 5, 5, 15270 },
@@ -337,7 +336,7 @@ orders[256] = {
     { 60, 60, "discipline", "Inner Focus", 0, 1, 1, 14751 },
 }
 
--- Priest Holy (https://www.icy-veins.com/wow-forever/holy-priest-leveling)
+-- Priest Holy (Icy Veins leveling guide, holy)
 orders[257] = {
     { 10, 11, "discipline", "Wand Specialization", 0, 2, 2, 14524 },
     { 12, 16, "shadow-magic", "Spirit Tap", 0, 5, 5, 15270 },
@@ -363,7 +362,7 @@ orders[257] = {
     { 60, 60, "discipline", "Inner Focus", 0, 1, 1, 14751 },
 }
 
--- Priest Shadow (https://www.icy-veins.com/wow-forever/shadow-priest-leveling)
+-- Priest Shadow (Icy Veins leveling guide, shadow)
 orders[258] = {
     { 10, 11, "discipline", "Wand Specialization", 0, 2, 2, 14524 },
     { 12, 16, "shadow-magic", "Spirit Tap", 0, 5, 5, 15270 },
@@ -388,7 +387,7 @@ orders[258] = {
     { 59, 60, "shadow-magic", "Shadow Focus", 1, 3, 5, 15260 },
 }
 
--- Shaman Elemental (https://www.icy-veins.com/wow-forever/elemental-shaman-leveling)
+-- Shaman Elemental (Icy Veins leveling guide, elemental)
 orders[262] = {
     { 10, 14, "elemental-combat", "Concussion", 0, 5, 5, 16035 },
     { 15, 17, "elemental-combat", "Elemental Alacrity", 0, 3, 3, 16578 },
@@ -413,13 +412,13 @@ orders[262] = {
     { 59, 60, "enhancement", "Ancestral Knowledge", 0, 2, 5, 17485 },
 }
 
--- Shaman Enhancement (https://www.icy-veins.com/wow-forever/enhancement-shaman-leveling)
+-- Shaman Enhancement (Icy Veins leveling guide, enhancement)
 orders[263] = {
     { 10, 14, "enhancement", "Thundering Strikes", 0, 5, 5, 16255 },
     { 15, 17, "enhancement", "Mental Dexterity", 0, 3, 3, 415140 },
     { 18, 19, "enhancement", "Ancestral Knowledge", 0, 2, 5, 17485 },
     { 20, 20, "enhancement", "Shamanistic Focus", 0, 1, 1, 1223030 },
-    { 21, 23, "enhancement", "Elemental Weapons", 0, 3, 3, 16266 },
+    { 21, 23, "enhancement", "Anticipation", 0, 3, 3, 16254 },
     { 24, 24, "enhancement", "Ancestral Knowledge", 2, 3, 5, 17485 },
     { 25, 25, "enhancement", "Stormstrike", 0, 1, 1, 17364 },
     { 26, 27, "enhancement", "Improved Ghost Wolf", 0, 2, 2, 16262 },
@@ -430,16 +429,16 @@ orders[263] = {
     { 38, 40, "restoration", "Mindfulness", 0, 3, 3, 1223033 },
     { 41, 42, "enhancement", "Mental Quickness", 0, 2, 2, 30812 },
     { 43, 43, "enhancement", "Maelstrom Weapon", 0, 1, 5, 408498 },
-    { 44, 45, "restoration", "Totemic Focus", 0, 2, 5, 16173 },
+    { 44, 45, "restoration", "Improved Reincarnation", 0, 2, 2, 16184 },
     { 46, 46, "restoration", "Water Shield", 0, 1, 1, 408510 },
-    { 47, 51, "elemental-combat", "Concussion", 0, 5, 5, 16035 },
+    { 47, 51, "elemental-combat", "Convection", 0, 5, 5, 16039 },
     { 52, 54, "elemental-combat", "Elemental Devastation", 0, 3, 3, 30160 },
     { 55, 56, "elemental-combat", "Call of Flame", 0, 2, 3, 16038 },
     { 57, 57, "elemental-combat", "Elemental Focus", 0, 1, 1, 16164 },
     { 58, 60, "enhancement", "Flurry", 2, 5, 5, 16256 },
 }
 
--- Shaman Restoration (https://www.icy-veins.com/wow-forever/restoration-shaman-leveling)
+-- Shaman Restoration (Icy Veins leveling guide, restoration)
 orders[264] = {
     { 10, 14, "restoration", "Tidal Focus", 0, 5, 5, 16179 },
     { 15, 17, "restoration", "Mindfulness", 0, 3, 3, 1223033 },
@@ -461,7 +460,7 @@ orders[264] = {
     { 56, 60, "enhancement", "Ancestral Knowledge", 0, 5, 5, 17485 },
 }
 
--- Mage Arcane (https://www.icy-veins.com/wow-forever/arcane-mage-leveling)
+-- Mage Arcane (Icy Veins leveling guide, arcane)
 orders[62] = {
     { 10, 11, "arcane", "Wand Specialization", 0, 2, 2, 6057 },
     { 12, 14, "arcane", "Improved Channeling", 0, 3, 5, 11237 },
@@ -489,7 +488,7 @@ orders[62] = {
     { 60, 60, "frost", "Precision", 2, 3, 3, 29438 },
 }
 
--- Mage Fire (https://www.icy-veins.com/wow-forever/fire-mage-leveling)
+-- Mage Fire (Icy Veins leveling guide, fire)
 orders[63] = {
     { 10, 11, "arcane", "Wand Specialization", 0, 2, 2, 6057 },
     { 12, 14, "arcane", "Improved Channeling", 0, 3, 5, 11237 },
@@ -517,7 +516,7 @@ orders[63] = {
     { 60, 60, "fire", "Combustion", 0, 1, 1, 11129 },
 }
 
--- Mage Frost (https://www.icy-veins.com/wow-forever/frost-mage-leveling)
+-- Mage Frost (Icy Veins leveling guide, frost)
 orders[64] = {
     { 10, 11, "frost", "Precision", 0, 2, 3, 29438 },
     { 12, 14, "frost", "Improved Frostbolt", 0, 3, 5, 11070 },
@@ -545,7 +544,7 @@ orders[64] = {
     { 59, 60, "arcane", "Arcane Subtlety", 0, 2, 2, 11210 },
 }
 
--- Warlock Affliction (https://www.icy-veins.com/wow-forever/affliction-warlock-leveling)
+-- Warlock Affliction (Icy Veins leveling guide, affliction)
 orders[265] = {
     { 10, 13, "affliction", "Suppression", 0, 4, 5, 18174 },
     { 14, 18, "affliction", "Improved Corruption", 0, 5, 5, 17810 },
@@ -570,7 +569,7 @@ orders[265] = {
     { 59, 60, "affliction", "Fel Concentration", 0, 2, 3, 17783 },
 }
 
--- Warlock Demonology (https://www.icy-veins.com/wow-forever/demonology-warlock-leveling)
+-- Warlock Demonology (Icy Veins leveling guide, demonology)
 orders[266] = {
     { 10, 14, "demonology", "Unholy Power", 0, 5, 5, 18769 },
     { 15, 16, "demonology", "Demonic Energies", 0, 2, 2, 1225214 },
@@ -593,7 +592,7 @@ orders[266] = {
     { 56, 60, "affliction", "Malevolence", 0, 5, 5, 1310949 },
 }
 
--- Warlock Destruction (https://www.icy-veins.com/wow-forever/destruction-warlock-leveling)
+-- Warlock Destruction (Icy Veins leveling guide, destruction)
 orders[267] = {
     { 10, 14, "destruction", "Bane", 0, 5, 5, 17788 },
     { 15, 19, "destruction", "Aftermath", 0, 5, 5, 18119 },
@@ -618,9 +617,9 @@ orders[267] = {
     { 59, 60, "destruction", "Ruin", 2, 4, 5, 17959 },
 }
 
--- Druid Balance (https://www.icy-veins.com/wow-forever/balance-druid-leveling)
+-- Druid Balance (Icy Veins leveling guide, balance)
 orders[102] = {
-    { 10, 14, "balance", "Improved Wrath", 0, 5, 5, 16814 },
+    { 10, 14, "balance", "Starlight Wrath", 0, 5, 5, 16814 },
     { 15, 16, "balance", "Nature's Reach", 0, 2, 2, 16819 },
     { 17, 17, "balance", "Moonglow", 0, 1, 3, 16845 },
     { 18, 19, "balance", "Nature's Majesty", 0, 2, 2, 1223082 },
@@ -631,10 +630,10 @@ orders[102] = {
     { 26, 30, "restoration", "Nature's Focus", 0, 5, 5, 17063 },
     { 31, 33, "restoration", "Reflection", 0, 3, 3, 17106 },
     { 34, 36, "balance", "Genesis", 2, 5, 5, 1223081 },
-    { 37, 37, "balance", "Improved Moonfire", 0, 1, 2, 16821 },
+    { 37, 37, "balance", "Moon and Stars", 0, 1, 2, 16821 },
     { 38, 38, "balance", "Nature's Grace", 0, 1, 1, 16880 },
     { 39, 41, "balance", "Eclipse", 0, 3, 3, 408248 },
-    { 42, 42, "balance", "Improved Moonfire", 1, 2, 2, 16821 },
+    { 42, 42, "balance", "Moon and Stars", 1, 2, 2, 16821 },
     { 43, 44, "balance", "Improved Starfire", 0, 2, 2, 16850 },
     { 45, 47, "balance", "Vengeance", 0, 3, 5, 16909 },
     { 48, 48, "balance", "Moonkin Form", 0, 1, 1, 24858 },
@@ -645,7 +644,7 @@ orders[102] = {
     { 57, 60, "restoration", "Heart of the Wild", 0, 4, 5, 17003 },
 }
 
--- Druid Feral Cat (https://www.icy-veins.com/wow-forever/feral-druid-leveling)
+-- Druid Feral Cat (Icy Veins leveling guide, feral)
 orders[103] = {
     { 10, 14, "feral-combat", "Ferocity", 0, 5, 5, 16934 },
     { 15, 17, "feral-combat", "Feral Instinct", 0, 3, 3, 16947 },
@@ -669,11 +668,9 @@ orders[103] = {
     { 57, 58, "balance", "Nature's Reach", 0, 2, 2, 16819 },
     { 59, 60, "balance", "Nature's Majesty", 0, 2, 2, 1223082 },
 }
-
--- Druid Feral Bear: same guide as spec 103
 orders[104] = orders[103]
 
--- Druid Restoration (https://www.icy-veins.com/wow-forever/restoration-druid-leveling)
+-- Druid Restoration (Icy Veins leveling guide, restoration)
 orders[105] = {
     { 10, 14, "balance", "Improved Wrath", 0, 5, 5, 16814 },
     { 15, 19, "restoration", "Nature's Focus", 0, 5, 5, 17063 },

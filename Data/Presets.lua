@@ -6,6 +6,8 @@ addon.Presets = presets
 -- registered here. Every preset says where its numbers come from:
 --   basis = "simulated": copied from a published simulation (MythicSim); still provisional.
 --   basis = "guide": made from guide priority orders only; the spacing between stats is our guess.
+-- Since 2026-12-09 the level 60 orders come from the Class Codex add-on (Icy Veins data, Forever version).
+-- Tanks with defenseCap: Defense counts fully until that Defense skill, then as much as Dodge (Engine/Scoring.lua).
 presets.bySpec = {}
 
 -- Caps at level 60 against a level 63 boss (MythicSim and Wowhead, client 1.60.1, checked 2026-12-08). 10 rating = 1%.
@@ -26,8 +28,8 @@ presets.caps = {
 }
 
 presets.basisText = {
-    simulated = "Provisional weights from a simulation (MythicSim, level 60 raid boss), not a DPS promise.",
-    guide = "Provisional weights from guide priority orders only, not simulated.",
+    simulated = "Provisional weights: MythicSim numbers (level 60 raid boss) in the stat order of Class Codex (Icy Veins), not a DPS promise.",
+    guide = "Provisional weights from the Class Codex (Icy Veins) stat order only, not simulated.",
     leveling = "Leveling weights from the stat order of this spec's leveling guide (below level 60). At level 60 the level 60 weights take over by themselves.",
 }
 
@@ -57,7 +59,10 @@ function presets:Register(class, preset)
     return preset
 end
 
--- Two tables per specialization (agreed with the user 2026-12-08):
+-- Since 2026-12-09 (decided by the user) gear is judged with the level 60 table at every level: the goal is level 60,
+-- so gear is chosen to come as close as possible to the level 60 priorities. Data\PresetsLeveling.lua is no longer
+-- loaded (no spec has a levelingTable), so the functions below always give the level 60 table.
+-- Before that there were two tables per specialization (agreed with the user 2026-12-08):
 --   below level 60: the stat order of the spec's leveling guide (Data\PresetsLeveling.lua), made into numbers;
 --   at level 60: the level 60 preset above (MythicSim / Wowhead stat pages), with Hit counted only up to the cap.
 -- A spec without a leveling list (Enhancement and Restoration Shaman) uses its level 60 table while leveling.
@@ -95,9 +100,7 @@ end
 
 function presets:BasisText(preset)
     local text = preset and self.basisText[preset.basis] or self.basisText.guide
-    if preset and not preset.leveling and not preset.levelingTable and self:IsLeveling() then
-        text = text .. " No leveling guide lists stats for this spec, so its level 60 weights are used while leveling."
-    end
+    if self:IsLeveling() then text = text .. " Level 60 weights are used at every level." end
     return text
 end
 

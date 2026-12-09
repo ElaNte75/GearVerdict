@@ -32,6 +32,7 @@ frame:SetScript("OnEvent", function(_, event, arg, success)
         GearVerdictDB.specChoices = GearVerdictDB.specChoices or {}
         addon.Weights:Migrate()
         if addon.TalentAdvisor then addon.TalentAdvisor:Migrate() end
+        if addon.Builds then addon.Builds:MigrateEverywhere() end
         if GearVerdictDB.build ~= select(2, GetBuildInfo()) then GearVerdictDB.cache = {} end
         GearVerdictDB.build = select(2, GetBuildInfo())
         addon.Diagnostics:Initialize()

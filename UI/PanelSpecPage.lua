@@ -61,13 +61,15 @@ function page:Create(parent)
         anchor = widgets:Note(frame, "Your class is not supported yet.", specLine, widgets.GAP_AFTER_LINE)
     end
 
-    local statusLine, statusLabel = widgets:Section(frame, "Status", anchor, widgets.GAP_SECTION - 4)
-    widgets:Help(frame, statusLabel, "Status", addon.PanelStatPriority.helpText)
+    -- "Level 60 stat priority" (was "Status" until 2026-12-09): the old Active/Gear lines are gone, the chosen
+    -- specialization and variant show on the buttons above; the line below only speaks when nothing is chosen.
+    local statusLine, statusLabel = widgets:Section(frame, "Level 60 stat priority", anchor, widgets.GAP_SECTION - 10)
+    widgets:Help(frame, statusLabel, "Level 60 stat priority", addon.PanelStatPriority.helpText)
     self.status = frame:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
     self.status:SetPoint("TOPLEFT", statusLine, "BOTTOMLEFT", 0, -widgets.GAP_AFTER_LINE)
     self.status:SetPoint("RIGHT", frame, "RIGHT", -8, 0)
     self.status:SetJustifyH("LEFT")
-    addon.PanelStatPriority:Create(frame, self.status)
+    addon.PanelStatPriority:Create(frame, statusLine)
     return frame
 end
 
@@ -88,12 +90,7 @@ function page:Update()
     if addon.BuildPicker then addon.BuildPicker:Update() end
     local preset, reason = addon.Presets:Get()
     if preset then
-        local build = addon.BuildPicker and addon.BuildPicker.frame and addon.Builds:Chosen()
-        -- Two lines (user request 2026-11-26): the long build name no longer pushes the gear spec onto a broken line.
-        local spec = widgets:SpecText(addon.Presets:SelectedSpecID())
-        self.status:SetText(build and ("Active: " .. addon.Builds:DisplayName(build) .. "\nGear: as " .. spec)
-            or ("Active: " .. spec))
-        self.status:SetTextColor(widgets:Color("good"))
+        self.status:SetText("")
     else
         self.status:SetText(reason == "Choose your specialization in /gv" and (addon.BuildPicker and addon.BuildPicker.frame and "Choose a build above to get recommendations." or "Choose a specialization above to get recommendations.")
             or reason or "No recommendations")
