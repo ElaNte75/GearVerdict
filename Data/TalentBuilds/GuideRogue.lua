@@ -1,9 +1,7 @@
 local _, addon = ...
--- Rogue talent builds from Icy Veins, read from the Class Codex add-on (Forever version, Icy Veins data of 2026-12-09).
--- GENERATED on 2026-12-09 (docs/REFRESHING-STAT-WEIGHTS.md, "Class Codex method"): order = the guide's point order,
--- one spell id per level 10-60. A build whose points at level 60 are the same as an older Icy Veins build keeps that
--- build's id, name and description. A build with exactly the same points at level 60 as a Wowhead build is not
--- added twice: that build gets Icy Veins as a second source (alsoSource) instead.
+-- Rogue talent builds from the level 60 guide (data of 2026-12-09). GENERATED on 2026-12-09: order = the guide's
+-- point order, one spell id per level 10-60. A build whose points at level 60 are the same as an older guide build
+-- keeps that build's id, name and description.
 local builds = addon.TalentBuilds
 local list = builds.byClass.ROGUE
 if not list then return end
@@ -66,14 +64,14 @@ local function same(a, b)
     for id, n in pairs(b) do if a[id] ~= n then return false end end
     return true
 end
--- Only the Class Codex builds are offered (decided with the user 2026-12-09); the Wowhead builds of
--- <Class>Builds.lua are removed below. A Wowhead build with exactly the same points gives this build its
--- point order (when Class Codex has none), weapons and key talents.
-local function wowhead(build) return not build.classic and not (build.sources and build.sources[1] == "Icy Veins") end
+-- Only these guide builds are offered (decided with the user 2026-12-09); the other builds of <Class>Builds.lua
+-- are removed below. One of them with exactly the same points gives this build its point order (when the guide
+-- has none), weapons and key talents.
+local function donor(build) return not build.classic and not build.guide end
 local function add(build)
     local mine = points(build)
     for _, other in ipairs(list) do
-        if wowhead(other) and other.order and same(points(other), mine) then
+        if donor(other) and other.order and same(points(other), mine) then
             if not build.order then build.order, build.points = other.order, nil end
             build.weapons, build.key = build.weapons or other.weapons, build.key or other.key
             break
@@ -86,44 +84,44 @@ add({ id = "iv-rogue-259-cx1",
     name = "Assassination: Mutilate Assassination",
     gearSpec = 259,
     trees = { 31, 19, 1 },
-    source = "Icy Veins via Class Codex (2026-12-09): Mutilate Assassination",
-    sources = { "Icy Veins" },
-    -- Class Codex gives only the points at level 60: no order, so no Talent Order or suggestions.
+    source = "Guide (2026-12-09): Mutilate Assassination",
+    guide = true,
+    -- The guide gives only the points at level 60: no order, so no Talent Order or suggestions.
     points = { [13705] = 3, [13732] = 2, [13742] = 2, [14057] = 1, [14113] = 2, [14128] = 2, [14138] = 5, [14156] = 3, [14162] = 3, [14165] = 3, [14177] = 1, [14179] = 5, [14186] = 3, [14983] = 1, [16513] = 3, [18427] = 3, [399956] = 1, [1224716] = 3, [1310711] = 1, [1329256] = 1, [1329265] = 2, [1329328] = 1 } })
 
 add({ id = "iv-rogue-260-cx2",
     name = "Combat: Sinister Strike Combat",
     gearSpec = 260,
     trees = { 16, 35, 0 },
-    source = "Icy Veins via Class Codex (2026-12-09): Sinister Strike Combat",
-    sources = { "Icy Veins" },
-    -- Class Codex gives only the points at level 60: no order, so no Talent Order or suggestions.
+    source = "Guide (2026-12-09): Sinister Strike Combat",
+    guide = true,
+    -- The guide gives only the points at level 60: no order, so no Talent Order or suggestions.
     points = { [13705] = 3, [13713] = 1, [13715] = 2, [13732] = 2, [13742] = 2, [13743] = 2, [13750] = 1, [13877] = 1, [13960] = 5, [14128] = 2, [14138] = 5, [14156] = 3, [14162] = 3, [14165] = 3, [14177] = 1, [14983] = 2, [18427] = 3, [30919] = 2, [1310711] = 1, [1329265] = 2, [1329284] = 5 } })
 
 add({ id = "iv-rogue-260-cx3",
     name = "Combat: Backtstab Combat",
     gearSpec = 260,
     trees = { 13, 33, 5 },
-    source = "Icy Veins via Class Codex (2026-12-09): Backtstab Combat",
-    sources = { "Icy Veins" },
-    -- Class Codex gives only the points at level 60: no order, so no Talent Order or suggestions.
+    source = "Guide (2026-12-09): Backtstab Combat",
+    guide = true,
+    -- The guide gives only the points at level 60: no order, so no Talent Order or suggestions.
     points = { [13705] = 3, [13715] = 2, [13732] = 2, [13742] = 2, [13750] = 1, [13877] = 1, [13960] = 3, [14057] = 5, [14128] = 2, [14138] = 5, [14156] = 3, [14162] = 3, [14165] = 3, [18427] = 3, [30919] = 2, [1224716] = 3, [1310711] = 1, [1329265] = 2, [1329284] = 5 } })
 
 add({ id = "iv-rogue-260-cx4",
     name = "Combat: Venom Combat",
     gearSpec = 260,
     trees = { 21, 30, 0 },
-    source = "Icy Veins via Class Codex (2026-12-09): Venom Combat",
-    sources = { "Icy Veins" },
-    -- Class Codex gives only the points at level 60: no order, so no Talent Order or suggestions.
+    source = "Guide (2026-12-09): Venom Combat",
+    guide = true,
+    -- The guide gives only the points at level 60: no order, so no Talent Order or suggestions.
     points = { [13705] = 3, [13713] = 1, [13715] = 2, [13732] = 2, [13742] = 2, [13743] = 2, [13877] = 1, [13960] = 1, [14128] = 2, [14138] = 5, [14156] = 3, [14162] = 3, [14165] = 3, [14177] = 1, [14983] = 2, [16513] = 4, [18427] = 3, [30919] = 2, [1310711] = 1, [1329265] = 2, [1329284] = 5, [1329328] = 1 } })
 
 add({ id = "iv-rogue-261-1",
     name = "Subtlety: Bleed",
     gearSpec = 261,
     trees = { 15, 5, 31 },
-    source = "Icy Veins via Class Codex (2026-12-09): Subtlety Bleed Build",
-    sources = { "Icy Veins" },
+    source = "Guide (2026-12-09): Subtlety Bleed Build",
+    guide = true,
     description = "Built on bleeds: Rupture as the core ability, Garrote for extra damage and Hemorrhage as a cheap Combo Point builder.",
     order = { 14057, 14057, 14057, 14057, 14057, 14079, 14079, 14079, 13983, 13983, 14171, 14171, 14171, 14183, 14082, 
         14278, 13983, 13975, 13975, 16511, 13732, 13732, 14185, 13976, 13976, 13976, 1329286, 1329286, 1329286, 1329286, 
@@ -131,5 +129,5 @@ add({ id = "iv-rogue-261-1",
         1329256, 14128, 14165, 14165, 14082, 14128 } })
 
 for index = #list, 1, -1 do
-    if wowhead(list[index]) then table.remove(list, index) end
+    if donor(list[index]) then table.remove(list, index) end
 end

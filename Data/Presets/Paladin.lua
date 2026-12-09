@@ -1,19 +1,18 @@
 local _, addon = ...
 local presets = addon.Presets
 
--- Paladin level 60 presets (data only), made 2026-12-09 from the Class Codex add-on (Forever, Icy Veins data of 2026-12-09).
--- Rules in docs/REFRESHING-STAT-WEIGHTS.md, "Class Codex method":
---   basis "simulated": MythicSim numbers, rearranged so the stats Class Codex ranks follow its order;
---   basis "guide" (healers, tanks): Class Codex order made into numbers with the guide rule.
+-- Paladin level 60 presets (data only), made 2026-12-09 from the level 60 guide's stat order.
+--   basis \"simulated\": simulated numbers, rearranged so the stats the guide ranks follow its order;
+--   basis \"guide\" (healers, tanks): the guide's order made into numbers with the guide rule.
 
 presets:Register("PALADIN", {
     specID = 65,
     basis = "guide",
-    source = "Class Codex (Icy Veins 2026-12-09) stat order, https://www.icy-veins.com/wow-forever/holy-paladin-healer-pve-stat-priority",
+    source = "Guide stat order (2026-12-09)",
     revision = "2026-12-09",
     caps = presets.caps.none,
     order = "Healing > Intellect > Crit > Spirit > MP5",
-    -- The guide lists as Class Codex shows them (Specialization page): ranks, a rank = { name, note? } pairs.
+    -- The guide lists as the guide shows them (Specialization page): ranks, a rank = { name, note? } pairs.
     guideLists = {
         { ranks = { { { "Healing" } }, { { "Intellect" } }, { { "Crit" } }, { { "Spirit" } }, { { "MP5" } } } },
     },
@@ -31,14 +30,14 @@ presets:Register("PALADIN", {
 presets:Register("PALADIN", {
     specID = 66,
     basis = "guide",
-    source = "Class Codex (Icy Veins 2026-12-09) stat order, https://www.icy-veins.com/wow-forever/protection-paladin-tank-pve-stat-priority",
+    source = "Guide stat order (2026-12-09)",
     revision = "2026-12-09",
     caps = presets.caps.hybrid,
     order = "Stamina > Defense (to 440) > Spell Power > Intellect > Strength",
     -- Tank: Defense counts fully until 440 Defense (no crits from a level 63 boss), see Engine/Scoring.lua.
     defenseCap = 440,
     -- Caps the guide names: Defense to 440.
-    -- The guide lists as Class Codex shows them (Specialization page): ranks, a rank = { name, note? } pairs.
+    -- The guide lists as the guide shows them (Specialization page): ranks, a rank = { name, note? } pairs.
     guideLists = {
         { ranks = { { { "Stamina" } }, { { "Defense", "440" } }, { { "Spell Power" } }, { { "Intellect" } }, { { "Strength" } } } },
     },
@@ -54,13 +53,13 @@ presets:Register("PALADIN", {
 presets:Register("PALADIN", {
     specID = 70,
     basis = "simulated",
-    source = "Class Codex (Icy Veins 2026-12-09) stat order, https://www.icy-veins.com/wow-forever/retribution-paladin-melee-dps-pve-stat-priority; numbers: MythicSim Forever stat priority (client 1.60.1.70707, measured 2026-12-08, level 63 boss), page of retribution-paladin",
+    source = "Guide stat order (2026-12-09); numbers: simulation (2026-12-08)",
     revision = "2026-12-09",
     caps = presets.caps.hybrid,
     order = "Weapon Damage > Hit (8%) > Expertise (6.5%) > Strength > Spell Power",
-    -- Class Codex list used: "Unsealed Wrath Build" (the first one on the page).
+    -- Guide list used: "Unsealed Wrath Build" (the first one on the page).
     -- Caps the guide names: Expertise 6.5%, Hit 8%.
-    -- The guide lists as Class Codex shows them (Specialization page): ranks, a rank = { name, note? } pairs.
+    -- The guide lists as the guide shows them (Specialization page): ranks, a rank = { name, note? } pairs.
     guideLists = {
         { label = "Unsealed Wrath Build", ranks = { { { "Weapon Damage" } }, { { "Hit", "8%" } }, { { "Expertise", "6.5%" } }, { { "Strength" } }, { { "Spell Power" } } } },
         { label = "Holy Shock Build", ranks = { { { "Weapon DPS" } }, { { "Hit", "8%" } }, { { "Spell Power" } }, { { "Crit" } }, { { "Expertise", "6.5%" } } } },

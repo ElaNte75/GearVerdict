@@ -1,20 +1,19 @@
 local _, addon = ...
 local presets = addon.Presets
 
--- Shaman level 60 presets (data only), made 2026-12-09 from the Class Codex add-on (Forever, Icy Veins data of 2026-12-09).
--- Rules in docs/REFRESHING-STAT-WEIGHTS.md, "Class Codex method":
---   basis "simulated": MythicSim numbers, rearranged so the stats Class Codex ranks follow its order;
---   basis "guide" (healers, tanks): Class Codex order made into numbers with the guide rule.
+-- Shaman level 60 presets (data only), made 2026-12-09 from the level 60 guide's stat order.
+--   basis \"simulated\": simulated numbers, rearranged so the stats the guide ranks follow its order;
+--   basis \"guide\" (healers, tanks): the guide's order made into numbers with the guide rule.
 
 presets:Register("SHAMAN", {
     specID = 262,
     basis = "simulated",
-    source = "Class Codex (Icy Veins 2026-12-09) stat order, https://www.icy-veins.com/wow-forever/elemental-shaman-ranged-dps-pve-stat-priority; numbers: MythicSim Forever stat priority (client 1.60.1.70707, measured 2026-12-08, level 63 boss), page of elemental-shaman",
+    source = "Guide stat order (2026-12-09); numbers: simulation (2026-12-08)",
     revision = "2026-12-09",
     caps = presets.caps.spell,
     order = "Spell Power > Hit (to 17%) > Crit > Intellect > MP5",
     -- Caps the guide names: Hit to 17%.
-    -- The guide lists as Class Codex shows them (Specialization page): ranks, a rank = { name, note? } pairs.
+    -- The guide lists as the guide shows them (Specialization page): ranks, a rank = { name, note? } pairs.
     guideLists = {
         { ranks = { { { "Spell Power" } }, { { "Hit", "17%" } }, { { "Crit" } }, { { "Intellect" } }, { { "MP5" } } } },
     },
@@ -31,11 +30,11 @@ presets:Register("SHAMAN", {
 presets:Register("SHAMAN", {
     specID = 263,
     basis = "simulated",
-    source = "Class Codex (Icy Veins 2026-12-09) stat order, https://www.icy-veins.com/wow-forever/enhancement-shaman-melee-dps-pve-stat-priority; numbers: MythicSim Forever stat priority (client 1.60.1.70707, measured 2026-12-08, level 63 boss), page of enhancement-shaman",
+    source = "Guide stat order (2026-12-09); numbers: simulation (2026-12-08)",
     revision = "2026-12-09",
     caps = presets.caps.hybrid,
     order = "Hit > Expertise > Crit > Intellect > Strength",
-    -- The guide lists as Class Codex shows them (Specialization page): ranks, a rank = { name, note? } pairs.
+    -- The guide lists as the guide shows them (Specialization page): ranks, a rank = { name, note? } pairs.
     guideLists = {
         { ranks = { { { "Hit" } }, { { "Expertise" } }, { { "Crit" } }, { { "Intellect" } }, { { "Strength" } } } },
     },
@@ -56,11 +55,11 @@ presets:Register("SHAMAN", {
 presets:Register("SHAMAN", {
     specID = 264,
     basis = "guide",
-    source = "Class Codex (Icy Veins 2026-12-09) stat order, https://www.icy-veins.com/wow-forever/restoration-shaman-healer-pve-stat-priority",
+    source = "Guide stat order (2026-12-09)",
     revision = "2026-12-09",
     caps = presets.caps.none,
     order = "Healing > Crit > Intellect > Spirit > MP5",
-    -- The guide lists as Class Codex shows them (Specialization page): ranks, a rank = { name, note? } pairs.
+    -- The guide lists as the guide shows them (Specialization page): ranks, a rank = { name, note? } pairs.
     guideLists = {
         { ranks = { { { "Healing" } }, { { "Crit" } }, { { "Intellect" } }, { { "Spirit" } }, { { "MP5" } } } },
     },

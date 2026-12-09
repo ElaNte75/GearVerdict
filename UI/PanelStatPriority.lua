@@ -3,7 +3,7 @@ local priority = {}
 addon.PanelStatPriority = priority
 
 -- "Level 60 stat priority" section of the Specialization page (redesigned 2026-12-09 with the user): the level 60 stat
--- priority of the active specialization as the guide gives it (Icy Veins, read from the Class Codex add-on;
+-- priority of the active specialization as the guide gives it (read from the optional guide add-on;
 -- Data\Presets\<Class>.lua guideLists), one framed box per guide list, a numbered row per rank. Each row has a bar:
 --   stats with a cap (Hit, Expertise, Defense): a live bar of the character's own value with a white mark at each
 --   cap the guide names (Expertise: 6.5% and 14%), green once the last mark is reached;
@@ -80,7 +80,7 @@ function priority:CapsText(preset)
 end
 
 priority.basisShort = {
-    simulated = "Numbers: MythicSim, in this order.",
+    simulated = "Numbers: simulated, in this order.",
     guide = "Numbers: made from this order.",
 }
 
@@ -396,7 +396,7 @@ end
 -- ===== Level 60 estimate from the guide's best gear (2026-12-09, agreed with the user) =====
 -- For a stat without a cap, the bar fills by how much of a level 60 character in the guide's best gear you have.
 -- The estimate: your value now, minus what your worn gear gives of it, plus what the guide's best gear gives
--- (Class Codex foreverGear, the "Pre-Raid" list; finger and trinket rows count two items). Enchants, buffs and
+-- (the guide add-on's gear lists, the "Pre-Raid" list; finger and trinket rows count two items). Enchants, buffs and
 -- talents that scale stats are not counted, so it is "about". Weapon DPS compares the weapons themselves.
 -- The number is shown only in the row's tooltip.
 local BIS_STAT = {
@@ -415,7 +415,7 @@ local function tankText(text)
     return text:find("Tank") or text:find("Mitigation") or text:find("Defens") or text:find("Surviv") ~= nil
 end
 
--- Class Codex's key for a specialization ("feral", "beast-mastery").
+-- The guide add-on's key for a specialization ("feral", "beast-mastery").
 local function codexSpecKey(preset)
     if preset.class == "DRUID" and (preset.specID == 103 or preset.specID == 104) then return "feral" end
     local name = addon.SpecDetection:SpecName(preset.specID)
@@ -476,7 +476,7 @@ local function itemStats(link)
     return NO_STATS
 end
 
--- What the guide's best gear and the worn gear give, for one box; nil when Class Codex has no list.
+-- What the guide's best gear and the worn gear give, for one box; nil when the guide add-on has no list.
 function priority:BisContext(preset, boxLabel)
     local list = bisList(preset, boxLabel)
     if not list or type(list.rows) ~= "table" then return nil end
@@ -622,8 +622,8 @@ function priority:FillRow(row, number, rank, preset, ctx)
     self:Layout(track)
 end
 
-priority.helpText = "The level 60 stat priority of the active specialization, as the guide gives it (Icy Veins, read "
-    .. "from the Class Codex add-on): most important first. GearVerdict judges gear with it at every level, because "
+priority.helpText = "The level 60 stat priority of the active specialization, as the guide gives it: "
+    .. "most important first. GearVerdict judges gear with it at every level, because "
     .. "the goal is level 60. Hit, Expertise and Defense have caps: their bar shows how much you have now and a white "
     .. "mark for each cap, and turns green once you reach it. The other stats have no cap: their bar shows how much "
     .. "you have of what a level 60 character in the guide's best gear has (an estimate, in the row's tooltip). Hover a row for details, or a white mark for that cap. Your choice is saved for this character only."
@@ -721,7 +721,7 @@ function priority:Update()
     end
     self.box:SetHeight(math.max(tallest, ROW))
     local caps = self:CapsText(preset)
-    local text = "Icy Veins, from Class Codex. Gear is judged with this level 60 priority at every level. "
+    local text = "Gear is judged with this level 60 priority at every level. "
         .. "Hover a white mark on a bar to see what that cap means. "
         .. (self.basisShort[preset.basis] or "")
     self.note:SetText(text .. (caps and (" " .. caps) or ""))

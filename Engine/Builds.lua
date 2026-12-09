@@ -28,16 +28,16 @@ function engine:VariantsOpen()
 end
 
 -- Once (2026-12-09): saved variant and leveling guide choices from before are cleared, so every character starts
--- on "Leveling" (the Icy Veins leveling guide, from Class Codex); the Wowhead guide is no longer offered.
+-- on "Leveling" (the leveling guide); the older guide is no longer offered.
 function engine:MigrateEverywhere()
     if GearVerdictDB.variantsEverywhere then return end
     GearVerdictDB.variantsEverywhere = true
     GearVerdictDB.buildChoices = nil
     local options = GearVerdictDB.options
-    if options then options.levelingGuide, options.wowheadGuideKept = nil, nil end
+    if options then options.levelingGuide = nil end
 end
 
--- Spec pairs that share one leveling guide (same Icy Veins page, talents and stats; agreed with the user 2026-12-08):
+-- Spec pairs that share one leveling guide (same guide page, talents and stats; agreed with the user 2026-12-08):
 -- below 60 they are one choice ("Feral"). Which of the two is used is estimated from the forms the player fights in
 -- (Engine/FormTracker.lua); at 60 the player gets the one they played most (LevelNotice).
 engine.SHARED_LEVELING = {
@@ -156,7 +156,7 @@ function engine:Choose(id)
 end
 
 -- Two-step choice (2026-11-21): first the specialization, then a variant of it. A build belongs to the spec whose
--- weights it uses (classic builds: spec; Wowhead builds: gearSpec = the spec page they come from).
+-- weights it uses (classic builds: spec; guide builds: gearSpec = the spec page they come from).
 -- Exception (user's finding 2026-11-21): a build with NO points in its page's tree is not that spec (Warrior
 -- "Protection: Dual Wield" 20/31/0, Paladin "Protection: Offensive Off" 23/0/28). It belongs to the spec of the tree
 -- holding most of its points (Fury, Retribution). Which tree is a spec's: the tree its classic build fills most.
@@ -354,33 +354,6 @@ function engine:PointSteps(build)
     if not build or self:NoOrder(build) then return nil end
     if build.order then return self:Steps(build) end
     return addon.TalentAdvisor and addon.TalentAdvisor:Steps(build.spec) or nil
-end
-
--- Where a build comes from (2026-11-26, Icy Veins builds next to Wowhead's).
--- SourceNames: the guides a build comes from, for the variant list's tooltip (classic builds: the leveling guide
--- chosen on the Leveling page). The list rows show no source mark: it cut the names (user, 2026-11-26).
-function engine:SourceNames(build)
-    if not build then return {} end
-    if build.classic then
-        local guide = addon.TalentAdvisor and addon.TalentAdvisor:GuideName()
-        return guide and { guide } or {}
-    end
-    if build.sources then return build.sources end
-    local first = build.source and build.source:match("^([^,]+)")
-    return first and { first } or {}
-end
-
--- "Source: Wowhead (updated 2026/11/04), Icy Veins (updated 2026/11/04)." for the end of the description.
-function engine:SourceText(build)
-    if not build or build.classic then return nil end
-    local parts = {}
-    for _, text in ipairs({ build.source, build.alsoSource }) do
-        local name = text:match("^([^,]+)")
-        local date = text:match("updated ([%d/]+)")
-        if name then parts[#parts + 1] = date and (name .. " (updated " .. date .. ")") or name end
-    end
-    if #parts == 0 then return nil end
-    return "Source: " .. table.concat(parts, ", ") .. "."
 end
 
 -- The names of a build's key talents (data field key), at most `limit` (default 4), for the description line.

@@ -1,9 +1,7 @@
 local _, addon = ...
--- Warrior talent builds from Icy Veins, read from the Class Codex add-on (Forever version, Icy Veins data of 2026-12-09).
--- GENERATED on 2026-12-09 (docs/REFRESHING-STAT-WEIGHTS.md, "Class Codex method"): order = the guide's point order,
--- one spell id per level 10-60. A build whose points at level 60 are the same as an older Icy Veins build keeps that
--- build's id, name and description. A build with exactly the same points at level 60 as a Wowhead build is not
--- added twice: that build gets Icy Veins as a second source (alsoSource) instead.
+-- Warrior talent builds from the level 60 guide (data of 2026-12-09). GENERATED on 2026-12-09: order = the guide's
+-- point order, one spell id per level 10-60. A build whose points at level 60 are the same as an older guide build
+-- keeps that build's id, name and description.
 local builds = addon.TalentBuilds
 local list = builds.byClass.WARRIOR
 if not list then return end
@@ -68,14 +66,14 @@ local function same(a, b)
     for id, n in pairs(b) do if a[id] ~= n then return false end end
     return true
 end
--- Only the Class Codex builds are offered (decided with the user 2026-12-09); the Wowhead builds of
--- <Class>Builds.lua are removed below. A Wowhead build with exactly the same points gives this build its
--- point order (when Class Codex has none), weapons and key talents.
-local function wowhead(build) return not build.classic and not (build.sources and build.sources[1] == "Icy Veins") end
+-- Only these guide builds are offered (decided with the user 2026-12-09); the other builds of <Class>Builds.lua
+-- are removed below. One of them with exactly the same points gives this build its point order (when the guide
+-- has none), weapons and key talents.
+local function donor(build) return not build.classic and not build.guide end
 local function add(build)
     local mine = points(build)
     for _, other in ipairs(list) do
-        if wowhead(other) and other.order and same(points(other), mine) then
+        if donor(other) and other.order and same(points(other), mine) then
             if not build.order then build.order, build.points = other.order, nil end
             build.weapons, build.key = build.weapons or other.weapons, build.key or other.key
             break
@@ -88,8 +86,8 @@ add({ id = "iv-warrior-71-1",
     name = "Arms: Mortal Strike Two-Hander",
     gearSpec = 71,
     trees = { 32, 17, 2 },
-    source = "Icy Veins via Class Codex (2026-12-09): Mortal Strike Two Handed Build",
-    sources = { "Icy Veins" },
+    source = "Guide (2026-12-09): Mortal Strike Two Handed Build",
+    guide = true,
     description = "Two-handed Arms build around Mortal Strike. Sweeping Strikes helps when two enemies stand close, and Bloodthrill makes Rend worth keeping up.",
     order = { 12282, 12282, 12282, 12286, 12286, 12286, 12295, 12295, 12295, 12290, 12290, 12296, 12834, 12834, 12834, 
         1310222, 12163, 12163, 12163, 16493, 16493, 1289682, 1289682, 12292, 1290261, 1290261, 1290261, 1290261, 1290261, 12862, 
@@ -100,8 +98,8 @@ add({ id = "iv-warrior-72-1",
     name = "Fury: Bloodthirst Dual Wield",
     gearSpec = 72,
     trees = { 18, 33, 0 },
-    source = "Icy Veins via Class Codex (2026-12-09): Bloodthirst Dual Wield Build",
-    sources = { "Icy Veins" },
+    source = "Guide (2026-12-09): Bloodthirst Dual Wield Build",
+    guide = true,
     description = "Dual wield Fury with Bloodthirst, Whirlwind and Flurry: strong against one target, and Whirlwind and Cleave help against small groups.",
     order = { 12282, 12282, 12282, 12286, 12286, 12286, 12295, 12295, 12295, 12290, 12296, 12834, 12834, 12834, 12290, 
         16493, 16493, 12320, 12320, 12320, 12320, 12320, 12322, 12322, 12322, 12322, 12322, 1323963, 1323963, 1323963, 
@@ -112,8 +110,8 @@ add({ id = "iv-warrior-73-1",
     name = "Protection: Raid",
     gearSpec = 73,
     trees = { 5, 15, 31 },
-    source = "Icy Veins via Class Codex (2026-12-09): Raid Build",
-    sources = { "Icy Veins" },
+    source = "Guide (2026-12-09): Raid Build",
+    guide = true,
     description = "Defensive raid build that puts more points into reducing incoming damage, with Deflection and Anticipation.",
     order = { 12298, 12298, 12298, 12298, 12298, 12297, 12297, 12297, 12297, 12297, 12975, 1310316, 1310316, 12797, 12797, 
         12797, 12792, 12792, 12792, 1310317, 12312, 12312, 12809, 29787, 29787, 16538, 16538, 16538, 16538, 16538, 
@@ -124,8 +122,8 @@ add({ id = "iv-warrior-73-2",
     name = "Protection: Dungeon Farming",
     gearSpec = 73,
     trees = { 2, 17, 32 },
-    source = "Icy Veins via Class Codex (2026-12-09): Dungeon Farming Build",
-    sources = { "Icy Veins" },
+    source = "Guide (2026-12-09): Dungeon Farming Build",
+    guide = true,
     description = "For dungeons while gearing up: more Rage and cheaper attacks, with Piercing Howl when you need to kite.",
     order = { 12298, 12298, 12298, 12298, 12298, 12797, 12797, 12797, 12287, 12287, 12975, 1310316, 1310316, 12792, 12792, 
         12792, 12287, 1310317, 12311, 12311, 29787, 29787, 29787, 12809, 12312, 16538, 16538, 16538, 16538, 16538, 
@@ -133,5 +131,5 @@ add({ id = "iv-warrior-73-2",
         12317, 1329555, 12317, 12312, 16462, 16462 } })
 
 for index = #list, 1, -1 do
-    if wowhead(list[index]) then table.remove(list, index) end
+    if donor(list[index]) then table.remove(list, index) end
 end

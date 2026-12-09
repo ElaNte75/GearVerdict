@@ -1,9 +1,7 @@
 local _, addon = ...
--- Druid talent builds from Icy Veins, read from the Class Codex add-on (Forever version, Icy Veins data of 2026-12-09).
--- GENERATED on 2026-12-09 (docs/REFRESHING-STAT-WEIGHTS.md, "Class Codex method"): order = the guide's point order,
--- one spell id per level 10-60. A build whose points at level 60 are the same as an older Icy Veins build keeps that
--- build's id, name and description. A build with exactly the same points at level 60 as a Wowhead build is not
--- added twice: that build gets Icy Veins as a second source (alsoSource) instead.
+-- Druid talent builds from the level 60 guide (data of 2026-12-09). GENERATED on 2026-12-09: order = the guide's
+-- point order, one spell id per level 10-60. A build whose points at level 60 are the same as an older guide build
+-- keeps that build's id, name and description.
 local builds = addon.TalentBuilds
 local list = builds.byClass.DRUID
 if not list then return end
@@ -64,14 +62,14 @@ local function same(a, b)
     for id, n in pairs(b) do if a[id] ~= n then return false end end
     return true
 end
--- Only the Class Codex builds are offered (decided with the user 2026-12-09); the Wowhead builds of
--- <Class>Builds.lua are removed below. A Wowhead build with exactly the same points gives this build its
--- point order (when Class Codex has none), weapons and key talents.
-local function wowhead(build) return not build.classic and not (build.sources and build.sources[1] == "Icy Veins") end
+-- Only these guide builds are offered (decided with the user 2026-12-09); the other builds of <Class>Builds.lua
+-- are removed below. One of them with exactly the same points gives this build its point order (when the guide
+-- has none), weapons and key talents.
+local function donor(build) return not build.classic and not build.guide end
 local function add(build)
     local mine = points(build)
     for _, other in ipairs(list) do
-        if wowhead(other) and other.order and same(points(other), mine) then
+        if donor(other) and other.order and same(points(other), mine) then
             if not build.order then build.order, build.points = other.order, nil end
             build.weapons, build.key = build.weapons or other.weapons, build.key or other.key
             break
@@ -84,17 +82,17 @@ add({ id = "iv-druid-102-cx1",
     name = "Balance: Default - Eclipse & DoTs",
     gearSpec = 102,
     trees = { 36, 0, 15 },
-    source = "Icy Veins via Class Codex (2026-12-09): Balance Default - Eclipse & DoTs",
-    sources = { "Icy Veins" },
-    -- Class Codex gives only the points at level 60: no order, so no Talent Order or suggestions.
+    source = "Guide (2026-12-09): Balance Default - Eclipse & DoTs",
+    guide = true,
+    -- The guide gives only the points at level 60: no order, so no Talent Order or suggestions.
     points = { [5570] = 1, [16814] = 5, [16819] = 2, [16821] = 2, [16845] = 3, [16880] = 1, [16909] = 5, [17003] = 2, [17063] = 5, [17069] = 5, [17106] = 3, [24858] = 1, [408248] = 3, [408258] = 5, [1223081] = 5, [1223082] = 2, [1223083] = 1 } })
 
 add({ id = "iv-druid-feral-hybrid",
     name = "Feral Tank: Hybrid Bear and Cat",
     gearSpec = 103,
     trees = { 8, 33, 10 },
-    source = "Icy Veins via Class Codex (2026-12-09): Hybrid Bear and Cat Talent Build",
-    sources = { "Icy Veins" },
+    source = "Guide (2026-12-09): Hybrid Bear and Cat Talent Build",
+    guide = true,
     description = "Almost every point in Feral, for both forms: survival talents plus damage in Bear and Cat, and a few Balance points for stats and damage. A little less damage than a one-role build, but you can tank or deal damage as needed.",
     order = { 16934, 16934, 16934, 16934, 16934, 16947, 16947, 16947, 17002, 17002, 1238122, 16998, 16998, 16942, 16942, 
         1328617, 1328613, 16972, 17007, 1223242, 1223242, 16972, 16972, 1223246, 1223246, 1223246, 1223246, 1223246, 407995, 17003, 
@@ -105,17 +103,17 @@ add({ id = "iv-druid-104-cx3",
     name = "Feral: Bear Tank Only",
     gearSpec = 104,
     trees = { 9, 32, 10 },
-    source = "Icy Veins via Class Codex (2026-12-09): Bear Tank Only Talent Build",
-    sources = { "Icy Veins" },
-    -- Class Codex gives only the points at level 60: no order, so no Talent Order or suggestions.
+    source = "Guide (2026-12-09): Bear Tank Only Talent Build",
+    guide = true,
+    -- The guide gives only the points at level 60: no order, so no Talent Order or suggestions.
     points = { [16819] = 2, [16929] = 3, [16934] = 5, [16942] = 2, [16947] = 3, [16958] = 1, [16972] = 3, [16998] = 2, [17002] = 2, [17003] = 5, [17007] = 1, [17069] = 5, [407995] = 1, [1223081] = 5, [1223082] = 2, [1223242] = 2, [1223246] = 5, [1238122] = 1, [1328617] = 1 } })
 
 add({ id = "iv-druid-feral-cat",
     name = "Feral DPS: Cat DPS",
     gearSpec = 103,
     trees = { 8, 33, 10 },
-    source = "Icy Veins via Class Codex (2026-12-09): Cat DPS Talent Build",
-    sources = { "Icy Veins" },
+    source = "Guide (2026-12-09): Cat DPS Talent Build",
+    guide = true,
     description = "Pure Cat Form damage: drops Primal Bite and Thick Hide to take every Feral talent that helps Cat Form. It loses much of the Druid's tanking (survival and threat), so use it only for damage.",
     order = { 16934, 16934, 16934, 16934, 16934, 17002, 17002, 1238122, 16998, 16998, 16942, 16942, 16972, 17007, 1223242, 
         1223242, 16972, 16972, 1223246, 1223246, 1223246, 1223246, 1223246, 17003, 17003, 17003, 17003, 17003, 17069, 17069, 
@@ -126,8 +124,8 @@ add({ id = "iv-druid-105-1",
     name = "Restoration: Default",
     gearSpec = 105,
     trees = { 18, 0, 33 },
-    source = "Icy Veins via Class Codex (2026-12-09): Restoration Default Build",
-    sources = { "Icy Veins" },
+    source = "Guide (2026-12-09): Restoration Default Build",
+    guide = true,
     description = "Most points are the fixed Restoration healing talents; the build's variation is where the last points go outside Restoration (here, Balance).",
     order = { 16814, 16814, 16814, 16814, 16814, 16819, 16819, 17003, 17003, 17003, 17003, 17003, 17069, 17069, 17069, 
         17069, 17069, 17106, 17106, 17106, 17104, 17104, 17104, 17104, 17104, 1328621, 17111, 17111, 17111, 18562, 
@@ -135,5 +133,5 @@ add({ id = "iv-druid-105-1",
         1223082, 1223082, 1223083, 16845, 16845, 5570 } })
 
 for index = #list, 1, -1 do
-    if wowhead(list[index]) then table.remove(list, index) end
+    if donor(list[index]) then table.remove(list, index) end
 end

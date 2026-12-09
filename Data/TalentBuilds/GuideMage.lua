@@ -1,9 +1,7 @@
 local _, addon = ...
--- Mage talent builds from Icy Veins, read from the Class Codex add-on (Forever version, Icy Veins data of 2026-12-09).
--- GENERATED on 2026-12-09 (docs/REFRESHING-STAT-WEIGHTS.md, "Class Codex method"): order = the guide's point order,
--- one spell id per level 10-60. A build whose points at level 60 are the same as an older Icy Veins build keeps that
--- build's id, name and description. A build with exactly the same points at level 60 as a Wowhead build is not
--- added twice: that build gets Icy Veins as a second source (alsoSource) instead.
+-- Mage talent builds from the level 60 guide (data of 2026-12-09). GENERATED on 2026-12-09: order = the guide's
+-- point order, one spell id per level 10-60. A build whose points at level 60 are the same as an older guide build
+-- keeps that build's id, name and description.
 local builds = addon.TalentBuilds
 local list = builds.byClass.MAGE
 if not list then return end
@@ -66,14 +64,14 @@ local function same(a, b)
     for id, n in pairs(b) do if a[id] ~= n then return false end end
     return true
 end
--- Only the Class Codex builds are offered (decided with the user 2026-12-09); the Wowhead builds of
--- <Class>Builds.lua are removed below. A Wowhead build with exactly the same points gives this build its
--- point order (when Class Codex has none), weapons and key talents.
-local function wowhead(build) return not build.classic and not (build.sources and build.sources[1] == "Icy Veins") end
+-- Only these guide builds are offered (decided with the user 2026-12-09); the other builds of <Class>Builds.lua
+-- are removed below. One of them with exactly the same points gives this build its point order (when the guide
+-- has none), weapons and key talents.
+local function donor(build) return not build.classic and not build.guide end
 local function add(build)
     local mine = points(build)
     for _, other in ipairs(list) do
-        if wowhead(other) and other.order and same(points(other), mine) then
+        if donor(other) and other.order and same(points(other), mine) then
             if not build.order then build.order, build.points = other.order, nil end
             build.weapons, build.key = build.weapons or other.weapons, build.key or other.key
             break
@@ -86,17 +84,17 @@ add({ id = "iv-mage-62-cx1",
     name = "Arcane: Arcane Fire",
     gearSpec = 62,
     trees = { 32, 16, 3 },
-    source = "Icy Veins via Class Codex (2026-12-09): Arcane Fire Talent Build",
-    sources = { "Icy Veins" },
-    -- Class Codex gives only the points at level 60: no order, so no Talent Order or suggestions.
+    source = "Guide (2026-12-09): Arcane Fire Talent Build",
+    guide = true,
+    -- The guide gives only the points at level 60: no order, so no Talent Order or suggestions.
     points = { [11069] = 2, [11078] = 2, [11119] = 5, [11210] = 2, [11213] = 5, [11232] = 5, [11237] = 5, [11242] = 3, [11366] = 1, [12042] = 1, [12043] = 1, [15058] = 3, [18459] = 5, [18462] = 3, [29438] = 3, [400574] = 1, [400588] = 2, [400624] = 1, [1326079] = 1 } })
 
 add({ id = "iv-mage-63-1",
     name = "Fire: Frostfire Bolt",
     gearSpec = 63,
     trees = { 0, 29, 22 },
-    source = "Icy Veins via Class Codex (2026-12-09): Frostfire Bolt Talent Build",
-    sources = { "Icy Veins" },
+    source = "Guide (2026-12-09): Frostfire Bolt Talent Build",
+    guide = true,
     description = "Recommended for fights with many enemies: a near even mix of Fire and Frost, using Fingers of Frost and Shatter for big bursts of damage.",
     order = { 29438, 29438, 29438, 11189, 11189, 11207, 11207, 11207, 11207, 11207, 11165, 11160, 11160, 11160, 1312002, 
         11170, 11170, 11170, 11958, 11071, 400647, 400647, 11069, 11069, 11069, 11069, 11069, 18459, 18459, 18459, 
@@ -107,17 +105,17 @@ add({ id = "iv-mage-63-cx3",
     name = "Fire: Fire Arcane",
     gearSpec = 63,
     trees = { 16, 32, 3 },
-    source = "Icy Veins via Class Codex (2026-12-09): Fire Arcane Talent Build",
-    sources = { "Icy Veins" },
-    -- Class Codex gives only the points at level 60: no order, so no Talent Order or suggestions.
+    source = "Guide (2026-12-09): Fire Arcane Talent Build",
+    guide = true,
+    -- The guide gives only the points at level 60: no order, so no Talent Order or suggestions.
     points = { [11069] = 5, [11078] = 2, [11095] = 3, [11115] = 3, [11119] = 5, [11124] = 3, [11129] = 1, [11210] = 2, [11213] = 5, [11237] = 5, [11366] = 1, [18459] = 5, [18462] = 1, [29074] = 3, [29438] = 3, [400574] = 1, [400588] = 2, [400624] = 1 } })
 
 add({ id = "iv-mage-64-1",
     name = "Frost: Deep Frost",
     gearSpec = 64,
     trees = { 7, 0, 44 },
-    source = "Icy Veins via Class Codex (2026-12-09): Deep Frost Build",
-    sources = { "Icy Veins" },
+    source = "Guide (2026-12-09): Deep Frost Build",
+    guide = true,
     description = "Almost every point in Frost, the rest in Arcane: the most Frost utility and control, for solo play and risky situations.",
     order = { 29438, 29438, 11070, 11070, 11070, 11070, 11070, 1312002, 11207, 11207, 11207, 11207, 11170, 11170, 11170, 
         11207, 11958, 400647, 400647, 12472, 11190, 11190, 11190, 11160, 11160, 11160, 11185, 11426, 29438, 11180, 
@@ -128,8 +126,8 @@ add({ id = "iv-mage-64-2",
     name = "Frost: Cone of Cold Raiding (Arcane Meditation)",
     gearSpec = 64,
     trees = { 18, 0, 33 },
-    source = "Icy Veins via Class Codex (2026-12-09): Cone of Cold Raiding Build - Arcane Meditation",
-    sources = { "Icy Veins" },
+    source = "Guide (2026-12-09): Cone of Cold Raiding Build - Arcane Meditation",
+    guide = true,
     description = "Raid build around Improved Cone of Cold, with Arcane Meditation in the Arcane tree for mana.",
     order = { 6057, 6057, 28574, 28574, 28574, 11210, 11210, 11213, 11213, 11213, 11213, 11213, 29441, 29441, 11247, 
         18462, 18462, 11070, 11070, 11070, 11070, 11070, 29438, 29438, 29438, 11207, 11207, 11207, 11207, 11207, 
@@ -140,8 +138,8 @@ add({ id = "iv-mage-64-3",
     name = "Frost: Cone of Cold Raiding (Incineration)",
     gearSpec = 64,
     trees = { 10, 5, 36 },
-    source = "Icy Veins via Class Codex (2026-12-09): Cone of Cold Raiding Build - Incineration",
-    sources = { "Icy Veins" },
+    source = "Guide (2026-12-09): Cone of Cold Raiding Build - Incineration",
+    guide = true,
     description = "Raid build around Improved Cone of Cold, with Incineration in the Fire tree instead of Arcane Meditation.",
     order = { 6057, 6057, 28574, 28574, 28574, 11210, 11210, 11213, 11213, 11213, 11070, 11070, 11070, 11070, 11070, 
         29438, 29438, 29438, 11207, 11207, 11207, 11207, 11207, 1312002, 16757, 16757, 11170, 11170, 11170, 400647, 
@@ -152,8 +150,8 @@ add({ id = "iv-mage-64-4",
     name = "Frost: AoE",
     gearSpec = 64,
     trees = { 18, 0, 33 },
-    source = "Icy Veins via Class Codex (2026-12-09): Frost Mage AoE Build",
-    sources = { "Icy Veins" },
+    source = "Guide (2026-12-09): Frost Mage AoE Build",
+    guide = true,
     description = "Frost build for killing groups of enemies at once (area-of-effect farming).",
     order = { 11189, 11189, 29438, 29438, 29438, 11175, 11175, 11175, 11165, 11165, 11207, 11207, 11207, 11207, 11207, 
         1312002, 11185, 11185, 11185, 11160, 11160, 11160, 11170, 11170, 11170, 400647, 400647, 11190, 11190, 11190, 
@@ -161,5 +159,5 @@ add({ id = "iv-mage-64-4",
         11242, 11242, 18462, 18462, 18462, 11958 } })
 
 for index = #list, 1, -1 do
-    if wowhead(list[index]) then table.remove(list, index) end
+    if donor(list[index]) then table.remove(list, index) end
 end

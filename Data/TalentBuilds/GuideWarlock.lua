@@ -1,9 +1,7 @@
 local _, addon = ...
--- Warlock talent builds from Icy Veins, read from the Class Codex add-on (Forever version, Icy Veins data of 2026-12-09).
--- GENERATED on 2026-12-09 (docs/REFRESHING-STAT-WEIGHTS.md, "Class Codex method"): order = the guide's point order,
--- one spell id per level 10-60. A build whose points at level 60 are the same as an older Icy Veins build keeps that
--- build's id, name and description. A build with exactly the same points at level 60 as a Wowhead build is not
--- added twice: that build gets Icy Veins as a second source (alsoSource) instead.
+-- Warlock talent builds from the level 60 guide (data of 2026-12-09). GENERATED on 2026-12-09: order = the guide's
+-- point order, one spell id per level 10-60. A build whose points at level 60 are the same as an older guide build
+-- keeps that build's id, name and description.
 local builds = addon.TalentBuilds
 local list = builds.byClass.WARLOCK
 if not list then return end
@@ -65,14 +63,14 @@ local function same(a, b)
     for id, n in pairs(b) do if a[id] ~= n then return false end end
     return true
 end
--- Only the Class Codex builds are offered (decided with the user 2026-12-09); the Wowhead builds of
--- <Class>Builds.lua are removed below. A Wowhead build with exactly the same points gives this build its
--- point order (when Class Codex has none), weapons and key talents.
-local function wowhead(build) return not build.classic and not (build.sources and build.sources[1] == "Icy Veins") end
+-- Only these guide builds are offered (decided with the user 2026-12-09); the other builds of <Class>Builds.lua
+-- are removed below. One of them with exactly the same points gives this build its point order (when the guide
+-- has none), weapons and key talents.
+local function donor(build) return not build.classic and not build.guide end
 local function add(build)
     local mine = points(build)
     for _, other in ipairs(list) do
-        if wowhead(other) and other.order and same(points(other), mine) then
+        if donor(other) and other.order and same(points(other), mine) then
             if not build.order then build.order, build.points = other.order, nil end
             build.weapons, build.key = build.weapons or other.weapons, build.key or other.key
             break
@@ -85,8 +83,8 @@ add({ id = "iv-warlock-265-1",
     name = "Affliction: Wrack",
     gearSpec = 265,
     trees = { 35, 11, 5 },
-    source = "Icy Veins via Class Codex (2026-12-09): Wrack Build",
-    sources = { "Icy Veins" },
+    source = "Guide (2026-12-09): Wrack Build",
+    guide = true,
     description = "For dungeons and raids: several damage over time spells plus Wrack, and the Shadow damage bonus from sacrificing an Imp.",
     order = { 18182, 18182, 18174, 18174, 18174, 18174, 18174, 17810, 17810, 17810, 17810, 17810, 18827, 18827, 427712, 
         427712, 427712, 1310949, 1310949, 1310949, 1310949, 1310949, 18094, 18094, 18265, 18271, 18271, 18271, 18271, 18271, 
@@ -97,8 +95,8 @@ add({ id = "iv-warlock-266-1",
     name = "Demonology: Demonic Pact Succubus",
     gearSpec = 266,
     trees = { 2, 31, 18 },
-    source = "Icy Veins via Class Codex (2026-12-09): Demonic Pact Succubus Build",
-    sources = { "Icy Veins" },
+    source = "Guide (2026-12-09): Demonic Pact Succubus Build",
+    guide = true,
     description = "Fights next to a Succubus while keeping the Shadow damage bonus of Demonic Sacrifice, through Demonic Pact.",
     order = { 17788, 17788, 17788, 17788, 17788, 17793, 17793, 17793, 17793, 17793, 17959, 17959, 17959, 17959, 17959, 
         17927, 17927, 17927, 17810, 17810, 18769, 18769, 18769, 18769, 18769, 1225214, 1225214, 18731, 18731, 18731, 
@@ -109,8 +107,8 @@ add({ id = "iv-warlock-267-1",
     name = "Destruction: Demonic Sacrifice Fire",
     gearSpec = 267,
     trees = { 7, 11, 33 },
-    source = "Icy Veins via Class Codex (2026-12-09): Demonic Sacrifice Destruction Fire Talent Build",
-    sources = { "Icy Veins" },
+    source = "Guide (2026-12-09): Demonic Sacrifice Destruction Fire Talent Build",
+    guide = true,
     description = "Fire damage build: Demonic Sacrifice (sacrifice a Succubus for 15% Fire damage) plus the main Destruction talents.",
     order = { 18174, 18174, 18174, 18174, 18174, 17810, 17810, 18697, 18697, 18697, 18697, 18697, 1235316, 1235316, 18731, 
         18731, 18731, 18788, 17788, 17788, 17788, 17788, 17788, 18119, 18119, 18119, 18119, 18119, 17778, 17778, 
@@ -118,5 +116,5 @@ add({ id = "iv-warlock-267-1",
         426316, 426316, 426316, 426316, 426316, 412758 } })
 
 for index = #list, 1, -1 do
-    if wowhead(list[index]) then table.remove(list, index) end
+    if donor(list[index]) then table.remove(list, index) end
 end

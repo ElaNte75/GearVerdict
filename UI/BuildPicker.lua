@@ -123,13 +123,6 @@ function picker:ShowBuild(build)
         description = description .. (description ~= "" and " " or "") .. "The guide gives only where the points "
             .. "end up at level 60, not their order: Talent Order and talent suggestions are off for this variant."
     end
-    if build.classic then
-        local source = addon.TalentAdvisor:SourceText(build.spec)
-        if source then description = description .. (description ~= "" and " " or "") .. source end
-    end
-    -- Where the build comes from, at the end (user request 2026-11-26).
-    local source = addon.Builds:SourceText(build)
-    if source then description = description .. (description ~= "" and " " or "") .. source end
     self.description:SetText(description)
 end
 
@@ -206,10 +199,6 @@ function picker:Popup(frame, button, width)
                     if self.entry.build then
                         GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
                         GameTooltip:SetText(self.entry.text, 1, 1, 1, 1, true)
-                        local names = addon.Builds:SourceNames(self.entry.build)
-                        if #names > 0 then
-                            GameTooltip:AddLine("Source: " .. table.concat(names, " and "), 0.7, 0.7, 0.7)
-                        end
                         GameTooltip:Show()
                     end
                 end)
@@ -236,14 +225,12 @@ function picker:OpenSpecs()
         local id = spec.id
         entries[#entries + 1] = { text = spec.name, onClick = function() self:SelectSpec(id) end }
     end
-    entries[#entries + 1] = { text = "None (no recommendations)", onClick = function() self:SelectSpec(nil) end, build = false }
     self.variantPopup:Hide()
     self.specPopup:Fill(entries)
     self.specPopup:SetShown(not self.specPopup:IsShown())
 end
 
--- Below level 60 the list holds the leveling guides the player can follow (TalentAdvisor:Guides: Icy Veins, and
--- Wowhead only for players who had picked it before).
+-- Below level 60 the list holds the leveling guide the player follows (TalentAdvisor:Guides).
 function picker:LevelingGuideEntries(build)
     local entries, advisor = {}, addon.TalentAdvisor
     for _, key in ipairs(advisor and advisor:Guides() or {}) do

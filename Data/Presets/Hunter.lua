@@ -1,20 +1,19 @@
 local _, addon = ...
 local presets = addon.Presets
 
--- Hunter level 60 presets (data only), made 2026-12-09 from the Class Codex add-on (Forever, Icy Veins data of 2026-12-09).
--- Rules in docs/REFRESHING-STAT-WEIGHTS.md, "Class Codex method":
---   basis "simulated": MythicSim numbers, rearranged so the stats Class Codex ranks follow its order;
---   basis "guide" (healers, tanks): Class Codex order made into numbers with the guide rule.
+-- Hunter level 60 presets (data only), made 2026-12-09 from the level 60 guide's stat order.
+--   basis \"simulated\": simulated numbers, rearranged so the stats the guide ranks follow its order;
+--   basis \"guide\" (healers, tanks): the guide's order made into numbers with the guide rule.
 
 presets:Register("HUNTER", {
     specID = 253,
     basis = "simulated",
-    source = "Class Codex (Icy Veins 2026-12-09) stat order, https://www.icy-veins.com/wow-forever/beast-mastery-hunter-ranged-dps-pve-stat-priority; numbers: MythicSim Forever stat priority (client 1.60.1.70707, measured 2026-12-08, level 63 boss), page of hunter (Beast Mastery)",
+    source = "Guide stat order (2026-12-09); numbers: simulation (2026-12-08)",
     revision = "2026-12-09",
     caps = presets.caps.melee,
     order = "Weapon Damage > Hit (8%) > Crit > Agility > Attack Power",
     -- Caps the guide names: Hit 8%.
-    -- The guide lists as Class Codex shows them (Specialization page): ranks, a rank = { name, note? } pairs.
+    -- The guide lists as the guide shows them (Specialization page): ranks, a rank = { name, note? } pairs.
     guideLists = {
         { ranks = { { { "Weapon Damage" } }, { { "Hit", "8%" } }, { { "Crit" } }, { { "Agility" } }, { { "Attack Power" } } } },
     },
@@ -36,12 +35,12 @@ presets:Register("HUNTER", {
 presets:Register("HUNTER", {
     specID = 254,
     basis = "simulated",
-    source = "Class Codex (Icy Veins 2026-12-09) stat order, https://www.icy-veins.com/wow-forever/marksmanship-hunter-ranged-dps-pve-stat-priority; numbers: MythicSim Forever stat priority (client 1.60.1.70707, measured 2026-12-08, level 63 boss), page of marksmanship-hunter",
+    source = "Guide stat order (2026-12-09); numbers: simulation (2026-12-08)",
     revision = "2026-12-09",
     caps = presets.caps.melee,
     order = "Weapon Damage > Hit (8%) > Crit > Agility > Attack Power",
     -- Caps the guide names: Hit 8%.
-    -- The guide lists as Class Codex shows them (Specialization page): ranks, a rank = { name, note? } pairs.
+    -- The guide lists as the guide shows them (Specialization page): ranks, a rank = { name, note? } pairs.
     guideLists = {
         { ranks = { { { "Weapon Damage" } }, { { "Hit", "8%" } }, { { "Crit" } }, { { "Agility" } }, { { "Attack Power" } } } },
     },
@@ -63,12 +62,12 @@ presets:Register("HUNTER", {
 presets:Register("HUNTER", {
     specID = 255,
     basis = "simulated",
-    source = "Class Codex (Icy Veins 2026-12-09) stat order, https://www.icy-veins.com/wow-forever/survival-hunter-melee-dps-pve-stat-priority; numbers: MythicSim Forever stat priority (client 1.60.1.70707, measured 2026-12-08, level 63 boss), page of survival-hunter",
+    source = "Guide stat order (2026-12-09); numbers: simulation (2026-12-08)",
     revision = "2026-12-09",
     caps = presets.caps.melee,
     order = "Weapon Damage > Hit (8%) > Crit > Agility > Attack Power",
     -- Caps the guide names: Hit 8%.
-    -- The guide lists as Class Codex shows them (Specialization page): ranks, a rank = { name, note? } pairs.
+    -- The guide lists as the guide shows them (Specialization page): ranks, a rank = { name, note? } pairs.
     guideLists = {
         { ranks = { { { "Weapon Damage" } }, { { "Hit", "8%" } }, { { "Crit" } }, { { "Agility" } }, { { "Attack Power" } } } },
     },

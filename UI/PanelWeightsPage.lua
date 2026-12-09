@@ -157,7 +157,7 @@ function page:Create(parent, panel)
     import:SetPoint("TOPLEFT", warning, "BOTTOMLEFT", 0, -10)
     export:SetPoint("LEFT", import, "RIGHT", 6, 0)
     resetAll:SetPoint("LEFT", export, "RIGHT", 6, 0)
-    widgets:Tooltip(import, "Import weights", "Paste a Pawn weight string (from Raidbots, Wowhead, a simulator or "
+    widgets:Tooltip(import, "Import weights", "Paste a Pawn weight string (from Raidbots, a simulator or "
         .. "another addon). You see the changes before they are applied.")
     widgets:Tooltip(export, "Export weights", "Get these weights as a Pawn string, to keep a copy or share them.")
     self.resetAll = resetAll

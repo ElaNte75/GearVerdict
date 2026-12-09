@@ -30,7 +30,7 @@ local HIT = "ITEM_MOD_HIT_RATING_SHORT"
 local DEFENSE = "ITEM_MOD_DEFENSE_SKILL_RATING_SHORT"
 local DODGE = "ITEM_MOD_DODGE_RATING_SHORT"
 
--- Defense cap for tanks (Class Codex / Icy Veins "Defense to 440", 2026-12-09): a level 63 boss cannot crit a
+-- Defense cap for tanks (the guide's "Defense to 440", 2026-12-09): a level 63 boss cannot crit a
 -- tank with 440 Defense. Defense rating counts its full weight until the character's own Defense skill (read live)
 -- reaches the cap; above it Defense only adds avoidance, so it counts as much as Dodge (0.1 when the table has no
 -- Dodge). Rating per Defense point is read from the character; 1.5 at level 60 when no Defense rating is worn yet.

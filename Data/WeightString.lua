@@ -3,7 +3,7 @@ local transfer = {}
 addon.WeightString = transfer
 
 -- Reads and writes weight strings in the Pawn format, the common format exported by Raidbots,
--- Wowhead, simulators and addons:  ( Pawn: v1: "Name": Class=Shaman, Spec=Enhancement, Strength=1.0, ... )
+-- simulators and addons:  ( Pawn: v1: "Name": Class=Shaman, Spec=Enhancement, Strength=1.0, ... )
 -- A stat that is missing from a string is worth 0 (that is what Pawn means by leaving it out).
 
 transfer.statNames = {

@@ -5,8 +5,7 @@ addon.FormTracker = tracker
 -- Which role a player really plays in a pair of specs that share one leveling guide (Feral Cat / Feral Bear,
 -- Engine/Builds.lua SHARED_LEVELING; agreed with the user 2026-12-08): the seconds spent in combat in each form,
 -- counted per character from the level the second form arrives (Cat Form at 20) until 60.
--- Below 60 it decides which talent order "Previous choice" (Wowhead: separate Cat and Bear orders) follows; at 60 it
--- picks Cat or Bear for the player (Builds:LevelNotice).
+-- At 60 it picks Cat or Bear for the player (Builds:LevelNotice).
 
 tracker.FORM_SPELLS = { [768] = "dps", [5487] = "tank", [9634] = "tank" } -- Cat Form, Bear Form, Dire Bear Form
 tracker.FORM_IDS = { [1] = "dps", [5] = "tank", [8] = "tank" }           -- GetShapeshiftFormID fallback

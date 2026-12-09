@@ -2,8 +2,7 @@ local _, addon = ...
 local guide = {}
 addon.WeaponGuide = guide
 
--- Per-spec weapon guide (data only). Provisional, from beta-era Forever guides (Icy Veins, wow.gg,
--- Mobalytics, Warcraft Tavern, Gfinity); see docs/superpowers/specs/2026-11-20-weapon-support-design.md.
+-- Per-spec weapon guide (data only). Provisional, from beta-era Forever guides.
 --   melee / ranged: value of 1 weapon DPS (main hand / ranged slot). Rule: 1 DPS = 14 attack power, so
 --     14 x the preset's Attack Power weight. Off hand counts half. nil = judged by stats only.
 --   setups: allowed { twohand, dual, shield }; nil = any setup (casters, healers, Feral, BM/MM melee).

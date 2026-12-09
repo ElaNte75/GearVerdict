@@ -1,9 +1,7 @@
 local _, addon = ...
--- Hunter talent builds from Icy Veins, read from the Class Codex add-on (Forever version, Icy Veins data of 2026-12-09).
--- GENERATED on 2026-12-09 (docs/REFRESHING-STAT-WEIGHTS.md, "Class Codex method"): order = the guide's point order,
--- one spell id per level 10-60. A build whose points at level 60 are the same as an older Icy Veins build keeps that
--- build's id, name and description. A build with exactly the same points at level 60 as a Wowhead build is not
--- added twice: that build gets Icy Veins as a second source (alsoSource) instead.
+-- Hunter talent builds from the level 60 guide (data of 2026-12-09). GENERATED on 2026-12-09: order = the guide's
+-- point order, one spell id per level 10-60. A build whose points at level 60 are the same as an older guide build
+-- keeps that build's id, name and description.
 local builds = addon.TalentBuilds
 local list = builds.byClass.HUNTER
 if not list then return end
@@ -64,14 +62,14 @@ local function same(a, b)
     for id, n in pairs(b) do if a[id] ~= n then return false end end
     return true
 end
--- Only the Class Codex builds are offered (decided with the user 2026-12-09); the Wowhead builds of
--- <Class>Builds.lua are removed below. A Wowhead build with exactly the same points gives this build its
--- point order (when Class Codex has none), weapons and key talents.
-local function wowhead(build) return not build.classic and not (build.sources and build.sources[1] == "Icy Veins") end
+-- Only these guide builds are offered (decided with the user 2026-12-09); the other builds of <Class>Builds.lua
+-- are removed below. One of them with exactly the same points gives this build its point order (when the guide
+-- has none), weapons and key talents.
+local function donor(build) return not build.classic and not build.guide end
 local function add(build)
     local mine = points(build)
     for _, other in ipairs(list) do
-        if wowhead(other) and other.order and same(points(other), mine) then
+        if donor(other) and other.order and same(points(other), mine) then
             if not build.order then build.order, build.points = other.order, nil end
             build.weapons, build.key = build.weapons or other.weapons, build.key or other.key
             break
@@ -84,8 +82,8 @@ add({ id = "iv-hunter-253-1",
     name = "Beast Mastery: PvE",
     gearSpec = 253,
     trees = { 31, 20, 0 },
-    source = "Icy Veins via Class Codex (2026-12-09): PvE Talent Build",
-    sources = { "Icy Veins" },
+    source = "Guide (2026-12-09): PvE Talent Build",
+    guide = true,
     description = "The most damage for dungeons and raids: deep Beast Mastery for the pet plus Marksmanship damage talents.",
     order = { 19552, 19552, 19552, 19552, 19552, 1223755, 1223755, 24443, 24443, 19583, 19596, 19616, 19616, 19616, 19616, 
         19616, 1293241, 19598, 19598, 19598, 19598, 19598, 19577, 19590, 19590, 19621, 19621, 19621, 19621, 19621, 
@@ -96,8 +94,8 @@ add({ id = "iv-hunter-253-2",
     name = "Beast Mastery: PvP / World / Leveling",
     gearSpec = 253,
     trees = { 31, 3, 17 },
-    source = "Icy Veins via Class Codex (2026-12-09): Beast Mastery Hunter PvP / World / Leveling Talent Build",
-    sources = { "Icy Veins" },
+    source = "Guide (2026-12-09): Beast Mastery Hunter PvP / World / Leveling Talent Build",
+    guide = true,
     description = "For PvP, the open world and leveling: trades some small damage boosts for strong utility talents.",
     order = { 19552, 19552, 19552, 19552, 19552, 1223755, 1223755, 24443, 24443, 19583, 19559, 19559, 19596, 19616, 19616, 
         19616, 19616, 19616, 1293241, 19598, 19598, 19598, 19598, 19598, 19577, 19590, 19590, 19621, 19621, 19621, 
@@ -108,8 +106,8 @@ add({ id = "iv-hunter-254-1",
     name = "Marksmanship: Lone Wolf PvE",
     gearSpec = 254,
     trees = { 5, 41, 5 },
-    source = "Icy Veins via Class Codex (2026-12-09): Lone Wolf PvE Talent Build",
-    sources = { "Icy Veins" },
+    source = "Guide (2026-12-09): Lone Wolf PvE Talent Build",
+    guide = true,
     description = "Marksmanship without a pet (Lone Wolf): goes deep into Marksmanship for the most ranged damage.",
     order = { 19426, 19426, 19426, 19426, 19426, 1223984, 1223984, 1223984, 1223984, 1223984, 1310661, 1310661, 1310661, 415405, 415405, 
         19485, 19485, 19485, 19485, 19485, 1299346, 1223987, 1223987, 19461, 19461, 19461, 19507, 19507, 19507, 19507, 
@@ -120,8 +118,8 @@ add({ id = "iv-hunter-254-2",
     name = "Marksmanship: Pet PvE",
     gearSpec = 254,
     trees = { 16, 31, 4 },
-    source = "Icy Veins via Class Codex (2026-12-09): Pet PvE Talent Build",
-    sources = { "Icy Veins" },
+    source = "Guide (2026-12-09): Pet PvE Talent Build",
+    guide = true,
     description = "Marksmanship damage with a pet: the Marksmanship talents plus Beast Mastery talents for the pet.",
     order = { 19426, 19426, 19426, 19426, 19426, 1223984, 1223984, 1223984, 1223984, 1223984, 1310661, 1310661, 1310661, 415405, 415405, 
         19485, 19485, 19485, 19485, 19485, 1299346, 1223987, 1223987, 19461, 19461, 19507, 19507, 19507, 19507, 19507, 
@@ -132,8 +130,8 @@ add({ id = "iv-hunter-254-3",
     name = "Marksmanship: PvP / World / Leveling",
     gearSpec = 254,
     trees = { 18, 33, 0 },
-    source = "Icy Veins via Class Codex (2026-12-09): PvP / World / Leveling Talent Build",
-    sources = { "Icy Veins" },
+    source = "Guide (2026-12-09): PvP / World / Leveling Talent Build",
+    guide = true,
     description = "For PvP, the open world and leveling: trades some small damage boosts for strong utility talents.",
     order = { 19426, 19426, 19426, 19426, 19426, 1223984, 1223984, 1223984, 1223984, 1223984, 1310661, 415405, 415405, 19485, 19485, 
         19485, 19485, 19485, 1299346, 1223987, 1223987, 19461, 19461, 19507, 19507, 19507, 19507, 19507, 1310687, 19552, 
@@ -144,17 +142,17 @@ add({ id = "iv-hunter-255-cx6",
     name = "Survival: Melee Weaving Hunter",
     gearSpec = 255,
     trees = { 0, 20, 31 },
-    source = "Icy Veins via Class Codex (2026-12-09): Melee Weaving Hunter Build",
-    sources = { "Icy Veins" },
-    -- Class Codex gives only the points at level 60: no order, so no Talent Order or suggestions.
+    source = "Guide (2026-12-09): Melee Weaving Hunter Build",
+    guide = true,
+    -- The guide gives only the points at level 60: no order, so no Talent Order or suggestions.
     points = { [19159] = 2, [19168] = 5, [19239] = 2, [19255] = 3, [19290] = 3, [19416] = 1, [19426] = 5, [19485] = 4, [24293] = 5, [415370] = 1, [440529] = 2, [1223984] = 5, [1299346] = 1, [1310532] = 2, [1310533] = 1, [1310627] = 5, [1310661] = 3, [1317257] = 1 } })
 
 add({ id = "iv-hunter-255-1",
     name = "Survival: Melee Hunter",
     gearSpec = 255,
     trees = { 18, 8, 25 },
-    source = "Icy Veins via Class Codex (2026-12-09): Melee Hunter Build",
-    sources = { "Icy Veins" },
+    source = "Guide (2026-12-09): Melee Hunter Build",
+    guide = true,
     description = "The full melee Survival Hunter, with Beast Mastery talents for the pet. The guide calls its Survival builds simulated and subject to change.",
     order = { 19426, 19426, 19426, 19426, 19426, 24293, 24293, 24293, 24293, 24293, 19159, 19159, 19255, 19255, 19255, 
         19290, 19290, 19290, 19239, 19239, 1310627, 1310627, 1310627, 1310627, 1310627, 1310532, 1310532, 1310496, 1310496, 1317257, 
@@ -165,8 +163,8 @@ add({ id = "iv-hunter-255-2",
     name = "Survival: Melee-Weaving Ranged",
     gearSpec = 255,
     trees = { 0, 21, 30 },
-    source = "Icy Veins via Class Codex (2026-12-09): Melee-Weaving Ranged Talent Build",
-    sources = { "Icy Veins" },
+    source = "Guide (2026-12-09): Melee-Weaving Ranged Talent Build",
+    guide = true,
     description = "Mostly ranged Survival that also uses melee attacks between shots. The guide calls its Survival builds simulated and subject to change.",
     order = { 19426, 19426, 19426, 19426, 19426, 24293, 24293, 24293, 24293, 24293, 19159, 19159, 19255, 19255, 19255, 
         19290, 19290, 19290, 19239, 19239, 1310627, 1310627, 1310627, 1310627, 1310627, 1310532, 1310532, 440529, 440529, 1317257, 
@@ -177,8 +175,8 @@ add({ id = "iv-hunter-255-3",
     name = "Survival: Ranged-Only",
     gearSpec = 255,
     trees = { 1, 20, 30 },
-    source = "Icy Veins via Class Codex (2026-12-09): Ranged-Only Talent Build",
-    sources = { "Icy Veins" },
+    source = "Guide (2026-12-09): Ranged-Only Talent Build",
+    guide = true,
     description = "Survival played only at range, with Marksmanship damage talents. The guide calls its Survival builds simulated and subject to change.",
     order = { 19426, 19426, 19426, 19426, 19426, 24293, 24293, 24293, 24293, 24293, 19159, 19159, 19255, 19255, 19255, 
         19290, 19290, 19290, 19239, 19239, 19255, 19255, 19376, 19376, 19295, 440529, 440529, 1310532, 1310532, 19295, 
@@ -186,5 +184,5 @@ add({ id = "iv-hunter-255-3",
         1299346, 19485, 19485, 19485, 19485, 19552 } })
 
 for index = #list, 1, -1 do
-    if wowhead(list[index]) then table.remove(list, index) end
+    if donor(list[index]) then table.remove(list, index) end
 end

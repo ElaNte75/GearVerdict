@@ -1,9 +1,7 @@
 local _, addon = ...
--- Priest talent builds from Icy Veins, read from the Class Codex add-on (Forever version, Icy Veins data of 2026-12-09).
--- GENERATED on 2026-12-09 (docs/REFRESHING-STAT-WEIGHTS.md, "Class Codex method"): order = the guide's point order,
--- one spell id per level 10-60. A build whose points at level 60 are the same as an older Icy Veins build keeps that
--- build's id, name and description. A build with exactly the same points at level 60 as a Wowhead build is not
--- added twice: that build gets Icy Veins as a second source (alsoSource) instead.
+-- Priest talent builds from the level 60 guide (data of 2026-12-09). GENERATED on 2026-12-09: order = the guide's
+-- point order, one spell id per level 10-60. A build whose points at level 60 are the same as an older guide build
+-- keeps that build's id, name and description.
 local builds = addon.TalentBuilds
 local list = builds.byClass.PRIEST
 if not list then return end
@@ -62,14 +60,14 @@ local function same(a, b)
     for id, n in pairs(b) do if a[id] ~= n then return false end end
     return true
 end
--- Only the Class Codex builds are offered (decided with the user 2026-12-09); the Wowhead builds of
--- <Class>Builds.lua are removed below. A Wowhead build with exactly the same points gives this build its
--- point order (when Class Codex has none), weapons and key talents.
-local function wowhead(build) return not build.classic and not (build.sources and build.sources[1] == "Icy Veins") end
+-- Only these guide builds are offered (decided with the user 2026-12-09); the other builds of <Class>Builds.lua
+-- are removed below. One of them with exactly the same points gives this build its point order (when the guide
+-- has none), weapons and key talents.
+local function donor(build) return not build.classic and not build.guide end
 local function add(build)
     local mine = points(build)
     for _, other in ipairs(list) do
-        if wowhead(other) and other.order and same(points(other), mine) then
+        if donor(other) and other.order and same(points(other), mine) then
             if not build.order then build.order, build.points = other.order, nil end
             build.weapons, build.key = build.weapons or other.weapons, build.key or other.key
             break
@@ -82,8 +80,8 @@ add({ id = "iv-priest-256-1",
     name = "Discipline: The Mitigation Machine",
     gearSpec = 256,
     trees = { 31, 20, 0 },
-    source = "Icy Veins via Class Codex (2026-12-09): The Mitigation Machine",
-    sources = { "Icy Veins" },
+    source = "Guide (2026-12-09): The Mitigation Machine",
+    guide = true,
     description = "Prevents or reduces damage before it lands: great for single-target healing and absorbs, weaker at group healing.",
     order = { 1225132, 1225132, 1225132, 1225132, 1225132, 18551, 18551, 18551, 18551, 18551, 14751, 14520, 14520, 14520, 14521, 
         14521, 14521, 14748, 14748, 14748, 402000, 425280, 425280, 425280, 425280, 425280, 402174, 431622, 431622, 431622, 
@@ -94,8 +92,8 @@ add({ id = "iv-priest-257-1",
     name = "Holy: Full Throttle Group Healer",
     gearSpec = 257,
     trees = { 17, 34, 0 },
-    source = "Icy Veins via Class Codex (2026-12-09): Full Throttle Group Healer",
-    sources = { "Icy Veins" },
+    source = "Guide (2026-12-09): Full Throttle Group Healer",
+    guide = true,
     description = "The core Holy build: raw healing for one or many targets.",
     order = { 14908, 14908, 14908, 14889, 14889, 14889, 14889, 14889, 18530, 18530, 18530, 18530, 18530, 15237, 14892, 
         14892, 14892, 14909, 14909, 14912, 14912, 14912, 1317006, 1317006, 20711, 14901, 14901, 14901, 14901, 14901, 
@@ -106,8 +104,8 @@ add({ id = "iv-priest-258-1",
     name = "Shadow: Cookie Cutter",
     gearSpec = 258,
     trees = { 15, 3, 33 },
-    source = "Icy Veins via Class Codex (2026-12-09): Cookie Cutter Talent Build",
-    sources = { "Icy Veins" },
+    source = "Guide (2026-12-09): Cookie Cutter Talent Build",
+    guide = true,
     description = "Reaches Shadowform in the Shadow tree and Meditation in Discipline: a simple build you can just play.",
     order = { 15260, 15260, 15260, 15260, 15260, 15275, 15275, 15273, 15273, 15273, 15273, 17322, 15407, 1225139, 1225139, 
         15286, 1326159, 1326159, 1326159, 1326159, 1326159, 15257, 15257, 15257, 1309950, 1309950, 15487, 15259, 15259, 15259, 
@@ -115,5 +113,5 @@ add({ id = "iv-priest-258-1",
         18551, 14521, 14521, 14521, 18551, 18551 } })
 
 for index = #list, 1, -1 do
-    if wowhead(list[index]) then table.remove(list, index) end
+    if donor(list[index]) then table.remove(list, index) end
 end

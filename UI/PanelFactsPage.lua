@@ -17,7 +17,7 @@ local sections = {
         "Shows an upgrade arrow in your bags (Bagnon), on quest rewards, at vendors and in the Dungeon Journal.",
         "Pops up a notice when an upgrade goes into your bags.",
         "When no quest reward is an upgrade, marks the one that sells for the most with a gold coin.",
-        "Offers talent builds from the Wowhead and Icy Veins guides, shows their talent trees and compares them with the points you "
+        "Offers talent builds from the guides, shows their talent trees and compares them with the points you "
             .. "already spent.",
         "Suggests your next talent at each level and can place the points for you. You press Apply yourself.",
         "Lets you change how much each stat is worth (Custom Weights).",

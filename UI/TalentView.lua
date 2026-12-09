@@ -242,7 +242,7 @@ function view:Update()
         return
     end
     local steps = builds:PointSteps(build)
-    -- A build without an order but with its points at 60 (Class Codex, 2026-12-09) still draws its finished tree.
+    -- A build without an order but with its points at 60 (the guide, 2026-12-09) still draws its finished tree.
     local finals = not steps and builds:FinalSteps(build) or nil
     addon.TalentLayout:Plan(read, steps or finals)
     local trees = build.trees

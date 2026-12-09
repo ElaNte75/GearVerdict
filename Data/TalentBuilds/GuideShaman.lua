@@ -1,9 +1,7 @@
 local _, addon = ...
--- Shaman talent builds from Icy Veins, read from the Class Codex add-on (Forever version, Icy Veins data of 2026-12-09).
--- GENERATED on 2026-12-09 (docs/REFRESHING-STAT-WEIGHTS.md, "Class Codex method"): order = the guide's point order,
--- one spell id per level 10-60. A build whose points at level 60 are the same as an older Icy Veins build keeps that
--- build's id, name and description. A build with exactly the same points at level 60 as a Wowhead build is not
--- added twice: that build gets Icy Veins as a second source (alsoSource) instead.
+-- Shaman talent builds from the level 60 guide (data of 2026-12-09). GENERATED on 2026-12-09: order = the guide's
+-- point order, one spell id per level 10-60. A build whose points at level 60 are the same as an older guide build
+-- keeps that build's id, name and description.
 local builds = addon.TalentBuilds
 local list = builds.byClass.SHAMAN
 if not list then return end
@@ -64,14 +62,14 @@ local function same(a, b)
     for id, n in pairs(b) do if a[id] ~= n then return false end end
     return true
 end
--- Only the Class Codex builds are offered (decided with the user 2026-12-09); the Wowhead builds of
--- <Class>Builds.lua are removed below. A Wowhead build with exactly the same points gives this build its
--- point order (when Class Codex has none), weapons and key talents.
-local function wowhead(build) return not build.classic and not (build.sources and build.sources[1] == "Icy Veins") end
+-- Only these guide builds are offered (decided with the user 2026-12-09); the other builds of <Class>Builds.lua
+-- are removed below. One of them with exactly the same points gives this build its point order (when the guide
+-- has none), weapons and key talents.
+local function donor(build) return not build.classic and not build.guide end
 local function add(build)
     local mine = points(build)
     for _, other in ipairs(list) do
-        if wowhead(other) and other.order and same(points(other), mine) then
+        if donor(other) and other.order and same(points(other), mine) then
             if not build.order then build.order, build.points = other.order, nil end
             build.weapons, build.key = build.weapons or other.weapons, build.key or other.key
             break
@@ -84,8 +82,8 @@ add({ id = "iv-shaman-262-1",
     name = "Elemental: Raid Support",
     gearSpec = 262,
     trees = { 31, 4, 16 },
-    source = "Icy Veins via Class Codex (2026-12-09): Elemental PvE Raid Support Talent Build",
-    sources = { "Icy Veins" },
+    source = "Guide (2026-12-09): Elemental PvE Raid Support Talent Build",
+    guide = true,
     description = "Gives up a little damage to take Mana Tide Totem for the group.",
     order = { 16035, 16035, 16035, 16035, 16035, 16578, 16578, 16578, 16039, 16039, 16039, 16039, 16038, 16038, 16038, 
         16164, 16086, 16086, 29062, 29062, 408438, 408438, 408438, 16120, 16089, 16089, 16089, 16089, 16089, 16166, 
@@ -96,8 +94,8 @@ add({ id = "iv-shaman-262-2",
     name = "Elemental: Raid Maximum Throughput",
     gearSpec = 262,
     trees = { 32, 8, 11 },
-    source = "Icy Veins via Class Codex (2026-12-09): Elemental PvE Raid Maximum Throughput Talent Build",
-    sources = { "Icy Veins" },
+    source = "Guide (2026-12-09): Elemental PvE Raid Maximum Throughput Talent Build",
+    guide = true,
     description = "Skips Mana Tide Totem to take every damage and mana-saving talent.",
     order = { 16035, 16035, 16035, 16035, 16035, 16578, 16578, 16578, 16039, 16039, 16039, 16039, 16038, 16038, 16038, 
         16164, 16086, 16086, 29062, 29062, 408438, 408438, 408438, 16120, 16089, 16089, 16089, 16089, 16089, 16166, 
@@ -108,8 +106,8 @@ add({ id = "iv-shaman-262-3",
     name = "Elemental: PvP / World / Leveling",
     gearSpec = 262,
     trees = { 33, 7, 11 },
-    source = "Icy Veins via Class Codex (2026-12-09): PvP / World / Leveling Talent Build",
-    sources = { "Icy Veins" },
+    source = "Guide (2026-12-09): PvP / World / Leveling Talent Build",
+    guide = true,
     description = "For PvP, the open world and leveling: swaps weaker damage talents for utility such as the new Earthbound.",
     order = { 16035, 16035, 16035, 16035, 16035, 16578, 16578, 16578, 16038, 16038, 16164, 16038, 16039, 16039, 16039, 
         1222988, 29062, 29062, 29062, 16086, 408438, 408438, 408438, 16120, 16086, 16089, 16089, 16089, 16089, 16089, 
@@ -120,29 +118,29 @@ add({ id = "iv-shaman-263-cx4",
     name = "Enhancement: Standard Endgame PvE",
     gearSpec = 263,
     trees = { 17, 34, 0 },
-    source = "Icy Veins via Class Codex (2026-12-09): Standard Endgame PvE Build",
-    sources = { "Icy Veins" },
-    -- Class Codex gives only the points at level 60: no order, so no Talent Order or suggestions.
+    source = "Guide (2026-12-09): Standard Endgame PvE Build",
+    guide = true,
+    -- The guide gives only the points at level 60: no order, so no Talent Order or suggestions.
     points = { [16035] = 5, [16038] = 3, [16040] = 3, [16086] = 2, [16164] = 1, [16255] = 5, [16256] = 5, [16262] = 2, [16266] = 1, [16268] = 1, [17364] = 1, [17485] = 5, [30160] = 3, [30812] = 2, [408498] = 5, [415140] = 3, [425336] = 1, [1223030] = 1, [1223031] = 2 } })
 
 add({ id = "iv-shaman-263-cx5",
     name = "Enhancement: Solo and Dungeon Level 60",
     gearSpec = 263,
     trees = { 9, 34, 8 },
-    source = "Icy Veins via Class Codex (2026-12-09): Solo and Dungeon Level 60 Build",
-    sources = { "Icy Veins" },
-    -- Class Codex gives only the points at level 60: no order, so no Talent Order or suggestions.
+    source = "Guide (2026-12-09): Solo and Dungeon Level 60 Build",
+    guide = true,
+    -- The guide gives only the points at level 60: no order, so no Talent Order or suggestions.
     points = { [16038] = 1, [16039] = 5, [16179] = 5, [16255] = 5, [16256] = 5, [16262] = 2, [16266] = 1, [16268] = 1, [17364] = 1, [17485] = 5, [30160] = 3, [30812] = 2, [408498] = 5, [415140] = 3, [425336] = 1, [1223030] = 1, [1223031] = 2, [1223033] = 3 } })
 
 add({ id = "iv-shaman-264-cx6",
     name = "Restoration: Standard",
     gearSpec = 264,
     trees = { 0, 10, 41 },
-    source = "Icy Veins via Class Codex (2026-12-09): Restoration Standard Talent Build",
-    sources = { "Icy Veins" },
-    -- Class Codex gives only the points at level 60: no order, so no Talent Order or suggestions.
+    source = "Guide (2026-12-09): Restoration Standard Talent Build",
+    guide = true,
+    -- The guide gives only the points at level 60: no order, so no Talent Order or suggestions.
     points = { [16176] = 3, [16178] = 5, [16179] = 5, [16181] = 3, [16182] = 5, [16187] = 5, [16188] = 1, [16190] = 1, [16194] = 5, [16255] = 5, [17485] = 5, [29206] = 3, [408510] = 1, [408521] = 1, [1223033] = 3 } })
 
 for index = #list, 1, -1 do
-    if wowhead(list[index]) then table.remove(list, index) end
+    if donor(list[index]) then table.remove(list, index) end
 end

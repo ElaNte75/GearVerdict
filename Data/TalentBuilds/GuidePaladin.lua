@@ -1,9 +1,7 @@
 local _, addon = ...
--- Paladin talent builds from Icy Veins, read from the Class Codex add-on (Forever version, Icy Veins data of 2026-12-09).
--- GENERATED on 2026-12-09 (docs/REFRESHING-STAT-WEIGHTS.md, "Class Codex method"): order = the guide's point order,
--- one spell id per level 10-60. A build whose points at level 60 are the same as an older Icy Veins build keeps that
--- build's id, name and description. A build with exactly the same points at level 60 as a Wowhead build is not
--- added twice: that build gets Icy Veins as a second source (alsoSource) instead.
+-- Paladin talent builds from the level 60 guide (data of 2026-12-09). GENERATED on 2026-12-09: order = the guide's
+-- point order, one spell id per level 10-60. A build whose points at level 60 are the same as an older guide build
+-- keeps that build's id, name and description.
 local builds = addon.TalentBuilds
 local list = builds.byClass.PALADIN
 if not list then return end
@@ -66,14 +64,14 @@ local function same(a, b)
     for id, n in pairs(b) do if a[id] ~= n then return false end end
     return true
 end
--- Only the Class Codex builds are offered (decided with the user 2026-12-09); the Wowhead builds of
--- <Class>Builds.lua are removed below. A Wowhead build with exactly the same points gives this build its
--- point order (when Class Codex has none), weapons and key talents.
-local function wowhead(build) return not build.classic and not (build.sources and build.sources[1] == "Icy Veins") end
+-- Only these guide builds are offered (decided with the user 2026-12-09); the other builds of <Class>Builds.lua
+-- are removed below. One of them with exactly the same points gives this build its point order (when the guide
+-- has none), weapons and key talents.
+local function donor(build) return not build.classic and not build.guide end
 local function add(build)
     local mine = points(build)
     for _, other in ipairs(list) do
-        if wowhead(other) and other.order and same(points(other), mine) then
+        if donor(other) and other.order and same(points(other), mine) then
             if not build.order then build.order, build.points = other.order, nil end
             build.weapons, build.key = build.weapons or other.weapons, build.key or other.key
             break
@@ -86,17 +84,17 @@ add({ id = "iv-paladin-65-cx1",
     name = "Holy: Light's Vigil",
     gearSpec = 65,
     trees = { 31, 7, 13 },
-    source = "Icy Veins via Class Codex (2026-12-09): Light's Vigil Talent Build",
-    sources = { "Icy Veins" },
-    -- Class Codex gives only the points at level 60: no order, so no Talent Order or suggestions.
+    source = "Guide (2026-12-09): Light's Vigil Talent Build",
+    guide = true,
+    -- The guide gives only the points at level 60: no order, so no Talent Order or suggestions.
     points = { [5923] = 5, [20101] = 5, [20117] = 3, [20205] = 5, [20210] = 5, [20216] = 1, [20237] = 3, [20257] = 5, [26022] = 2, [426065] = 2, [429144] = 2, [1224697] = 2, [1310899] = 2, [1310904] = 1, [1310911] = 1, [1311074] = 3, [1311606] = 1, [1328548] = 1, [1328550] = 2 } })
 
 add({ id = "iv-paladin-66-1",
     name = "Protection: Deep Protection",
     gearSpec = 66,
     trees = { 0, 35, 16 },
-    source = "Icy Veins via Class Codex (2026-12-09): Deep Protection Talent Build",
-    sources = { "Icy Veins" },
+    source = "Guide (2026-12-09): Deep Protection Talent Build",
+    guide = true,
     description = "Goes deep into Protection for extra survival; the other points go to Retribution.",
     order = { 20127, 20127, 20127, 20127, 20127, 20189, 20189, 20189, 1224697, 1224697, 20150, 20150, 1311015, 20143, 20143, 
         20468, 20468, 20468, 1310994, 20096, 20096, 20096, 20096, 20096, 20925, 20177, 20177, 20177, 20177, 20177, 
@@ -107,8 +105,8 @@ add({ id = "iv-paladin-66-2",
     name = "Protection: Deep Holy",
     gearSpec = 66,
     trees = { 23, 28, 0 },
-    source = "Icy Veins via Class Codex (2026-12-09): Deep Holy Talent Build",
-    sources = { "Icy Veins" },
+    source = "Guide (2026-12-09): Deep Holy Talent Build",
+    guide = true,
     description = "Protection with its other points in Holy instead of Retribution.",
     order = { 20127, 20127, 20127, 20127, 20127, 20189, 20189, 20189, 1224697, 1224697, 20150, 20150, 1311015, 20143, 20143, 
         20468, 20468, 20468, 1310994, 20096, 20925, 20096, 20096, 20096, 20096, 1311034, 1311034, 1311034, 20262, 20262, 
@@ -119,17 +117,17 @@ add({ id = "iv-paladin-70-cx4",
     name = "Retribution: Unsealed Wrath",
     gearSpec = 70,
     trees = { 12, 8, 31 },
-    source = "Icy Veins via Class Codex (2026-12-09): Unsealed Wrath Talent Build",
-    sources = { "Icy Veins" },
-    -- Class Codex gives only the points at level 60: no order, so no Talent Order or suggestions.
+    source = "Guide (2026-12-09): Unsealed Wrath Talent Build",
+    guide = true,
+    -- The guide gives only the points at level 60: no order, so no Talent Order or suggestions.
     points = { [9453] = 1, [20049] = 3, [20066] = 1, [20101] = 5, [20111] = 3, [20117] = 3, [20189] = 3, [20224] = 5, [20257] = 5, [20262] = 5, [20375] = 1, [25956] = 2, [26022] = 2, [1237268] = 2, [1310735] = 1, [1311074] = 3, [1311084] = 5, [1311087] = 1 } })
 
 add({ id = "iv-paladin-70-1",
-    name = "Retribution: Shockadin (Icy Veins)",
+    name = "Retribution: Shockadin",
     gearSpec = 70,
     trees = { 21, 0, 30 },
-    source = "Icy Veins via Class Codex (2026-12-09): Shockadin Talent Build",
-    sources = { "Icy Veins" },
+    source = "Guide (2026-12-09): Shockadin Talent Build",
+    guide = true,
     description = "Retribution with its other points deep in Holy for Holy Shock, instead of the Unsealed Wrath build's Protection points.",
     order = { 20101, 20101, 20101, 20101, 20101, 25956, 25956, 20117, 20117, 20117, 1311074, 1311074, 1311074, 20375, 26022, 
         26022, 20111, 20111, 20111, 1311087, 9453, 20049, 20049, 20049, 20066, 1311084, 1311084, 1311084, 1311084, 1311084, 
@@ -137,5 +135,5 @@ add({ id = "iv-paladin-70-1",
         20216, 1310904, 1310904, 429144, 1328548, 1311606 } })
 
 for index = #list, 1, -1 do
-    if wowhead(list[index]) then table.remove(list, index) end
+    if donor(list[index]) then table.remove(list, index) end
 end
