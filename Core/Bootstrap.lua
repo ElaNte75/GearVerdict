@@ -1,6 +1,8 @@
 local _, addon = ...
 addon.name = "GearVerdict"
-addon.version = "0.1.0"
+-- The version from GearVerdict.toc (the number the release gets), so the panel always shows the released version.
+local getMetadata = (C_AddOns and C_AddOns.GetAddOnMetadata) or GetAddOnMetadata
+addon.version = (getMetadata and getMetadata("GearVerdict", "Version")) or "?"
 addon.modules = {}
 
 function addon:Print(message)
