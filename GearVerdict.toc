@@ -26,6 +26,7 @@ Data\Presets\Mage.lua
 Data\Presets\Warlock.lua
 Data\Presets\Druid.lua
 Data\WeaponGuide.lua
+Data\GuideGear.lua
 Data\Weights.lua
 Data\WeightString.lua
 Data\TalentOrders.lua

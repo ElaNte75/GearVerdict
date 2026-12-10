@@ -3,7 +3,7 @@ local priority = {}
 addon.PanelStatPriority = priority
 
 -- "Level 60 stat priority" section of the Specialization page (redesigned 2026-12-09 with the user): the level 60 stat
--- priority of the active specialization as the guide gives it (read from the optional guide add-on;
+-- priority of the active specialization as the guide gives it (copied into
 -- Data\Presets\<Class>.lua guideLists), one framed box per guide list, a numbered row per rank. Each row has a bar:
 --   stats with a cap (Hit, Expertise, Defense): a live bar of the character's own value with a white mark at each
 --   cap the guide names (Expertise: 6.5% and 14%), green once the last mark is reached;
@@ -396,7 +396,7 @@ end
 -- ===== Level 60 estimate from the guide's best gear (2026-12-09, agreed with the user) =====
 -- For a stat without a cap, the bar fills by how much of a level 60 character in the guide's best gear you have.
 -- The estimate: your value now, minus what your worn gear gives of it, plus what the guide's best gear gives
--- (the guide add-on's gear lists, the "Pre-Raid" list; finger and trinket rows count two items). Enchants, buffs and
+-- (the guide's gear lists in Data/GuideGear.lua, the "Pre-Raid" list; finger and trinket rows count two items). Enchants, buffs and
 -- talents that scale stats are not counted, so it is "about". Weapon DPS compares the weapons themselves.
 -- The number is shown only in the row's tooltip.
 local BIS_STAT = {
@@ -415,26 +415,19 @@ local function tankText(text)
     return text:find("Tank") or text:find("Mitigation") or text:find("Defens") or text:find("Surviv") ~= nil
 end
 
--- The guide add-on's key for a specialization ("feral", "beast-mastery").
-local function codexSpecKey(preset)
+-- The gear lists' key for a specialization ("feral", "beast-mastery").
+local function guideSpecKey(preset)
     if preset.class == "DRUID" and (preset.specID == 103 or preset.specID == 104) then return "feral" end
     local name = addon.SpecDetection:SpecName(preset.specID)
     return name and (name:lower():gsub(" ", "-"))
 end
 
 -- The guide's best-gear list for this spec and box: the "Pre-Raid" list whose style fits the box (a tank box
--- takes a tank style).
+-- takes a tank style). The lists ship with GearVerdict (Data/GuideGear.lua, refreshed every week).
 local function bisList(preset, boxLabel)
-    local source = ClassCodexSource and ClassCodexSource.icyveins and ClassCodexSource.icyveins.data
-    local spec = source and source[preset.class] and source[preset.class][codexSpecKey(preset) or ""]
-    local gear = spec and spec.foreverGear
-    gear = gear and gear.all
-    gear = gear and (gear.leveling or select(2, next(gear)))
-    if type(gear) ~= "table" then return nil end
-    local lists = gear.lists
-    if type(lists) ~= "table" or #lists == 0 then
-        return gear.rows and { rows = gear.rows } or nil
-    end
+    local gear = addon.GuideGear
+    local lists = gear and gear[preset.class] and gear[preset.class][guideSpecKey(preset) or ""]
+    if type(lists) ~= "table" or #lists == 0 then return nil end
     local candidates = {}
     for _, list in ipairs(lists) do
         if tostring(list.name or ""):find("Pre%-Raid") then candidates[#candidates + 1] = list end
@@ -476,22 +469,21 @@ local function itemStats(link)
     return NO_STATS
 end
 
--- What the guide's best gear and the worn gear give, for one box; nil when the guide add-on has no list.
+-- What the guide's best gear and the worn gear give, for one box; nil when the guide has no list.
 function priority:BisContext(preset, boxLabel)
     local list = bisList(preset, boxLabel)
     if not list or type(list.rows) ~= "table" then return nil end
     local ctx = { bis = {}, worn = {}, complete = true, listName = list.name, style = list.style }
     local weaponSlot = preset.class == "HUNTER" and "ranged" or "mainHand"
     for _, row in ipairs(list.rows) do
-        local want, taken = TWO_ITEMS[row.slotKey] and 2 or 1, 0
-        for _, entry in ipairs(row.entries or {}) do
-            local id = entry.itemIds and entry.itemIds[1]
-            if id and taken < want then
+        local want, taken = TWO_ITEMS[row.slot] and 2 or 1, 0
+        for _, id in ipairs(row.items or {}) do
+            if taken < want then
                 taken = taken + 1
                 local stats = itemStats("item:" .. id)
                 if stats then
                     for key, amount in pairs(stats) do ctx.bis[key] = (ctx.bis[key] or 0) + amount end
-                    if row.slotKey == weaponSlot and taken == 1 then ctx.bisWeapon = stats[DPS_KEY] end
+                    if row.slot == weaponSlot and taken == 1 then ctx.bisWeapon = stats[DPS_KEY] end
                 else
                     ctx.complete = false
                 end
