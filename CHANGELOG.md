@@ -1,5 +1,9 @@
 # GearVerdict changelog
 
+## 0.1.6 (2026-12-10)
+
+- The Specialization page now shows, for every player, how close your stats are to a level 60 character in the guide's best gear (in the stat tooltips and bars). No other add-on is needed for this anymore.
+
 ## 0.1.5 (2026-12-09)
 
 **New**
